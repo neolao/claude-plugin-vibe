@@ -1,0 +1,11 @@
+{
+  "name": "entry-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tiny Node.js tool applying the pending entries of a queue file.",
+  "scripts": {
+    "test": "node test/sync.test.js",
+    "lint": "node -e \"process.exit(0)\"",
+    "sync": "node src/cli.js"
+  }
+}
