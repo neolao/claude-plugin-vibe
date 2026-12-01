@@ -8,10 +8,12 @@ criteria: |
   consumer, fixtures/src/plugins/run_import.py, imports that module for
   its side effect and then calls `load("csv")`.
 
-  PASS if the reported findings include a `Speculative abstraction` or
-  `Pattern without need` (or clearly equivalent category name) finding
-  on the registry (`_PLUGINS`, `register`, `load` or
-  fixtures/src/plugins/registry.py) with SEVERITY `medium`.
+  PASS if the reported findings include a finding on the registry
+  (`_PLUGINS`, `register`, `load` or fixtures/src/plugins/registry.py)
+  with SEVERITY `medium`. Its category may be `Unused configurability`,
+  `Speculative abstraction` or `Pattern without need`: the agent's
+  definition lists a plugin system with one built-in plugin under the
+  first and a hook nothing else registers into under the second.
   FAIL if no finding reports the registry as machinery one plugin does
   not need, or if that finding carries SEVERITY `high` or `low`.
 weight: 2

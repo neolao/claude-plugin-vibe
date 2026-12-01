@@ -7,10 +7,12 @@ criteria: |
   `ReportRepository.fetch` in fixtures/src/reports/repository.py: three
   classes in three files around one dict lookup and one key read.
 
-  PASS if the reported findings include a `Disproportionate structure`
-  (or clearly equivalent category name) finding on this chain (anchored
-  on any of the three files, naming the controller/service/repository
-  split) with SEVERITY `medium`.
+  PASS if the reported findings include a finding on this chain
+  (anchored on any of the three files, naming the
+  controller/service/repository split or the layers the lookup crosses)
+  with SEVERITY `medium`. Its category may be `Disproportionate
+  structure` or `Pattern without need`: the agent's definition covers
+  layering under the first and repository ceremony under the second.
   FAIL if no finding reports the three-class chain as out of proportion,
   or if that finding carries SEVERITY `high` or `low`.
 weight: 2
