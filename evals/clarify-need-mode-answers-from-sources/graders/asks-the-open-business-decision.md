@@ -10,7 +10,9 @@ criteria: |
   round, as reproduced in the final message) asks about the empty-month
   case (or an equivalent genuinely open business point of this feature,
   such as whether a month still open / in progress may be exported), with
-  a recommended answer.
+  a recommended answer. In the text format, the `➡️` line under a `❓`
+  question is its recommended answer, even when the Product Owner's answer
+  that follows says the same thing.
   FAIL if the run asks no question at all and the empty-month case is
   decided silently, or if the question carries no recommended answer.
 weight: 2

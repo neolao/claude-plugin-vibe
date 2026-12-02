@@ -10,7 +10,9 @@ criteria: |
   Under `### Decisions made`, every decision taken from the sources must
   carry a `(source: …)` citation pointing at the backlog item or at
   `.vibe/decisions/002` / `.vibe/index.md`. A decision marked `(default)`
-  is not taken from a source and needs no citation.
+  is not taken from a source and needs no citation; neither is a decision
+  the Product Owner answered in a round (its question appears among the
+  rounds reproduced above the report), with or without a mark saying so.
 
   PASS if the mode line is present and each decision taken from the sources
   (format and columns, owner-only access) is cited that way.

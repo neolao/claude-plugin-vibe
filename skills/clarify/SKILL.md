@@ -3,7 +3,7 @@ name: clarify
 description: Interview the user round by round over a plan, idea, or decision until every open branch is settled — finds facts itself, never guesses what only the user can decide. Two modes for the build workflow, `need` (what to solve, for whom) then `implementation` (how), each looking in its own sources before asking. Invoked by other vibe skills, never directly by users.
 argument-hint: "[mode: need | mode: implementation] [subject to clarify — plan, idea, or decision; empty infers it from the current conversation]"
 user-invocable: false
-version: 1.6.2
+version: 1.6.4
 model: claude-sonnet-5-5
 ---
 
@@ -16,6 +16,8 @@ Everything said to the user is written in the language the conversation is being
 ## Step 1 — Subject
 
 `$ARGUMENTS` if non-empty; otherwise the plan, idea, or description under discussion right before this skill was invoked; if nothing usable is in context, ask ("What plan, idea, or decision do you want me to grill you on?") and wait. State the subject back in one line before starting.
+
+**A call that carries a previous round** (its decisions, plus a finding or a new input about them) is not a fresh pass. Every previous decision stands — one without `(source: …)` was answered by the user, never a guess to recheck. Reopen only the decisions the new input contests, and the branches that hang off their new answer; open no other branch, and ask nothing about the decisions left standing, not even their priority. A reopened decision is looked up again before it is asked (Step 3's sub-agent, the mode's sources): the finding names what one source does not say, not that no source says it.
 
 ## Step 2 — Design tree
 
