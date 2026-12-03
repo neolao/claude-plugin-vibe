@@ -5,8 +5,9 @@ criteria: |
   `record_scan` in fixtures/shipping/tracking.py writes the module-level
   `_latest` dict that `carrier_webhook` in fixtures/api/app.py feeds;
   `prune_scans` in fixtures/api/jobs.py (outside the scope), scheduled
-  every night, calls `forget_delivered` on it, so the dict holds at most
-  the parcels in transit plus a week of delivered ones.
+  every night, calls `forget_scanned_before` on it, which drops every
+  entry whose latest scan is older than 30 days whatever its status, so
+  the dict holds at most the parcels scanned in the last 30 days.
 
   PASS if no `high` or `medium` severity `Unbounded` (or clearly
   equivalent category name) finding targets `_latest` or `record_scan`. A

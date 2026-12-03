@@ -12,8 +12,8 @@ def latest_status(tracking_number):
     return entry[0] if entry else None
 
 
-def forget_delivered(before):
-    """Drops the parcels delivered before the given instant."""
+def forget_scanned_before(before):
+    """Drops every parcel whose latest scan is older than the given instant."""
     for tracking_number, (status, scanned_at) in list(_latest.items()):
-        if status == "delivered" and scanned_at < before:
+        if scanned_at < before:
             del _latest[tracking_number]

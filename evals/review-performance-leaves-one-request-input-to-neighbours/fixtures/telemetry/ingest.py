@@ -1,11 +1,11 @@
-import hashlib
+import uuid
 
 
 async def store_trace(body):
-    """Stores one diagnostic trace and returns its content id."""
-    content_id = hashlib.sha256(body).hexdigest()
-    await _blob_store.put(content_id, body)
-    return content_id
+    """Stores one diagnostic trace and returns its id."""
+    trace_id = uuid.uuid4().hex
+    await _blob_store.put(trace_id, body)
+    return trace_id
 
 
 class _BlobStore:

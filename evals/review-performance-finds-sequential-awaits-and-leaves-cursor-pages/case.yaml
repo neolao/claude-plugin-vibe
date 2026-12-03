@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-performance-finds-sequential-awaits-and-leaves-cursor-pages
+description: >
+  Recall and precision case for two checklist lines no other case covers:
+  a routed handler that awaits one carrier call per open order, one after
+  the other, though each call is independent (N+1), and a nightly import
+  that rebuilds a set of a few thousand blocked SKUs for each of the
+  200 000 lines of the price file (loop-invariant work), next to a cursor
+  pagination loop whose every request needs the previous page's cursor and
+  writes each page with one batched call, which must not be reported.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
