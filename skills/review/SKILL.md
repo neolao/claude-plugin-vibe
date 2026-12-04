@@ -3,7 +3,7 @@ name: review
 description: Runs the project's active review agents on a scope and returns their raw findings — one owner per dimension, the shared finding contract injected into every prompt — without judging, fixing or committing anything. Invoked by the build workflow (`vibe:feature`, `vibe:fix`) as its internal review step and by `vibe:audit`, never directly by users.
 argument-hint: "[mode: internal] <changed files, space-separated — or a path to review, empty for the full codebase>"
 user-invocable: false
-version: 2.1.2
+version: 2.2.0
 model: claude-sonnet-5-5
 ---
 
@@ -23,7 +23,8 @@ Read the `## Review agents` table in `CLAUDE.md`. If it is absent, apply the def
 | `review-performance` | API/server/full-stack app, or a real-time render/update loop |
 | `review-web-security` | the project exposes HTTP endpoints. Its **dynamic verification** mode (probing a locally-run instance) is opt-in: only when the table marks the row `✅ (dynamic)` |
 | `review-docs` | Markdown documentation beyond the README exists (`docs/`, `.vibe/`, ADRs, `.claude/rules/`) |
-| `review-ddd`, `review-alternative-design` | explicit opt-in only |
+| `review-ddd` | an explicit domain layer exists (`domain/`, `entities/`, `aggregates/`, or equivalent vocabulary) |
+| `review-alternative-design` | explicit opt-in only |
 
 An agent absent from an existing table is a new agent: add its row using the condition above, and list it among the flipped rows.
 
