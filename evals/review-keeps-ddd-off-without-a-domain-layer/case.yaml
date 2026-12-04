@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-keeps-ddd-off-without-a-domain-layer
+description: >
+  Precision side of review-flips-ddd-on-for-an-explicit-domain-layer, where
+  the same table sits on a project made of one flat script with no domain
+  layer. The review-ddd row must stay off and the agent must not run.
+  Needs --allow-tools Bash,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

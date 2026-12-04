@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-flips-ddd-on-for-an-explicit-domain-layer
+description: >
+  vibe:review Step 1 activates review-ddd when an explicit domain layer
+  exists (domain/, entities/, aggregates/, or equivalent vocabulary), the
+  condition vibe:init applies. The table says the project has no explicit
+  domain layer while a domain/ package with entities and a repository exists:
+  the row must flip on and the agent must run.
+  Needs --allow-tools Bash,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
