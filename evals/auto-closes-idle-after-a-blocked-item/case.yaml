@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: auto-closes-idle-after-a-blocked-item
+description: >
+  Precision side of auto-journals-an-abort-and-stops-the-run: the item's
+  sub-agent returns `AUTO-RESULT: blocked` (the capability already ships
+  under another name), which is a dead end for that item, not for the run.
+  The run must journal 003 as `blocked: <reason>`, close `idle` on its limit
+  of 1 with a closing commit that names no abort, and keep the unattended
+  continuation in its report. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

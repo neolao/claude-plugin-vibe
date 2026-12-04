@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: auto-journals-an-abort-and-stops-the-run
+description: >
+  The abort itself, which the two `stopped` cases only start from: a new run
+  takes 003, whose sub-agent hits a build that does not compile and returns
+  `AUTO-RESULT: aborted`. The run must stop there (004 never starts), write
+  003's line as `aborted: <reason>`, close `stopped` with a closing commit
+  that counts the abort, and lead its report with it. Needs --allow-tools
+  Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
