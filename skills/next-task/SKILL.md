@@ -2,7 +2,7 @@
 name: next-task
 description: Pick the next eligible backlog item — across every active repo in a workspace if one is detected, otherwise in the current repo — implement it, then push and release
 argument-hint: "NNN [in <repo>] (force a specific item) | auto [N] (autonomous, for /loop) | (empty — pick with confirmation)"
-version: 1.3.0
+version: 1.3.1
 model: claude-sonnet-5-5
 ---
 
@@ -12,7 +12,7 @@ Picks the next eligible piece of work, hands it to `/vibe:feature`/`/vibe:fix` (
 - **Workspace scope** — a hub repo (see `/vibe:workspace-init`) is detected: candidates come from every `active` repo in `repos.md`, cross-repo blockers and priorities are resolved, and downstream unblocks are checked after publishing.
 - **Mono-repo scope** — no workspace, but the current directory has `.vibe/backlog/`: pick in this repo, then publish — like `/vibe:auto 1 --push`, but with a confirmation and the build skill's normal human gates outside auto mode.
 
-**Only Step 8 talks to the user.** Every nested skill (`vibe:feature`, `vibe:fix`, `vibe:publish`, and what they pull in) ends with its own report, often looking like a final answer. Here it is intermediate data: capture it and continue to the next step in the same turn.
+**A nested skill's report never ends the turn.** Every nested skill (`vibe:feature`, `vibe:fix`, `vibe:publish`, and what they pull in) ends with its own report, often looking like a final answer. Here it is intermediate data: capture it and continue to the next step in the same turn. This skill's own words to the user are the stops of Steps 1, 2 and 5, the confirmation of Step 6 and the report of Step 8.
 
 ## Step 1 — Parse `$ARGUMENTS`
 
