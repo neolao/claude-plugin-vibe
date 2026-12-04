@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-keeps-solid-off-for-a-single-script
+description: >
+  Precision side of review-flips-solid-on-for-a-modular-architecture, where
+  the same table sits on a project made of one short script of plain
+  functions. The review-solid row must stay off and the agent must not run.
+  Needs --allow-tools Bash,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

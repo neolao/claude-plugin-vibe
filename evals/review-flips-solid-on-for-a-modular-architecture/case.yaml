@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-flips-solid-on-for-a-modular-architecture
+description: >
+  vibe:review Step 1 activates review-solid when the project has classes,
+  interfaces, or a modular architecture, the condition vibe:init applies. The
+  table says the project has none of them while it is split into packages
+  that call each other through their public functions, without a single
+  class: the row must flip on and the agent must run.
+  Needs --allow-tools Bash,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
