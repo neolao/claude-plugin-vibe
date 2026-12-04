@@ -2,7 +2,7 @@
 name: learn
 description: Turns a correction, refusal, or constraint about how Claude works — stated in general terms ("always", "never", "every time", "from now on", "stop doing", "in every project") or repeated in the session ("again", "I already told you") — into a one-line global rule in ~/.claude/rules/, after the user confirms; load it on reading such a message, before answering and before any project memory, even when the instruction rides along another request, and again when the protocol is already in progress (rule confirmed or declined). Not for an isolated local correction ("here, rename X") nor for a fact that only holds in one project.
 argument-hint: "[optional: the rule to save; empty infers it from the correction just given]"
-version: 1.1.0
+version: 1.1.1
 model: claude-sonnet-5-5
 ---
 
@@ -30,7 +30,7 @@ Rules are split by nature across three files in `~/.claude/rules/`:
 - `vibe-workflow.md` — validation process, memory handling, planning and sub-agents.
 - `vibe-technical.md` — output conventions, formats, syntax, typography.
 
-Several instructions in one message → one rule each, each in its own file.
+Several instructions in one message → one rule each, each in the file of its own category: two rules of the same category are two bullets of the same file, and Step 4 asks about them in a single question that lists each rule with its file.
 
 ## Step 3 — Isolate, categorise, deduplicate
 
