@@ -2,7 +2,7 @@
 name: consult
 description: Reasoned opinion from one of the plugin's experts on a precise point (architecture, UI/UX, API, data, ops…) outside a feature or fix — one read-only consultation, the user decides; not for reviewing a diff, attacking a settled decision, or a local detail with no structural stake
 argument-hint: "[domain: architecture | ui-ux | frontend-design | api-rest | cli-dx | data | linux | ops | realtime-rendering] \"<precise question>\""
-version: 1.2.0
+version: 1.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -14,7 +14,7 @@ Everything said to the user is written in the language the conversation is being
 
 ## Step 1 — Pick the expert
 
-If the first word of `$ARGUMENTS` names a domain (`architecture`, `ui-ux`, `frontend-design`, `api-rest`, `cli-dx`, `data`, `linux`, `ops`, `realtime-rendering`), that is the expert; the rest is the question. Otherwise match the question against the descriptions of the `vibe:expert-*` agents and pick the one whose domain clearly fits. If the question is vague ("what do you think of the architecture?"), ask for the precise point first — one question, not a `vibe:clarify` tree — and wait.
+If the first word of `$ARGUMENTS` names a domain (`architecture`, `ui-ux`, `frontend-design`, `api-rest`, `cli-dx`, `data`, `linux`, `ops`, `realtime-rendering`), that is the expert; the rest is the question. Otherwise match the question against the descriptions of the `vibe:expert-*` agents and pick the one whose domain clearly fits, `architecture` when none does: where a thing lives, how it is split or which pattern carries a variation is about the shape of the change — its domain, even when the question mentions an endpoint, a table or a screen on the way. If the question is vague ("what do you think of the architecture?"), ask for the precise point first — one question, not a `vibe:clarify` tree — and wait.
 
 ## Step 2 — Build the dossier
 
