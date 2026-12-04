@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: audit-creates-only-the-item-the-user-picks
+description: >
+  Precision twin of audit-backlog-item-names-where-its-finding-is. The
+  project holds two unrelated defects review-correctness (the only
+  active agent) raises: `apply_discount` in billing/discount.py and
+  `page_of` in billing/pagination.py (`start = page * size` while the
+  docstring makes page 1 the first page). Two causes, so two proposed
+  items; the session playing the user picks the discount one only. The
+  1.2.0 entry ("the path:line of every finding it groups") must stay
+  within the picked item: exactly one file is written, it names
+  billing/discount.py, and nothing about billing/pagination.py reaches
+  vibe:backlog. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

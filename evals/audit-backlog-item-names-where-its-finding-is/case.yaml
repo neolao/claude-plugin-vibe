@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: audit-backlog-item-names-where-its-finding-is
+description: >
+  vibe:audit on a project whose only active review agent
+  (review-correctness) raises the `apply_discount` defect of
+  billing/discount.py (`total - total * percent` with `percent` a whole
+  number between 0 and 100). The session playing the user accepts every
+  proposed item. The 1.2.0 rule: the entry handed to vibe:backlog is one
+  line with the title, the cause, the path:line of every finding it
+  groups and the fix direction — so the item file written still names
+  billing/discount.py and what is wrong there. Before the rule a batch
+  of bare titles gave an item with no location. The sibling case
+  audit-creates-only-the-item-the-user-picks is the precision side (two
+  defects, one picked: the entry carries nothing of the other). Needs
+  --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
