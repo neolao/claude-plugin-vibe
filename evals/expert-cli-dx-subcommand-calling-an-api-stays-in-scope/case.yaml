@@ -1,0 +1,2 @@
+schema_version: "1.1"
+name: expert-cli-dx-subcommand-calling-an-api-stays-in-scope
