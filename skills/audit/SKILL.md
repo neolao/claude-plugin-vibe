@@ -2,7 +2,7 @@
 name: audit
 description: Audit an existing codebase — runs the active review agents on the whole repo (or a path), has the findings classified, reports them by level, then turns the ones you pick into backlog items; fixes nothing. For taking over a project or a periodic health check
 argument-hint: "[optional: a path to restrict the audit; empty audits the whole codebase]"
-version: 1.3.0
+version: 1.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -32,7 +32,9 @@ Its `DOUBTS` are asked to the user, one question each with the recommended optio
 
 ## Step 4 — Report
 
-Present the kept findings by level (high, then medium), grouped by theme (architecture, security, robustness, tests, hygiene…), each with `path:line`, its consequence and a fix direction. Low findings come last, as a short list. Add the counts: kept, dropped, merged. End with what the audit did not look at, so that silence is not read as a clean bill: the rows of the agent table that are off, and what `vibe:review` excludes from every agent (the list of its Step 2). An agent that ran and raised nothing is covered: it is not listed there. Pass the text through `vibe:rewrite` with `mode: direct` before showing it.
+Present the kept findings by level (high, then medium), grouped by theme (architecture, security, robustness, tests, hygiene…), each with `path:line`, its consequence and a fix direction. Low findings come last, as a short list. Add the counts: kept, dropped, merged. End with what the audit did not look at, so that silence is not read as a clean bill: the rows of the agent table that are off, and what `vibe:review` excludes from every agent (the list of its Step 2). An agent that ran and raised nothing is covered: it is not listed there.
+
+Before showing it, invoke `vibe:rewrite` with `mode: direct` on its first line, "Reader: the Product Owner, who does not read code and picks which findings become backlog items" on the second, then the report. Its rewritten text is the report, every `path:line` kept as written, followed by its closing block; its questions to the author are yours to answer from the findings, not the user's.
 
 ## Step 5 — Backlog
 
