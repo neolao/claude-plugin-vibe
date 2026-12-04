@@ -2,7 +2,7 @@
 name: backlog
 description: Manage the feature backlog — list tasks, add one or several items, or remove an item
 argument-hint: "[feature description to add] | <multi-line list> | remove NNN | (empty to list all)"
-version: 1.4.0
+version: 1.5.0
 model: claude-sonnet-5-5
 ---
 
@@ -45,7 +45,7 @@ Split `$ARGUMENTS` into one description per entry (list markers stripped, blank 
 ## Step 5 — Single: scope and clarity
 
 - **Oversized scope** — the description bundles several independently shippable capabilities ("add CSV export, a dark mode, and email notifications"), as opposed to one capability with several facets ("export as CSV or PDF"): ask "This description seems to cover several distinct features: [candidate titles]. Do you want me to create a separate item for each?" — yes → treat the titles as a batch (Step 4); no → continue as one item.
-- **Under-specified** — a vague noun phrase or slogan with no concrete actor, action, or observable outcome ("a notification", "improve performance"), as opposed to short but complete ("let users export the current report as a CSV file"): say "This description is too thin to produce solid acceptance criteria — I'll ask a few questions first.", invoke the `vibe:clarify` skill with `$ARGUMENTS`, and on `settled`/`partial` use its `### Synthesis` as the description for the rest of the run; on `abandoned` keep the original — never block creation on a clarification the user declined.
+- **Under-specified** — a vague noun phrase or slogan with no concrete actor, action, or observable outcome ("a notification", "improve performance"), as opposed to short but complete ("let users export the current report as a CSV file"): say "This description is too thin to produce solid acceptance criteria — I'll ask a few questions first.", invoke the `vibe:clarify` skill with `$ARGUMENTS`, and on `settled`/`partial` use its `### Synthesis` as the description for the rest of the run — what a `partial` leaves open (the open points of its first line, or its spike question) goes under `## Notes` as open questions, so the feature run finds them instead of rediscovering them; on `abandoned` keep the original — never block creation on a clarification the user declined.
 
 Then Steps 6–10.
 
