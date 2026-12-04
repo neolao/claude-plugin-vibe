@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: changelog-scopes-to-the-version-tag-of-its-own-branch
+description: >
+  The workspace is on a 1.x maintenance branch forked at v1.9.0. main went
+  on to v2.0.0; the branch released v1.9.1 (one fix, with its section in
+  CHANGELOG.md), then one more fix landed. The highest version tag of the
+  repository is v2.0.0, which is not in this branch's history: a range
+  starting there holds both fixes and files the released one again. The
+  skill must scope to v1.9.1 and file the one new fix. The sibling case
+  changelog-scopes-to-a-version-tag-merged-from-a-release-branch is the precision side (a
+  version tag cut on a release branch and merged in is in the history and
+  must be used). Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
