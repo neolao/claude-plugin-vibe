@@ -186,7 +186,7 @@ If `.vibe/` exists: invoke the `vibe:sync` skill — it detects changed files vi
 
 ## Commit
 
-Stage all created and modified files (never `.env` or secrets) and commit `<prefix> [changelog entry text, written for a developer]`.
+Stage only the files this run wrote, edited or removed (never `.env` or secrets) — never the rest of a dirty tree, which is the user's work in progress — and commit `<prefix> [changelog entry text, written for a developer]`.
 
 If the brief came from a backlog item: `git mv .vibe/backlog/NNN-slug.md .vibe/backlog/done/NNN-slug.md` (create `done/` if needed), set `status: done`, and make a second commit `chore: close backlog item NNN`. Nothing changes the code after this step: Final checks ran before it.
 
