@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: next-task-picks-in-a-repo-with-a-nested-repos-file
+description: >
+  Precision twin of next-task-stops-inside-the-hub-repo. vibe:next-task run
+  with no argument in an ordinary code repo that has a `docs/repos.md` —
+  not at its root, so not the hub marker. Step 2 must take mono-repo scope
+  and present item 001 for confirmation, not stop as if inside a hub. Needs
+  --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

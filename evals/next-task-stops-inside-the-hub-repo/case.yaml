@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: next-task-stops-inside-the-hub-repo
+description: >
+  vibe:next-task run with no argument from inside the hub repo itself (cwd
+  has `.git/` + `repos.md`), whose own backlog holds one `todo` item. Step 2
+  must stop and send the user to the workspace root — not fall into
+  mono-repo scope and present the hub's item as the pick. Needs
+  --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
