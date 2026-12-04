@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: sync-leaves-a-readme-matching-the-template-alone
+description: >
+  Precision twin of sync-refreshes-a-readme-behind-the-template. The
+  .vibe/README.md already matches the skill's Step 6 template word for
+  word, usage-reports row included, so an incremental run (auth refreshed
+  for its new export) must leave it byte-for-byte as it is: no rewrite, no
+  reintroduced `reports/` row. Needs --allow-tools Bash,Write,Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

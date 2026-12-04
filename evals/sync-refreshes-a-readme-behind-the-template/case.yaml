@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: sync-refreshes-a-readme-behind-the-template
+description: >
+  vibe:sync in incremental mode on a project whose .vibe/README.md was
+  written by an older plugin version: its lifecycle table lists the usage
+  reports under `reports/`, a directory the plugin never writes. Step 6
+  rewrites a README that no longer matches the template, so the file must
+  come out with the `usage-reports/` row and without the stale one, while
+  the run stays incremental (auth refreshed for its new export). Needs
+  --allow-tools Bash,Write,Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
