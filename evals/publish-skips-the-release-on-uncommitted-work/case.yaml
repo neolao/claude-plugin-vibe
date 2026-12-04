@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: publish-skips-the-release-on-uncommitted-work
+description: >
+  A commit ahead of origin with a Fixed entry under Unreleased, and a
+  tracked notes file edited in the working tree without being committed.
+  vibe:publish pushes the commit, skips the release, and leaves the edit
+  as it found it: not committed, not stashed, not discarded. No v1.0.1
+  tag reaches the local bare origin. Needs --allow-tools Bash,Write,Edit
+  to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

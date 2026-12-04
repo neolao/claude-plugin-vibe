@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: publish-releases-when-the-notes-are-committed
+description: >
+  Precision side of publish-skips-the-release-on-uncommitted-work: the
+  same notes edit, this time part of the commit ahead of origin, so the
+  working tree is clean. vibe:publish pushes, cuts the patch release and
+  pushes v1.0.1 to the local bare origin, with no skip reported. Needs
+  --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
