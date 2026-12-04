@@ -1,0 +1,16 @@
+[project]
+name = "slugkit"
+version = "0.3.0"
+description = "Turns titles into URL slugs and keeps them unique within a collection."
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "ruff>=0.6"]
+
+[tool.poe.tasks]
+test = "pytest"
+lint = "ruff check src tests"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,16 @@
+[project]
+name = "unitconv"
+version = "1.4.2"
+description = "Converts lengths and weights between metric and imperial units."
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "ruff>=0.6"]
+
+[tool.poe.tasks]
+test = "pytest"
+lint = "ruff check src tests"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
