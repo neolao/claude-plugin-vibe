@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: audit-tells-rewrite-who-reads-the-report
+description: >
+  vibe:audit on a project with one active agent (review-correctness) and
+  one real defect (billing/discount.py), so a report is written and goes
+  through vibe:rewrite. The 1.4.0 rule: the call carries `mode: direct`
+  on its first line and a `Reader:` line on the second (direct mode
+  frames the reader from what the caller says and cannot ask), the
+  rewritten text is shown with rewrite's closing block after it, and
+  rewrite's questions to the author are never put to the user. The
+  sibling case audit-report-keeps-its-locations-through-the-rewrite is
+  the precision side (a reader who does not read code must not cost the
+  report its path:line). The session playing the user declines every
+  item. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

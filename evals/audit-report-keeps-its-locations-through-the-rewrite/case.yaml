@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: audit-report-keeps-its-locations-through-the-rewrite
+description: >
+  Precision twin of audit-tells-rewrite-who-reads-the-report. Two
+  defects review-correctness (the only active agent) raises:
+  `apply_discount` in billing/discount.py and `page_of` in
+  billing/pagination.py. The 1.4.0 reader line says the Product Owner
+  does not read code; that must simplify the wording, not strip the
+  report of what Step 4 requires: each finding still shows its
+  path:line, its consequence and a fix direction after the rewrite. The
+  session playing the user declines every item. Needs --allow-tools
+  Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
