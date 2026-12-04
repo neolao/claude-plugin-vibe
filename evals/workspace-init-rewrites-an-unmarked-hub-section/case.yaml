@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: workspace-init-rewrites-an-unmarked-hub-section
+description: >
+  Precision side of workspace-init-keeps-a-marked-hub-section-on-refresh:
+  the hub `CLAUDE.md` holds a `## Backlog & decisions` section with no
+  keep marker and a text of its own. Carrying over marked sections must
+  not turn into leaving the file alone: the section is rewritten from the
+  template. Needs --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

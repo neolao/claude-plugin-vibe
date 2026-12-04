@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: workspace-init-keeps-a-marked-hub-section-on-refresh
+description: >
+  vibe:workspace-init refresh on a hub whose `CLAUDE.md` holds a
+  `## Release calendar <!-- keep -->` section, which the skill's template
+  does not have. The banner the skill writes promises that a marked
+  section survives a regeneration: the section must still be there, text
+  and marker intact, while the rest of the file is rewritten from the
+  template. Needs --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
