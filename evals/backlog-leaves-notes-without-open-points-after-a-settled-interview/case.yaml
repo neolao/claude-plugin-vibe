@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: backlog-leaves-notes-without-open-points-after-a-settled-interview
+description: >
+  Precision twin of backlog-keeps-the-open-points-of-a-partial-interview:
+  the same bare noun phrase ("a notification") goes to vibe:clarify, but
+  the session playing the user answers every question of every round
+  and confirms the summary, so clarify ends `settled`. The 1.5.0 rule
+  only routes what a `partial` leaves open: here `## Notes` must carry
+  no open question — "None.", or constraints and context only — and
+  no answered question may reappear as open. Same prompt pattern as the
+  recall side. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

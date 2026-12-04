@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: backlog-keeps-the-open-points-of-a-partial-interview
+description: >
+  A single-item add whose description is a bare noun phrase ("a
+  notification"): Step 5 hands it to vibe:clarify, the session playing
+  the user answers the first question only and stops the interview, so
+  clarify ends with `CLARIFY-RESULT: partial — …`. The 1.5.0 rule makes
+  the item's `## Notes` carry what the interview left open, as open
+  questions. The sibling case backlog-leaves-notes-without-open-points-
+  after-a-settled-interview is the precision side (every question
+  answered, Notes without an open point). The session has to play the
+  user through clarify's text rounds (AskUserQuestion is never offered
+  in evals): the prompt follows the pattern of
+  backlog-splits-oversized-request. Needs --allow-tools Bash Write Edit
+  to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
