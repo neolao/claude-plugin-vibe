@@ -2,13 +2,13 @@
 name: consult
 description: Reasoned opinion from one of the plugin's experts on a precise point (architecture, UI/UX, API, data, ops…) outside a feature or fix — one read-only consultation, the user decides; not for reviewing a diff, attacking a settled decision, or a local detail with no structural stake
 argument-hint: "[domain: architecture | ui-ux | frontend-design | api-rest | cli-dx | data | linux | ops | realtime-rendering] \"<precise question>\""
-version: 1.0.0
+version: 1.1.0
 model: claude-sonnet-5-5
 ---
 
 # /vibe:consult — Expert Opinion
 
-Get a reasoned, outside opinion from one of the plugin's `vibe:expert-*` agents on **one** precise point: where to put a boundary, which pattern, which HTTP shape, which schema, how it should run in production. An opinion is worth its question and its context: without a precise point and real constraints it produces only generalities. Not for reviewing a diff (the build workflow's internal review), attacking a decision already settled (`/vibe:challenge`), or a local detail with no structural stake — answer those directly.
+Get a reasoned, outside opinion from one of the plugin's `vibe:expert-*` agents on **one** precise point: where to put a boundary, which pattern, which HTTP shape, which schema, how it should run in production. An opinion is worth its question and its context: without a precise point and real constraints it produces only generalities. Three things are not a consultation, and none gets an expert launched or the closing block: a diff to review (the build workflow reviews its own change, `/vibe:audit` reviews a path — say so); a decision already made that the user wants tested ("we picked A, attack that") — say it is `/vibe:challenge`'s and point to it, since an expert weighs options still open; a local detail with no structural stake — answer it directly.
 
 Everything said to the user is written in the language the conversation is being conducted in — never a fixed one.
 
@@ -42,3 +42,5 @@ End with:
 🏛️ Expert <domain> — [Recommendation: <short summary> | No firm recommendation: <why>]
 ---
 ```
+
+The block follows an opinion only: a redirect, a detail answered directly or a question still waiting for its answer ends without it.
