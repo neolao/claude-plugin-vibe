@@ -3,7 +3,7 @@ name: clarify
 description: Interview the user round by round over a plan, idea, or decision until every open branch is settled — finds facts itself, never guesses what only the user can decide. Two modes for the build workflow, `need` (what to solve, for whom) then `implementation` (how), each looking in its own sources before asking. Invoked by other vibe skills, never directly by users.
 argument-hint: "[mode: need | mode: implementation] [subject to clarify — plan, idea, or decision; empty infers it from the current conversation]"
 user-invocable: false
-version: 1.6.4
+version: 1.7.0
 model: claude-sonnet-5-5
 ---
 
@@ -91,6 +91,6 @@ CLARIFY-RESULT: settled
 
 In a mode, `### Other space` follows when the brief, a source or an answer raised a point of the other space (rule 5), and only then: it never lists what the other mode will have to settle, nor a gap found in the docs.
 
-Ended early → `CLARIFY-RESULT: partial — [what is still open]` with the content actually reached; a spike → `CLARIFY-RESULT: partial — spike: <question>` (see the modes). Nothing settled at all → `CLARIFY-RESULT: abandoned`, no sections.
+Ended early → `CLARIFY-RESULT: partial — [what is still open]` with the content actually reached. That first line names every decision left open, each as the question it leaves ("who receives it?", never "the rest" or "some details"), separated by `; `: a caller lifts its open points from that line alone. An open decision appears nowhere else — not under `### Decisions made`, and the `### Synthesis` describes only what was settled, never a guessed answer to an open point. A spike → `CLARIFY-RESULT: partial — spike: <question>` (see the modes). Nothing settled at all → `CLARIFY-RESULT: abandoned`, no sections.
 
 **For every caller**, unless it says otherwise: `settled` and `partial` → the `### Synthesis` replaces the caller's input, the open points of a `partial` are the caller's to handle; `abandoned` → the caller keeps its original input. In a mode, the first line carries the mode (`CLARIFY-RESULT: settled — mode: need`), and a new round's prompt carries the previous round's synthesis and decisions: the result then holds the **full merged set**, previous decisions kept unless the new input contradicts them.
