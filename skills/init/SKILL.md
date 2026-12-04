@@ -2,7 +2,7 @@
 name: init
 description: Initialize or regenerate the project CLAUDE.md and README.md for vibe coding (TDD-first, no manual testing)
 argument-hint: "[optional: project description]"
-version: 1.3.1
+version: 1.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -16,17 +16,19 @@ Scan for manifests — a project may use several stacks: `package.json` (jest/vi
 
 Read from each manifest its name, description, scripts (test, lint, format, build, run) and dependencies; also the directory structure, the existing `CLAUDE.md` (sections marked `<!-- keep -->` are preserved), `.env.example`, CI config, and `$ARGUMENTS`.
 
-**Empty project** (no manifest at all): use `AskUserQuestion` for the project idea (open text) and the stack (Node.js/TS, Python, Rust, Go, or the user's own). If the idea is a vague noun phrase or slogan with no concrete actor, action, or outcome ("an app to manage stuff"), invoke the `vibe:clarify` skill with it; `settled`/`partial` → use its `### Synthesis` as the description, `abandoned` → keep the answer as given. The chosen stack is scaffolded in Step 3.
+**Empty project** (no manifest and no source file): use `AskUserQuestion` for the project idea (open text) and the stack (Node.js/TS, Python, Rust, Go, or the user's own). If the idea is a vague noun phrase or slogan with no concrete actor, action, or outcome ("an app to manage stuff"), invoke the `vibe:clarify` skill with it; `settled`/`partial` → use its `### Synthesis` as the description, `abandoned` → keep the answer as given. The chosen stack is scaffolded in Step 3.
+
+**Code without a manifest** (shell scripts, a static site, Markdown definitions): not an empty project — take the description, stack and type from the files, scaffold nothing. `AskUserQuestion` before adding any test or lint tooling. Declined → the template's test and lint lines say the project has none, Step 5 runs only the commands that exist, and the `review-tests` row is `❌` with the reason "no test suite, by deliberate choice"; with no dependency manifest, `review-dependencies` is `❌` too.
 
 **Project language** (always asked): "What language should generated content for this project (documentation, backlog items, comments, etc.) be written in?" — the current `## Project language` value first if one exists, otherwise English and French first; "Other" for anything else.
 
 ## Step 2 — Gaps and review agents
 
-Missing test framework or style tooling → installed in Step 3. Review agents for the `CLAUDE.md` table — one row per agent of the Step 4 template, so that the first review has no row to add: the first two rows are written as they stand (`.vibe/` will exist after Step 5); `review-solid` if the project has classes, interfaces, or a modular architecture; `review-performance` if it is an API, server, full-stack app, or has a real-time render loop; `review-web-security` if it exposes HTTP endpoints — mark it `✅ (dynamic)` only if the user wants a locally-run instance probed as well; `review-ddd` if an explicit domain layer exists (`domain/`, `entities/`, `aggregates/`, or equivalent vocabulary); `review-alternative-design` only if the user asked for it.
+Missing test framework or style tooling → installed in Step 3, unless declined in Step 1. Review agents for the `CLAUDE.md` table — one row per agent of the Step 4 template, so that the first review has no row to add: the first two rows are written as they stand (`.vibe/` will exist after Step 5), an agent turned off in Step 1 or by a kept row leaving them for a row of its own; `review-solid` if the project has classes, interfaces, or a modular architecture; `review-performance` if it is an API, server, full-stack app, or has a real-time render loop; `review-web-security` if it exposes HTTP endpoints — mark it `✅ (dynamic)` only if the user wants a locally-run instance probed as well; `review-ddd` if an explicit domain layer exists (`domain/`, `entities/`, `aggregates/`, or equivalent vocabulary); `review-alternative-design` only if the user asked for it.
 
 Regeneration: a row of the existing table that records a choice of the user is carried over unchanged, mark and reason, without asking again — a `✅ (dynamic)` mark, an active `review-alternative-design`, a reason that says the user chose ("by deliberate choice", "explicit opt-out", "requested by the user"). Every other row is decided again from the code as it is now.
 
-Then invoke the `vibe:tasks` skill with: `Bootstrap / install tooling` (only when the project is empty or tooling is missing) → `Write CLAUDE.md` → `Run lint, tests, and vibe:sync` → `Create/update README`.
+Then invoke the `vibe:tasks` skill with: `Bootstrap / install tooling` (only when the project is empty or tooling is to be installed) → `Write CLAUDE.md` → `Run lint, tests, and vibe:sync` → `Create/update README`.
 
 ## Step 3 — Bootstrap / install tooling
 
