@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: auto-resumes-between-items-with-the-limit-left
+description: >
+  Step 0's `running`, `current` unset row, which no other case reaches: the
+  run of 3 was interrupted between two items, with 002's verdict written to
+  the state file but not committed. The resume must commit it as
+  `wip: resume auto run` and keep the file's limit of 3, counting 001 and
+  002 once: exactly one more item ships. Needs --allow-tools Bash Write Edit
+  to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
