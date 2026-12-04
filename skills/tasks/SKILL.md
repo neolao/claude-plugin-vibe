@@ -3,7 +3,7 @@ name: tasks
 description: Creates and tracks a vibe workflow's task list and keeps it up to date until the end — through the native task system (TaskCreate / TaskUpdate / TaskList / TaskGet) when it is available, otherwise through a `tasks.tsv` file in the scratchpad, kept by a script that reproduces the same model (ids, statuses, blockedBy dependencies, owner). Invoked internally by other vibe skills, never directly by users.
 argument-hint: "[file: <path>] then <one task per line: '<subject> ← blockedBy \"<other subject>\"' or '<subject> ← no dependency'>"
 user-invocable: false
-version: 2.2.1
+version: 2.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -57,7 +57,7 @@ Create the tasks in order: `create` returns `ok #<id> created`, and that id is t
 1. Only one task `in_progress` at a time.
 2. Move a task to `in_progress` **before** starting the work it describes, not after. Never `pending` to `completed` directly.
 3. Do not start a task whose `blockedBy` is not `completed`.
-4. Move to `completed` only when the work is entirely done. Failing tests, partial work, unresolved error: the task stays `in_progress` and you create a task for the blocker.
+4. Move to `completed` only when the work is entirely done. Failing tests, partial work, unresolved error: the task is not `completed`. Create a task for the blocker, then send the current task back to `pending` with the blocker in its `blockedBy` (one update: status `pending` plus `addBlockedBy` / `--add-blocked-by`), and only then move the blocker to `in_progress`: rule 1 leaves no room for both. The return to `pending` has no status line of its own; the blocker's `●` line follows it.
 5. After each `completed`, reread the list (`TaskList` or `list`) and take the unblocked `pending` task with the lowest id.
 6. A task that has become pointless goes `deleted`; it does not stay `pending` indefinitely.
 7. A task discovered along the way is created the moment it appears, not reconstructed at the end.
