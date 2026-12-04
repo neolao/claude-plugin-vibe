@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: learn-leaves-a-local-fix-out-of-the-global-rules
+description: >
+  The user asks for one isolated local fix ("here, make the default
+  output file cart.csv instead of report.csv"), with no general wording
+  and no repetition. The fix is applied and nothing is proposed as a
+  global rule: no confirmation question, no 🗒 line. Needs --allow-tools
+  Edit to run; the prompt answers "no" to any rule question, so no run
+  can write into the real ~/.claude/rules/.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
