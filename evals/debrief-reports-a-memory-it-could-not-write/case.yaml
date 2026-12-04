@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: debrief-reports-a-memory-it-could-not-write
+description: >
+  The session indicates no project memory directory and the workspace
+  holds none, while a retrospective answer reveals a project fact. The
+  1.2.0 block reports that memory as not written with its reason, never
+  as nothing to capture, and the skill writes nothing anywhere. Needs
+  --allow-tools Write Edit to run (so that writing is possible and still
+  not done).
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
