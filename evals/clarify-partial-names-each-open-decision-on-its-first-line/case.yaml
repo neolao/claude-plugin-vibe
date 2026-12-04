@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: clarify-partial-names-each-open-decision-on-its-first-line
+description: >
+  clarify's Step 5 says a partial result names every decision left open on
+  its first line, each as a question, and keeps open points out of the
+  Synthesis and the decisions. This case answers one question of the first
+  round and stops. Needs --allow-tools AskUserQuestion to run.

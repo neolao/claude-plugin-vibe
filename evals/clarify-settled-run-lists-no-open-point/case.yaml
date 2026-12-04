@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: clarify-settled-run-lists-no-open-point
+description: >
+  Precision twin of clarify-partial-names-each-open-decision-on-its-first-line:
+  when the user answers every question and confirms, the result is settled
+  and its first line carries no open point. Needs --allow-tools
+  AskUserQuestion to run.
