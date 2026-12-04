@@ -28,7 +28,7 @@ There is no one to answer a question: every gate resolves itself and the run end
 | Broken build | report and stop | verdict `aborted — broken build` |
 | Plan approval | wait for explicit approval | plan self-approved; written into the report instead of presented |
 | 3 failed attempts (any self-correction loop below) | escalation-log entry, then stop and report | escalation-log entry + `wip:` commit + verdict `blocked — [one-line diagnosis]` |
-| Pre-existing test failures | ask "track them in the backlog?" | create the backlog item via `vibe:backlog` without asking |
+| Pre-existing test failures | ask "track them in the backlog?" | create the backlog item via `vibe:backlog` without asking: pass one fully specified description of a single item (actor, action, observable outcome, the failing test names) so it neither offers a split nor asks for clarification; if it asks anyway, answer "one item, as described" and record that as an assumption |
 | Scope drift | ask "widen the plan to cover this, or drop it and stay in scope?" | stay in scope, record the dropped action in the report's **Skipped** line |
 | Conflict between two plan requirements | different priorities → the higher wins silently and the arbitration is reported; same priority → ask which prevails | pick the reading closest to the brief, record it as an assumption |
 
