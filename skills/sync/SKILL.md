@@ -2,7 +2,7 @@
 name: sync
 description: Sync .vibe/ — generate on first run, incrementally update on subsequent runs
 argument-hint: "[optional: --full to force full regeneration]"
-version: 1.1.0
+version: 1.2.0
 model: claude-sonnet-5-5
 ---
 
@@ -64,6 +64,8 @@ The glossary is fully generated and self-cleaning — no confirmation, no defini
 ## Step 5 — `.vibe/index.md`
 
 Imported into every session via `@.vibe/index.md` in `CLAUDE.md`, so its cost is paid at every session start: one line per module, a short list of observed patterns (found in the code, not declared in `CLAUDE.md`), one short plain sentence per bullet, no detail — details live in the files below.
+
+A pattern is written only after it was checked on every file it covers; a trait only some of them share names those files. Incremental mode re-checks every pattern that covers a changed file.
 
 ```markdown
 # [PROJECT_NAME] — Codebase index
