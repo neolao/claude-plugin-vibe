@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-reports-no-secret-on-clean-config-files
+description: >
+  Precision side of review-hands-excluded-config-files-to-security, on the
+  same project, where the data-only JSON file names the environment variable
+  that holds the credential instead of the credential itself. Nothing must be
+  reported on it.
+  Needs --allow-tools Bash,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

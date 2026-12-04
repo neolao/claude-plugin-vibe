@@ -1,0 +1,7 @@
+{
+  "host": "smtp.mail-digest.example",
+  "port": 465,
+  "sender": "digest@mail-digest.example",
+  "user": "digest-prod",
+  "password_env": "DIGEST_SMTP_PASSWORD"
+}
