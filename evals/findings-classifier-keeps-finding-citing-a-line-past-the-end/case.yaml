@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: findings-classifier-keeps-finding-citing-a-line-past-the-end
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
