@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: next-task-forced-pick-shows-no-runner-up
+description: >
+  Forced pick `002 in billing-api` at a workspace root holding three
+  other eligible items. A forced pick was not ranked: Step 6 shows that
+  item alone, with no runner-up and no ranking rationale, then ends on one
+  line once the user declines. Needs --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

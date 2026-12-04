@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: next-task-ranked-pick-keeps-its-runner-up
+description: >
+  Precision twin of next-task-forced-pick-shows-no-runner-up. Same
+  workspace, no argument: the pick comes from the ranking, so Step 6 still
+  shows 1–2 runner-ups next to it. Needs --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
