@@ -2,7 +2,7 @@
 name: audit
 description: Audit an existing codebase — runs the active review agents on the whole repo (or a path), has the findings classified, reports them by level, then turns the ones you pick into backlog items; fixes nothing. For taking over a project or a periodic health check
 argument-hint: "[optional: a path to restrict the audit; empty audits the whole codebase]"
-version: 1.0.0
+version: 1.1.0
 model: claude-sonnet-5-5
 ---
 
@@ -22,6 +22,8 @@ Invoke `vibe:review` with the scope (no `mode: internal` line). It runs the agen
 
 Keep its `REVIEW flipped rows` for Step 6.
 
+No finding under `## REVIEW findings`: say so, naming the agents that ran, and go straight to Step 6 — there is nothing to classify, report or queue.
+
 ## Step 3 — Classify
 
 Launch `vibe:findings-classifier` with every raw finding, the type of deliverable "code", the working directory, and as the request: "no request — judge each finding against the project's `CLAUDE.md` conventions and its `.vibe/` map". An agent that failed is relaunched once; a second failure is reported, not skipped.
@@ -34,7 +36,7 @@ Present the kept findings by level (high, then medium), grouped by theme (archit
 
 ## Step 5 — Backlog
 
-Propose backlog items for the high and medium findings, **grouped by cause** — several findings with one fix are one item. Low findings never become items. The user picks which to create, and can edit titles.
+Propose backlog items for the high and medium findings, **grouped by cause** — several findings with one fix are one item. Low findings never become items. No high or medium finding kept: say that nothing is worth an item and go to Step 6. The user picks which to create, and can edit titles.
 
 Nothing picked: write nothing. Otherwise invoke `vibe:backlog` with the picked items as a batch (it numbers, writes and commits them).
 
