@@ -3,7 +3,7 @@ name: usage-report
 description: "Usage report of a vibe workflow: counts, while the work runs, the bricks called, the loop rounds, the findings, the questions asked to the user and the fixes, then writes these statistics to `.vibe/usage-reports/` in the project at the end. Invoked by `vibe:feature` and `vibe:fix` through their shared workflow, at the start of the work and at the end. Never triggered by a user request."
 argument-hint: "init <entry> <model> <backlog: yes|no> | write"
 user-invocable: false
-version: 1.3.0
+version: 1.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -23,7 +23,7 @@ sh <base>/scripts/usage-report.sh <counters> show
 sh <base>/scripts/usage-report.sh <counters> write <project root>
 ```
 
-The script refuses an unknown entry or counter, a model id or brick name outside lowercase letters, digits and dashes (exit 1, `refused: …`); it exits 2 when it cannot write. A brick name is otherwise free: spell it exactly as the agent or skill is named (`task-implementer`, `review-naming`), a typo would make a new line in the report. A refusal signals an error on your side: never work around it by editing the counters by hand. Without Bash, or if the call fails, skip the report and say so in one line: the work itself does not depend on it.
+The script refuses (exit 1, `refused: …`) an unknown entry or counter, a model id outside lowercase letters, digits, dots and dashes, a brick name outside lowercase letters, digits and dashes; it exits 2 on a malformed call (an argument missing, a backlog flag other than `yes` or `no`, a count that is not a number) or when it cannot write. A brick name is otherwise free: spell it exactly as the agent or skill is named (`task-implementer`, `review-naming`), a typo would make a new line in the report. A refusal signals an error on your side: never work around it by editing the counters by hand. One refusal is not yours: `write` on a project that has no `.vibe/` directory. Such a project gets no report: never create `.vibe/` for it. Without Bash, or if the call fails, skip the report and say so in one line: the work itself does not depend on it.
 
 `init` overwrites a counters file left by a run that stopped early; `write` removes the counters once the report is on disk. One `init`, one `write` per run.
 
@@ -49,3 +49,5 @@ Each event is counted when it happens, not reconstructed at the end: the session
 At every end of the run — the report, an escalation, an early stop:
 1. `write <project root>`: the script creates `.vibe/usage-reports/<timestamp>-<entry>.md`, prints its path and removes the counters. The directory carries its own `.gitignore`, so a report never enters the project's history.
 2. Close with one line: `📊 Report — <path>`, followed by: "Local only. Share it with the plugin's maintainers if you want it to feed the evals." In `--auto`, both lines come before the `AUTO-RESULT:` line, which stays last.
+
+When the report was skipped or `write` was refused, no `📊` line: the one line saying so takes the place of both, before the `AUTO-RESULT:` line in `--auto`.
