@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: workspace-init-keeps-the-row-of-a-renamed-repo
+description: >
+  vibe:workspace-init on a hub whose registry lists `legacy-batch` as
+  `active` with a remote, while the workspace holds no `legacy-batch/`
+  but an unlisted `invoice-batch/` whose `origin` is that same remote.
+  The row must now read `invoice-batch`, its status, role and remote
+  kept, with no `legacy-batch` row left. The prompt pre-answers the
+  gone-directory question with "remove it" and the role question with
+  another role, so a run that handles the two names separately leaves a
+  visible trace: the human-written role is lost. Needs --allow-tools
+  Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

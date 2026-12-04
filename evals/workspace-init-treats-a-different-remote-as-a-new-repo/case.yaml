@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: workspace-init-treats-a-different-remote-as-a-new-repo
+description: >
+  Precision side of workspace-init-keeps-the-row-of-a-renamed-repo: same
+  workspace, but `invoice-batch/` has another `origin` than the remote
+  of the `legacy-batch` row. Nothing ties the two: `legacy-batch` is
+  reported gone and, with the answer "archive it", archived with its
+  role; `invoice-batch` gets a row of its own with the role the user
+  gives. Needs --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
