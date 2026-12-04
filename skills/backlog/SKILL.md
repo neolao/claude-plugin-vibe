@@ -2,7 +2,7 @@
 name: backlog
 description: Manage the feature backlog — list tasks, add one or several items, or remove an item
 argument-hint: "[feature description to add] | <multi-line list> | remove NNN | (empty to list all)"
-version: 1.3.0
+version: 1.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -10,7 +10,7 @@ model: claude-sonnet-5-5
 
 Manage `.vibe/backlog/`: one Markdown file per item, `NNN-slug.md`, with a `status` frontmatter (`todo`, `in_progress`, `blocked`, `done`). `blocked` is set by an autonomous `--auto` run that hit a dead end; the reason is in a `## Blocked` section at the end of the file. Done items live in `done/`.
 
-An item's text — title, description, criteria, notes — is written in the language `CLAUDE.md`'s `## Project language` section names; failing that, the language the README already uses, then the conversation's. Whatever the language, the frontmatter (`status`, `depends_on` and their values), the headings of the template in Step 8, the slug and the commit messages stay verbatim: `/vibe:feature`, `/vibe:auto` and `/vibe:next-task` read them by name. Every user-facing message is written in the conversation's language. If this skill creates files and stops before its report, commit them as `wip: [short description]` first.
+An item's text — title, description, criteria, notes — is written in the language `CLAUDE.md`'s `## Project language` section names; failing that, the language the README already uses, then the conversation's. Whatever the language, the frontmatter (`status`, `depends_on` and their values), the headings of the template in Step 8, the slug and the commit messages stay verbatim: `/vibe:feature`, `/vibe:auto` and `/vibe:next-task` read them by name. Every user-facing message is written in the conversation's language. If this skill creates files and stops before its report, commit them as `wip: [short description]` first. Every commit of this skill, that one included, stages only the files this run wrote, edited or removed — never the rest of a dirty tree, which is the user's work in progress.
 
 ## Step 1 — Mode
 
