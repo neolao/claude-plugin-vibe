@@ -2,7 +2,7 @@
 name: backlog
 description: Manage the feature backlog — list tasks, add one or several items, or remove an item
 argument-hint: "[feature description to add] | <multi-line list> | remove NNN | (empty to list all)"
-version: 1.2.0
+version: 1.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -10,7 +10,7 @@ model: claude-sonnet-5-5
 
 Manage `.vibe/backlog/`: one Markdown file per item, `NNN-slug.md`, with a `status` frontmatter (`todo`, `in_progress`, `blocked`, `done`). `blocked` is set by an autonomous `--auto` run that hit a dead end; the reason is in a `## Blocked` section at the end of the file. Done items live in `done/`.
 
-Every user-facing message is written in the conversation's language. If this skill creates files and stops before its report, commit them as `wip: [short description]` first.
+An item's text — title, description, criteria, notes — is written in the language `CLAUDE.md`'s `## Project language` section names; failing that, the language the README already uses, then the conversation's. Whatever the language, the frontmatter (`status`, `depends_on` and their values), the headings of the template in Step 8, the slug and the commit messages stay verbatim: `/vibe:feature`, `/vibe:auto` and `/vibe:next-task` read them by name. Every user-facing message is written in the conversation's language. If this skill creates files and stops before its report, commit them as `wip: [short description]` first.
 
 ## Step 1 — Mode
 
@@ -55,7 +55,7 @@ Highest `NNN` prefix across `.vibe/backlog/` **and** `done/`, plus one, zero-pad
 
 ## Step 7 — Title, slug, criteria, dependencies
 
-Title: 3–7 words, title case, taken or summarized from the description. Slug: kebab-case of the title. 2–4 acceptance criteria, each specific, observable, and falsifiable, from the user's or system's perspective ("User can…", "System returns…") — never "works correctly". Dependencies: another item named by number ("after 003") or by a matching title goes into `depends_on` as zero-padded numbers — only if that item exists (top level or `done/`): a number with no file is left out and named in the report, since an item waiting on a dependency that does not exist is never eligible for `/vibe:auto`. When uncertain, omit the field.
+Title: 3–7 words, title case, taken or summarized from the description. Slug: kebab-case of the title, ASCII only (accents stripped), so that `NNN-slug` matches the reference form of Step 1. 2–4 acceptance criteria, each specific, observable, and falsifiable, from the user's or system's perspective ("User can…", "System returns…") — never "works correctly". Dependencies: another item named by number ("after 003") or by a matching title goes into `depends_on` as zero-padded numbers — only if that item exists (top level or `done/`): a number with no file is left out and named in the report, since an item waiting on a dependency that does not exist is never eligible for `/vibe:auto`. When uncertain, omit the field.
 
 ## Step 8 — Write the file
 
