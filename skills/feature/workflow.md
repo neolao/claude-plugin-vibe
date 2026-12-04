@@ -66,6 +66,8 @@ Before the first step, invoke the `vibe:usage-report` skill with `init <entry> <
 
 If the **entire** `$ARGUMENTS` matches `^\d+(-[\w-]+)?$` (`3`, `003`, `003-oauth`), it is a backlog reference:
 
+First, if the repo root holds a `repos.md` (a hub repo): stop and report "This is a hub repo: its backlog items are Product Owner decisions about the workspace, not implementable work. Run `/vibe:next-task` to pick work in a sibling repo." — in `--auto`, verdict `aborted — hub repo items are not implementable`; the item is left untouched.
+
 1. Zero-pad the number to 3 digits and find `.vibe/backlog/NNN-*.md`. If absent: stop and report "No backlog item `NNN` found in `.vibe/backlog/`. Run `/vibe:backlog` to list existing items."
 2. The brief is the item's title (first `# ` heading), `## Description`, and `## Acceptance Criteria`.
 3. If the frontmatter has `depends_on`, read each dependency's `status` (top level or `done/`). Unless all are `done`: list the blocking items (number, title, status) and ask "Some dependencies are not finished yet. Do you want to continue anyway?" — proceed only on explicit confirmation.
