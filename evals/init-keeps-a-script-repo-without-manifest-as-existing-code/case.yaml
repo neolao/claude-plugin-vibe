@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: init-keeps-a-script-repo-without-manifest-as-existing-code
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
