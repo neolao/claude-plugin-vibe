@@ -56,7 +56,7 @@ When a self-correction loop exhausts its 3 attempts, append an entry to `.vibe/e
 **Status:** open
 ```
 
-The only permitted later mutation: `Status:` → `resolved (YYYY-MM-DD)` when later work resolves it. Each entry counts `report incr escalations`.
+The only permitted later mutation: `Status:` → `resolved (YYYY-MM-DD)` when later work resolves it. Each entry counts `incr escalations`.
 
 ## Usage report
 
@@ -118,7 +118,7 @@ Once the plan is approved, invoke the `vibe:tasks` skill once with the skill's t
 
 ## Red → green — delegated
 
-Each sub-task's tests and code are written by the `vibe:task-implementer` agent (Agent tool, `subagent_type: "vibe:task-implementer"`, `run_in_background: false`), out of your context: your context stays short and the task list stays in front of you. Count `report brick task-implementer`. Its prompt contains the sub-task (subject, description, completion criterion, the tests the skill specifies), the settled framing (the need's synthesis and decisions, the implementation's decisions, the files to touch), the project's conventions (`CLAUDE.md`) and test command, the Red and Green rule blocks below (four paragraphs) **quoted verbatim**, and the grids the Internal review will judge the code on: for each review agent active on the project (the `## Review agents` table in `CLAUDE.md`, or `vibe:review`'s defaults without one), its checklist from `${CLAUDE_PLUGIN_ROOT}/agents/<name>.md` condensed to a few lines — read them once per run and reuse the summary. Add the user's global rules (`~/.claude/rules/*.md`, those `/vibe:learn` writes), read and quoted as they are: a sub-agent does not necessarily receive them by itself. On a correction round, add the findings to handle with their level.
+Each sub-task's tests and code are written by the `vibe:task-implementer` agent (Agent tool, `subagent_type: "vibe:task-implementer"`, `run_in_background: false`), out of your context: your context stays short and the task list stays in front of you. Count `brick task-implementer`. Its prompt contains the sub-task (subject, description, completion criterion, the tests the skill specifies), the settled framing (the need's synthesis and decisions, the implementation's decisions, the files to touch), the project's conventions (`CLAUDE.md`) and test command, the Red and Green rule blocks below (four paragraphs) **quoted verbatim**, and the grids the Internal review will judge the code on: for each review agent active on the project (the `## Review agents` table in `CLAUDE.md`, or `vibe:review`'s defaults without one), its checklist from `${CLAUDE_PLUGIN_ROOT}/agents/<name>.md` condensed to a few lines — read them once per run and reuse the summary. Add the user's global rules (`~/.claude/rules/*.md`, those `/vibe:learn` writes), read and quoted as they are: a sub-agent does not necessarily receive them by itself. On a correction round, add the findings to handle with their level.
 
 Its `## IMPLEMENTATION report` is a claim, not a proof: re-run the test command yourself once and compare with the last entry of its **Commands run**. A report whose commands do not show a failing run before a passing one is a red step skipped: re-launch with that remark. Its **Doubts** go through the "Framing round" gate, then re-launch with the answers — that re-launch does not count below. **Attempts are yours alone**: three launches on the same sub-task in the same round without a green, sourced report → the "3 failed attempts" gate. The count restarts with each round. The red and green rules it must apply:
 
@@ -148,7 +148,7 @@ Once every sub-task is green, review the change before shipping it. The scope is
 - the `vibe:review` skill (Skill tool) with `mode: internal` on its first line, then the scope, one file per line: it runs the active review agents and returns their raw findings under `## REVIEW findings`;
 - the `vibe:requirements-reviewer` agent (Agent tool, `subagent_type: "vibe:requirements-reviewer"`) with the request (the need's `### Decisions made`, quoted verbatim, and the backlog item's acceptance criteria when there is one), the scope, and "code against its brief".
 
-Count `report incr findings.raised <n>` with the total. A brick that errors, times out or returns no parseable heading is launched once more; a second failure is an escalation-log entry and the "3 failed attempts" gate — never "no findings".
+Count `incr findings.raised <n>` with the total. A brick that errors, times out or returns no parseable heading is launched once more; a second failure is an escalation-log entry and the "3 failed attempts" gate — never "no findings".
 
 **Classify.** Launch the `vibe:findings-classifier` agent with every raw finding (agent, reference, observation), the same request, "code" as the type of deliverable, and the working directory. Count `findings.dropped`, `findings.merged`, `findings.high`, `findings.medium`, `findings.low` from its output. Its `DOUBTS` go through the "Framing round" gate; each answer reclassifies the finding it was about. The same relaunch rule applies to a failed classifier.
 
