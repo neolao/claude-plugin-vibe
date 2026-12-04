@@ -2,7 +2,7 @@
 name: workspace-init
 description: Set up or refresh a multi-repo workspace from the parent folder of its sibling repos — the hub repo (repos registry, cross-repo backlog and decisions) that /vibe:next-task reads, and the local, untracked workspace-root CLAUDE.md that indexes the hub and the siblings
 argument-hint: "[hub repo dir name, e.g. roadmap] (only used on first bootstrap)"
-version: 1.2.1
+version: 1.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -58,7 +58,7 @@ Then create `.vibe/backlog/` and `.vibe/decisions/` in the hub if absent, each w
 
 ## Step 5 — Hub repo `CLAUDE.md`
 
-Written here, not by `vibe:init` (whose stack detection and DoD assume application code):
+Written here, not by `vibe:init` (whose stack detection and DoD assume application code). On a refresh, rewrite the file from this template, carrying over unchanged the vision paragraph and every section whose heading carries `<!-- keep -->`, a section the template does not have included:
 
 ```markdown
 # CLAUDE.md — [hub repo name] (workspace hub — no code)
