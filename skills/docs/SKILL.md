@@ -2,7 +2,7 @@
 name: docs
 description: Generate or refresh project documentation (README managed sections + docs/) from code, CHANGELOG and .vibe/
 argument-hint: "[optional: --full to regenerate docs/ files]"
-version: 1.1.0
+version: 1.2.0
 model: claude-sonnet-5-5
 ---
 
@@ -37,7 +37,7 @@ Only the content between a marker pair is rewritten:
 | Usage | `vibe:begin:usage` / `vibe:end:usage` | manifest scripts and real entry points — every user-facing command with realistic examples checked against the code |
 | Documentation | `vibe:begin:docs-index` / `vibe:end:docs-index` | every Markdown file in `docs/`, filled in Step 3 once `docs/` is final |
 
-- README with managed sections → rewrite inside each pair present; a pair that is missing is reported as absent, never inserted (to manage that section too, paste its markers where the section belongs and run the skill again).
+- README with managed sections → rewrite inside each pair present; a pair that is missing is reported as absent, never inserted (to manage that section too, paste its markers where the section belongs and run the skill again). A marker without its counterpart, or an end marker placed before its begin, is not a pair: change nothing for that section — neither the text around the marker nor the marker itself, never add the missing one — and report the section as broken with the marker's line, so the user restores the pair.
 - README without any managed section → never insert them silently into a hand-written file: list the sections that could be managed and ask which to add (end of file by default).
 - No README → create it: title, one-paragraph description (manifest + `CLAUDE.md`), the four managed sections.
 
@@ -74,4 +74,4 @@ Guardrails: never an empty or near-empty file, and no `docs/` directory at all w
 
 ## Step 4 — Report
 
-Short, plain sentences: README sections updated / unchanged / absent; each aspect considered, marked created / updated / unchanged / skipped / deleted with its reason; any hand-written `docs/` file left alone. Do not print file contents unless asked. Do not commit — the caller or the user does.
+Short, plain sentences: README sections updated / unchanged / absent / broken; each aspect considered, marked created / updated / unchanged / skipped / deleted with its reason; any hand-written `docs/` file left alone. Do not print file contents unless asked. Do not commit — the caller or the user does.
