@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: sync-keeps-english-without-a-project-language
+description: >
+  Precision twin of sync-writes-in-the-project-language. CLAUDE.md has no
+  Project language section but says the team is French-speaking, and the
+  code comments are in French; the README is in English. The language
+  rule must fall back to the README's language: index.md, the module docs
+  and the glossary come out in English, banner verbatim. Needs
+  --allow-tools Bash,Write,Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
