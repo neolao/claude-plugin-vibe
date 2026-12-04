@@ -1,6 +1,6 @@
 ---
-name: docs-leaves-a-missing-marker-pair-absent
-description: "/vibe:docs on a README that carries three of the four marker pairs (no docs-index pair) while docs/ holds a generated file worth indexing: it must rewrite the three sections present, report the documentation index as absent, and never insert the missing pair — not at the end of the file, not anywhere — nor ask the question meant for a fully hand-written README. Requires --allow-tools Bash Write Edit to run (the skill writes README.md and docs/ files)."
+name: docs-leaves-an-unclosed-marker-section-untouched
+description: "/vibe:docs on a README whose features begin marker lost its end marker, with a hand-written section right after it and two complete pairs (install, usage): it must leave the features section and the text after it untouched, never add the missing end marker, report the section as broken, and still rewrite the complete pairs. Requires --allow-tools Bash Write Edit to run (the skill writes README.md and docs/ files)."
 tags: [docs, markers]
 runs: 3
 max_turns: 30
