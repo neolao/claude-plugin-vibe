@@ -2,7 +2,7 @@
 name: docs
 description: Generate or refresh project documentation (README managed sections + docs/) from code, CHANGELOG and .vibe/
 argument-hint: "[optional: --full to regenerate docs/ files]"
-version: 1.2.0
+version: 1.2.1
 model: claude-sonnet-5-5
 ---
 
@@ -62,7 +62,7 @@ Only the content between a marker pair is rewritten:
 | `docs/development.md` | local setup, build, project conventions | setup takes more than one obvious command |
 | `docs/<aspect>.md` | any other substantial aspect, name kept stable across runs | it would confuse a new developer otherwise |
 
-Guardrails: never an empty or near-empty file, and no `docs/` directory at all when no aspect qualifies; never a paraphrase of `.vibe/` or the README — each doc gives a reading those sources do not; a generated file whose aspect disappeared from the code is deleted and reported; a `docs/` file without the banner is hand-written — leave it alone and mention it.
+Guardrails: never an empty or near-empty file, and no `docs/` directory at all when no aspect qualifies; never a paraphrase of `.vibe/` or the README — each doc gives a reading those sources do not; a generated file whose aspect disappeared from the code is deleted and reported; a `docs/` file without the banner is hand-written — leave it alone and mention it; when it holds the name of an aspect file, that aspect is skipped with that reason — never overwritten, never written to a second file under another name.
 
 **Diagrams**: when one explains better than prose, embed a ` ```mermaid ` block derived from the code, ~15 nodes max, always paired with explanatory text.
 
