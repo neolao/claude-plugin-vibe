@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: backlog-stages-every-file-of-its-own-run
+description: >
+  Precision twin of backlog-leaves-unrelated-changes-out-of-the-commit,
+  on the same dirty tree (src/app.py modified, src/export.py untracked):
+  a batch of two entries. The 1.4.0 rule reads "only the files this run
+  wrote", not "only one file": the single batch commit must hold both
+  new items, 003 and 004, and nothing from src/, with src/app.py still
+  modified afterwards. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

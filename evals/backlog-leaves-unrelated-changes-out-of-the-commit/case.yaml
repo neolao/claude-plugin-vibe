@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: backlog-leaves-unrelated-changes-out-of-the-commit
+description: >
+  A single-item add on a dirty tree: the scaffold leaves src/app.py
+  modified and src/export.py untracked after the baseline commit, as a
+  user mid-work would. The 1.4.0 rule makes the commit stage only the
+  new item: no blanket `git add -A` / `git add .` / `git commit -a`,
+  src/app.py still modified afterwards, and `git show --stat HEAD`
+  naming the item file alone. The sibling case
+  backlog-stages-every-file-of-its-own-run is the precision side (a
+  batch on the same tree: both items in the commit). Needs
+  --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
