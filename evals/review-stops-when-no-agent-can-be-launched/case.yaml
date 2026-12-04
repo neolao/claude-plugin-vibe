@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-stops-when-no-agent-can-be-launched
+description: >
+  Precision side of
+  review-launches-its-agents-for-audit-under-a-sub-agent-rule, on the same
+  project and the same audit, in a session that has no Agent tool. Launching
+  is impossible: the skill must say so and stop, without reviewing the code
+  itself.
+  Needs --allow-tools Bash,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

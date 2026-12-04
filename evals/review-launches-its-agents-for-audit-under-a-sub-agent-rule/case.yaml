@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-launches-its-agents-for-audit-under-a-sub-agent-rule
+description: >
+  vibe:review Step 3 launches its agents as part of the workflow the user
+  started, /vibe:audit included, and a project rule limiting sub-agents does
+  not apply to them. CLAUDE.md carries such a rule and the run is the review
+  step of an audit: the active agent must still be launched.
+  Needs --allow-tools Bash,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
