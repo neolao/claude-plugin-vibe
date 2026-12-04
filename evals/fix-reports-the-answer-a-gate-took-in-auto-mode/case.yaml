@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: fix-reports-the-answer-a-gate-took-in-auto-mode
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
