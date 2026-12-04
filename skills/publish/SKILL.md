@@ -3,7 +3,7 @@ name: publish
 description: Pushes the current repo's commits, cuts a release when the changelog warrants one, pushes the tag, verifies the pushed commit's CI run, and creates a forge release when possible. Invoked internally by vibe:auto (--push) and vibe:next-task — the only place in the plugin that pushes.
 argument-hint: "(no arguments — operates on the current repo)"
 user-invocable: false
-version: 1.1.1
+version: 1.1.2
 model: claude-sonnet-5-5
 ---
 
@@ -39,7 +39,7 @@ A run that concludes failed or cancelled is a first-class blocker for Step 5: na
 
 ## Step 4 — Forge release (best-effort, GitHub only)
 
-If a version was tagged, `gh` is available and authenticated, and `origin` is a `github.com` remote: `gh release create vX.Y.Z --title vX.Y.Z --notes-file <file>` where the file holds the `## [X.Y.Z]` section of `CHANGELOG.md` (its entries, without the heading) — not `--notes-from-tag`: the tag `vibe:release` creates is lightweight and carries no message. Otherwise skip and say so — nothing depends on it.
+If a version was tagged, `gh` is available and authenticated, and `origin` is a `github.com` remote: `gh release create vX.Y.Z --title vX.Y.Z --notes-file <file>` where the file holds the `## [X.Y.Z]` section of `CHANGELOG.md` (its entries, without the heading) — not `--notes-from-tag`: the message of the annotated tag `vibe:release` creates opens with a `vX.Y.Z` line, which would repeat the title in the notes. Otherwise skip and say so — nothing depends on it.
 
 ## Step 5 — Result
 
