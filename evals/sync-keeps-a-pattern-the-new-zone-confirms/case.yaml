@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: sync-keeps-a-pattern-the-new-zone-confirms
+description: >
+  Precision twin of sync-corrects-a-pattern-the-new-zone-breaks. The new
+  uncommitted src/notify/ module exports a plain function like auth and
+  billing, so the re-check of the observed pattern "each module exports
+  plain functions, no classes" confirms it: the bullet must stay word for
+  word — not hedged, not restricted to a subset — while notify gets its
+  module doc and index line. Needs --allow-tools Bash,Write,Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

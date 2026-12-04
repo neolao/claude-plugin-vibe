@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: sync-corrects-a-pattern-the-new-zone-breaks
+description: >
+  vibe:sync in incremental mode over an uncommitted new source directory
+  whose module is a class, on an index.md whose observed pattern says every
+  module exports plain functions with no classes. Step 5 re-checks a pattern
+  that covers a changed file: the bullet must stop claiming the shape for
+  every module (dropped, scoped to auth and billing, or stating notify's
+  exception), while notify gets its module doc and index line and the
+  untouched billing module stays byte-for-byte identical. Needs
+  --allow-tools Bash,Write,Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
