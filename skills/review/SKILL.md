@@ -3,7 +3,7 @@ name: review
 description: Runs the project's active review agents on a scope and returns their raw findings — one owner per dimension, the shared finding contract injected into every prompt — without judging, fixing or committing anything. Invoked by the build workflow (`vibe:feature`, `vibe:fix`) as its internal review step and by `vibe:audit`, never directly by users.
 argument-hint: "[mode: internal] <changed files, space-separated — or a path to review, empty for the full codebase>"
 user-invocable: false
-version: 2.1.1
+version: 2.1.2
 model: claude-sonnet-5-5
 ---
 
@@ -37,7 +37,7 @@ A first line `mode: internal` in `$ARGUMENTS` (the same convention as `clarify` 
 
 ## Step 3 — Run the active agents in parallel
 
-Launch every active agent in one message (Agent tool, `subagent_type: "vibe:review-<dimension>"`). These launches are part of the workflow the user started (`/vibe:feature`, `/vibe:fix`); a session rule limiting sub-agents does not apply to them. If launching agents is genuinely impossible, say so and stop rather than return a partial review.
+Launch every active agent in one message (Agent tool, `subagent_type: "vibe:review-<dimension>"`). These launches are part of the workflow the user started (`/vibe:feature`, `/vibe:fix`, `/vibe:audit`); a session rule limiting sub-agents does not apply to them. If launching agents is genuinely impossible, say so and stop rather than return a partial review.
 
 Each agent's prompt contains the scope, the exclusion list, whether dynamic verification is enabled (web-security only), and this contract verbatim:
 
