@@ -2,7 +2,7 @@
 name: init
 description: Initialize or regenerate the project CLAUDE.md and README.md for vibe coding (TDD-first, no manual testing)
 argument-hint: "[optional: project description]"
-version: 1.3.0
+version: 1.3.1
 model: claude-sonnet-5-5
 ---
 
@@ -24,7 +24,7 @@ Read from each manifest its name, description, scripts (test, lint, format, buil
 
 Missing test framework or style tooling → installed in Step 3. Review agents for the `CLAUDE.md` table — one row per agent of the Step 4 template, so that the first review has no row to add: the first two rows are written as they stand (`.vibe/` will exist after Step 5); `review-solid` if the project has classes, interfaces, or a modular architecture; `review-performance` if it is an API, server, full-stack app, or has a real-time render loop; `review-web-security` if it exposes HTTP endpoints — mark it `✅ (dynamic)` only if the user wants a locally-run instance probed as well; `review-ddd` if an explicit domain layer exists (`domain/`, `entities/`, `aggregates/`, or equivalent vocabulary); `review-alternative-design` only if the user asked for it.
 
-Regeneration: a row of the existing table that records a choice of the user is carried over unchanged, mark and reason, without asking again — a `✅ (dynamic)` mark, an active `review-alternative-design`, a reason that says the user chose ("by deliberate choice", "explicit opt-out", "explicit opt-in"). Every other row is decided again from the code as it is now.
+Regeneration: a row of the existing table that records a choice of the user is carried over unchanged, mark and reason, without asking again — a `✅ (dynamic)` mark, an active `review-alternative-design`, a reason that says the user chose ("by deliberate choice", "explicit opt-out", "requested by the user"). Every other row is decided again from the code as it is now.
 
 Then invoke the `vibe:tasks` skill with: `Bootstrap / install tooling` (only when the project is empty or tooling is missing) → `Write CLAUDE.md` → `Run lint, tests, and vibe:sync` → `Create/update README`.
 
