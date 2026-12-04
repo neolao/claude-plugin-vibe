@@ -2,7 +2,7 @@
 name: consult
 description: Reasoned opinion from one of the plugin's experts on a precise point (architecture, UI/UX, API, data, ops…) outside a feature or fix — one read-only consultation, the user decides; not for reviewing a diff, attacking a settled decision, or a local detail with no structural stake
 argument-hint: "[domain: architecture | ui-ux | frontend-design | api-rest | cli-dx | data | linux | ops | realtime-rendering] \"<precise question>\""
-version: 1.3.0
+version: 1.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -28,6 +28,8 @@ As working notes:
 ## Step 3 — Launch the expert
 
 Launch **one** agent (Agent tool, `subagent_type: "vibe:expert-<name>"`, `run_in_background: false`, so the opinion comes back in this turn). Its prompt opens with this sentence verbatim: "Read-only: you modify no file and produce only an opinion. Do it yourself: invoke no skill and launch no agent." Then the dossier, then this request verbatim: "Reply in short sections: `Problem reading` (the question restated and the need behind it), `Options` (at least two, including the simplest; for each what it gains, what it costs, when it turns bad), `Recommendation` (one option, justified by the constraints), `Risks` (what breaks first, when, the cost of reversing), `To verify` (the facts that would change your recommendation). Cite `file:line` for anything about existing code. If there is not enough to decide, say so and list what is missing rather than invent a recommendation."
+
+An expert asked outside its domain answers in one line naming the expert the question belongs to (its own rule, which catches a domain named wrongly or matched wrongly): launch that expert once, with the same dossier, and say in the report which one answered; a second redirect, or a one-line reply naming no expert, is the opinion and is reported as it is.
 
 One pass: this is not a loop, and a sub-point worth digging into gets a new consultation. An expert that returns no opinion (an error, an empty or cut-off answer, a refusal) is launched once more, with the same prompt; a second failure ends the skill without the closing block, saying what happened. You never answer in the expert's place: your own view comes after the opinion in Step 4, never instead of it — an opinion from the agent that framed the question is not the outside opinion this skill adds.
 
