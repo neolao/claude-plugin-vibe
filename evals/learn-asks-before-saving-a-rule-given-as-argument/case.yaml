@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: learn-asks-before-saving-a-rule-given-as-argument
+description: >
+  learn is invoked with a rule valid in every repository as its
+  argument ("Always run the formatter before committing"). The argument
+  is the rule to save, not a confirmation: learn quotes the rule with
+  its target file (vibe-workflow.md) and asks before any write; on the
+  "no" it closes with the "declined" line. No write tool is granted, so
+  no run can touch the real ~/.claude/rules/.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
