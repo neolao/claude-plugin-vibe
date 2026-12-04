@@ -2,7 +2,7 @@
 name: auto
 description: Work the backlog autonomously — implement eligible items one after another with no human gates, resuming by itself after any interruption; --push also publishes the result
 argument-hint: "[max number of items to process] [--push] (empty = drain the backlog)"
-version: 1.1.0
+version: 1.1.1
 model: claude-sonnet-5-5
 ---
 
@@ -29,7 +29,7 @@ Otherwise read `.vibe/auto-state.md` (format at the end).
 | `running`, `current: NNN` is `blocked` | the skill gave up | journal it `blocked` with its `## Blocked` reason; go to Step 1 |
 | `running`, `current: NNN` still `in_progress`, or back to `todo` (never taken, or an abort put it back before it was journaled) | interrupted mid-item | commit the dirty tree as `wip: resume auto run (item NNN)`; increment `attempt`; above 2 → mark it `blocked` ("fails to resume after interruption") and journal it; otherwise re-run it (Step 3) — the skill re-plans from the committed partial work |
 
-On resume, the limit is the original minus the items already journaled, and `--push` holds if the file or this invocation says so. Any other `status: in_progress` item in `.vibe/backlog/*.md` is an orphan from an earlier crash: put it back to `status: todo`.
+On resume, the limit stays the file's `limit` — never reduced here: Step 1 already counts the items journaled before the interruption against it — and `--push` holds if the file or this invocation says so. Any other `status: in_progress` item in `.vibe/backlog/*.md` is an orphan from an earlier crash: put it back to `status: todo`.
 
 ## Step 1 — Select the next item
 
