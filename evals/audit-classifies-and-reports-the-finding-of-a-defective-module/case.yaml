@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: audit-classifies-and-reports-the-finding-of-a-defective-module
+description: >
+  Precision twin of
+  audit-closes-without-classifying-when-the-review-finds-nothing, on the
+  same project plus billing/discount.py, whose `apply_discount` subtracts
+  `total * percent` while its docstring makes `percent` a whole number
+  between 0 and 100. review-correctness (the only active agent) raises
+  it, so the 1.1.0 shortcut must not fire: the findings-classifier runs,
+  the report cites the file with a consequence, an item is proposed. The
+  session playing the user declines every item, so nothing is written
+  and the closing block counts at least one finding kept and zero items
+  created. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

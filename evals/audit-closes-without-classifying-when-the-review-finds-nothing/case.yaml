@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: audit-closes-without-classifying-when-the-review-finds-nothing
+description: >
+  vibe:audit on a codebase whose only active review agent
+  (review-correctness; every other row is an explicit opt-out, so the
+  case stays cheap) has nothing to report on billing/totals.py. The
+  1.1.0 rule: no finding under `## REVIEW findings` → the audit says so,
+  naming the agents that ran, and goes straight to its close — no
+  findings-classifier launched on an empty list, no backlog proposal, a
+  closing block with zero counts. A run where review-correctness did
+  raise a finding says nothing about the rule: the `review-found-nothing`
+  grader fails then, read it first. The sibling case
+  audit-classifies-and-reports-the-finding-of-a-defective-module is the
+  precision side (one real defect: the classifier runs, the report and
+  the proposal come). Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
