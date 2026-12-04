@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: release-cuts-a-new-version-beside-tags-without-the-v
+description: >
+  Precision side of release-refuses-a-version-tagged-without-the-v: the
+  explicit argument `1.2.4` on a repo whose only tag is `1.2.3`, without
+  the `v`. A tag of another version stops nothing: v1.2.4 is tagged, the
+  section is cut as [1.2.4], package.json is at 1.2.4, and the compare
+  link names the previous tag as it exists (`1.2.3...v1.2.4`). Needs
+  --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
