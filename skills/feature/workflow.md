@@ -60,7 +60,7 @@ The only permitted later mutation: `Status:` → `resolved (YYYY-MM-DD)` when la
 
 ## Usage report
 
-Before the first step, invoke the `vibe:usage-report` skill with `init <entry> <full model id of the session> <yes|no>` (`yes` when the brief is a backlog reference). From then on, count each event through its script the moment it happens — a brick called (`brick <name>`, every `vibe:*` skill or agent launched below), a question put to the user (`incr questions`), the counters named in the steps below. `write` closes every run, whatever its end: the Report step, an escalation, a `blocked`/`aborted` verdict, a rejected plan, a stop on a spike. `init` is called once Backlog resolution has succeeded. Without Bash, or on a refused call, skip the report and say so in one line: the work does not depend on it.
+Before the first step, invoke the `vibe:usage-report` skill with `init <entry> <full model id of the session> <yes|no>` (`yes` when the brief is a backlog reference). A model id with a bracketed suffix is passed without it (`claude-opus-4-7[1m]` → `claude-opus-4-7`): the script refuses the brackets. From then on, count each event through its script the moment it happens — a brick called (`brick <name>`, every `vibe:*` skill or agent launched below), a question put to the user (`incr questions`), the counters named in the steps below. `write` closes every run, whatever its end: the Report step, an escalation, a `blocked`/`aborted` verdict, a rejected plan, a stop on a spike. `init` is called once Backlog resolution has succeeded. Without Bash, or on a refused call, skip the report and say so in one line: the work does not depend on it.
 
 ## Backlog resolution
 
