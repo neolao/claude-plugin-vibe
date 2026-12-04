@@ -2,7 +2,7 @@
 name: release
 description: Create a versioned release — bump version, finalize CHANGELOG.md, commit and tag
 argument-hint: "[version, e.g. 1.2.0 | major | minor | patch] (empty = suggest from the changelog and confirm)"
-version: 1.2.0
+version: 1.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -19,7 +19,7 @@ The current version is the latest version tag: `git tag --list 'v[0-9]*' '[0-9]*
 - No argument → the bump is suggested in Step 3, once the changelog is complete.
 - Anything else → stop and say what the argument can be.
 
-A target version whose tag already exists stops the skill here as well — nothing has been written yet, and a second `vX.Y.Z` cannot be created.
+A target version already tagged, with or without the `v` (`v1.3.0` or `1.3.0`), stops the skill here as well — nothing has been written yet, and a version is not released twice.
 
 Then invoke the `vibe:tasks` skill with: `Run pre-release checks` → `Finalize CHANGELOG.md` → `Refresh docs` → `Bump version` → `Re-check lint and build` → `Commit and tag`, each blocked by the previous one.
 
@@ -33,7 +33,7 @@ Invoke the `vibe:changelog` skill (no argument) so every commit since the last t
 
 No argument → suggest the bump, the first that applies: `major` if any `### Removed` entry or an entry marked breaking; `minor` if any `### Added`, `### Changed` or `### Deprecated` entry; `patch` otherwise (`### Fixed`, `### Security`) — the rule `vibe:publish` applies when it decides in the user's place; **wait for confirmation**.
 
-Then cut the release: rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`, insert a fresh empty `## [Unreleased]` above it, and add or update the links at the bottom in the form the file already uses: `[X.Y.Z]` compares the previous version tag to `vX.Y.Z` (`…/compare/vPREV...vX.Y.Z`; a first version has nothing to compare to and links its tag, `…/releases/tag/vX.Y.Z`), `[Unreleased]` compares `vX.Y.Z` to `HEAD`. The base URL is `git remote get-url origin`, rewritten as `https://host/owner/repo` when it is an SSH URL; no remote → no links.
+Then cut the release: rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`, insert a fresh empty `## [Unreleased]` above it, and add or update the links at the bottom in the form the file already uses: `[X.Y.Z]` compares the previous version tag, spelled as it exists (`1.2.0` stays `1.2.0`: with a `v` added the link points at no tag), to `vX.Y.Z` (`…/compare/vPREV...vX.Y.Z`; a first version has nothing to compare to and links its tag, `…/releases/tag/vX.Y.Z`), `[Unreleased]` compares `vX.Y.Z` to `HEAD`. The base URL is `git remote get-url origin`, rewritten as `https://host/owner/repo` when it is an SSH URL; no remote → no links.
 
 ## Step 4 — Refresh docs
 
