@@ -3,7 +3,7 @@ name: review
 description: Runs the project's active review agents on a scope and returns their raw findings — one owner per dimension, the shared finding contract injected into every prompt — without judging, fixing or committing anything. Invoked by the build workflow (`vibe:feature`, `vibe:fix`) as its internal review step and by `vibe:audit`, never directly by users.
 argument-hint: "[mode: internal] <changed files, space-separated — or a path to review, empty for the full codebase>"
 user-invocable: false
-version: 2.3.0
+version: 2.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -34,7 +34,7 @@ If the table exists, re-check every row against the project as it is now, using 
 
 ## Step 2 — Scope
 
-A first line `mode: internal` in `$ARGUMENTS` (the same convention as `clarify` and `rewrite`) means the lines that follow list the changed files to review: the agents read anything they need but report only on those files. Without it, `$ARGUMENTS` is a path; empty means the full codebase. Do not enumerate files yourself beyond the list given — each agent scans on its own. Exclusions passed to every agent: `node_modules/`, `vendor/`, `.venv/`, `dist/`, `build/`, `out/`, `target/`, generated files, `*.config.*`, `*.json` without logic (dependency manifests and lockfiles always stay in scope), migration files.
+A first line `mode: internal` in `$ARGUMENTS` (the same convention as `clarify` and `rewrite`) means the lines that follow list the changed files to review: the agents read anything they need but report only on those files. Without it, `$ARGUMENTS` is a path; empty means the full codebase. Do not enumerate files yourself beyond the list given — each agent scans on its own. Exclusions passed to every agent: `node_modules/`, `vendor/`, `.venv/`, `dist/`, `build/`, `out/`, `target/`, generated files, `*.config.*`, `*.json` without logic (dependency manifests and lockfiles always stay in scope), migration files. One exception: `review-security` still reads the excluded config and data files (`*.config.*`, `*.json`, and the like) for committed secrets, and only for that; say so in its prompt.
 
 ## Step 3 — Run the active agents in parallel
 
