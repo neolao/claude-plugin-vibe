@@ -2,7 +2,7 @@
 name: fix
 description: Fix a bug using TDD (reproduce first), then update CHANGELOG.md under [Unreleased] > Fixed
 argument-hint: <bug description in natural language>
-version: 2.4.1
+version: 2.5.0
 model: claude-sonnet-5-5
 ---
 
@@ -40,4 +40,4 @@ CHANGELOG section: `### Fixed` ("Fixed crash when submitting an empty form", not
 
 ## Step 10 — Report
 
-Root cause (1 sentence); what changed (1 sentence); the test that now covers the bug; the runtime scenario replayed and its outcome; full suite status; lint status; the changelog entry, quoted as written and with its section; experts consulted, if any; then the workflow's pre-existing-failures line. The draft goes through the workflow's final checks before it reaches the user.
+Root cause (1 sentence); what changed (1 sentence); the test that now covers the bug; the runtime scenario replayed and its outcome; full suite status; lint status; the changelog entry, quoted as written and with its section; the assumptions made — those of the plan and, in `--auto`, every answer a gate took in the user's place; experts consulted, if any; then the workflow's pre-existing-failures line. The draft goes through the workflow's final checks before it reaches the user.
