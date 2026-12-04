@@ -2,7 +2,7 @@
 name: next-task
 description: Pick the next eligible backlog item — across every active repo in a workspace if one is detected, otherwise in the current repo — implement it, then push and release
 argument-hint: "NNN [in <repo>] (force a specific item) | auto [N] (autonomous, for /loop) | (empty — pick with confirmation)"
-version: 1.3.1
+version: 1.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -58,7 +58,9 @@ Zero unblocked candidates → stop and list what blocks each, including hub item
 
 ## Step 6 — Present and confirm
 
-Skipped in auto mode. Show the pick (repo, number, title, one-paragraph reasoning) and, in workspace scope, 1–2 runner-ups with one line each; ask for confirmation before doing anything.
+Skipped in auto mode. Show the pick (repo, number, title, one-paragraph reasoning) and, in workspace scope, 1–2 runner-ups with one line each; ask for confirmation before doing anything. A forced pick was not ranked: show the item and Step 1's check, no reasoning and no runner-up.
+
+Confirmed → Step 7. The user names another item instead (a runner-up or any number) → treat it as a forced pick of that item, its check stated, and go to Step 7 without asking twice. Declined → hand nothing off, publish nothing, and end with one line saying nothing was started.
 
 ## Step 7 — Hand off, publish, verify
 
