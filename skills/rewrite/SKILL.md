@@ -1,9 +1,9 @@
 ---
 name: rewrite
-description: Rework an existing text for clarity by named rules — Williams, Clark & Haviland's given-new contract, Gibson's dependency locality, ISO 24495-1, Ousterhout for code comments — defect-by-defect rewrite, meaning-preservation check by a sub-agent; the output is always in the source text's language. Invoked by the build workflow in `mode: direct` on the report it is about to show the user, never directly by users.
+description: "Rework an existing text for clarity by named rules — Williams, Clark & Haviland's given-new contract, Gibson's dependency locality, ISO 24495-1, Ousterhout for code comments — defect-by-defect rewrite, meaning-preservation check by a sub-agent; the output is always in the source text's language. Invoked by vibe workflows (the build workflow, `vibe:audit`) in `mode: direct` on the report they are about to show the user, never directly by users."
 argument-hint: "[mode: direct] [sentence, paragraph, file path or folder — empty uses the text under discussion]"
 user-invocable: false
-version: 1.2.1
+version: 1.2.2
 model: claude-sonnet-5-5
 ---
 
