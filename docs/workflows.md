@@ -167,7 +167,7 @@ flowchart TD
     E --> G["Present pick + confirm<br/>(skipped in auto mode)"]
     F --> G
     G --> H1["Normal/forced: /vibe:feature|fix NNN"]
-    G --> H2["auto [N]: delegate to /vibe:auto N --push<br/>in the picked repo"]
+    G --> H2["auto [N]: /vibe:feature|fix NNN --auto<br/>in the picked repo, one pick at a time"]
     H1 --> I["git push"]
     H2 --> I
     I --> J{"CHANGELOG.md<br/>[Unreleased] non-empty?"}
@@ -179,12 +179,12 @@ flowchart TD
     M --> N["Report: implemented, pushed, released,<br/>CI result, downstream unblocked<br/>(a CI failure leads the report)"]
 ```
 
-**Auto mode delegates to `/vibe:auto N --push`**: `next-task` has already picked the repo, and `auto` selects and ranks eligible items there exactly as `next-task` would, then publishes at the end — one item loop, written once.
+**Auto mode hands each pick to the build skill itself, never to `/vibe:auto`**: `auto` ranks within one repo and knows nothing of the cross-repo blockers, so it could start an item `next-task` holds back. `next-task` invokes `/vibe:feature NNN --auto` or `/vibe:fix NNN --auto`, reads its `AUTO-RESULT:` line, picks afresh after each verdict (up to `N` items), then invokes `vibe:publish` in every repo that received a commit.
 
-If Step 8 (release) is blocked by a *pre-existing* test failure rather than a dirty tree or lint, `next-task` attempts one self-heal: it looks for an eligible backlog item that names the exact failing test file (the trace `/vibe:feature`/`/vibe:fix` leave when they defer an out-of-scope failure instead of silently fixing it). Exactly one match gets run via `/vibe:fix|feature NNN --auto` and the release is retried once; zero or multiple matches, or a retry that still fails, is reported as a follow-up blocker instead of retried further.
+If the release is blocked by a *pre-existing* test failure rather than a dirty tree or lint, the internal `publish` skill (`skills/publish/SKILL.md`), which `next-task` invokes in Step 7, attempts one self-heal: it looks for an eligible backlog item that names the exact failing test file (the trace `/vibe:feature`/`/vibe:fix` leave when they defer an out-of-scope failure instead of silently fixing it). Exactly one match gets run via `/vibe:fix|feature NNN --auto` and the release is retried once; zero or multiple matches, or a retry that still fails, is reported as a follow-up blocker instead of retried further.
 
 A push succeeding is not the finish line: the CI node above checks the actual GitHub Actions run(s) the push triggered, when the repo has one to observe (`gh` authenticated, a `github.com` remote, a workflow file) — otherwise it is skipped silently, same posture as the `gh release create` step. A run that concludes failed or cancelled becomes a first-class blocker (workflow name, run URL, extracted reason); both `/vibe:auto --push` and `/vibe:next-task` lead their whole report with it and drop the usual "`/loop` continues unattended" suggestion, so an unattended run doesn't ship more items on top of a broken deploy before a human looks.
 
 `/vibe:workspace-init` (`skills/workspace-init/SKILL.md`) sets up what `next-task` relies on for workspace scope: it writes/refreshes the hub repo's `repos.md` registry (never guessing a new sibling's status/role — asked when a `.vibe/backlog/` isn't there to infer `active` from) and the workspace-root `CLAUDE.md`, then commits inside the hub repo only — it never pushes, unlike `next-task`. The very first bootstrap (no hub repo found yet) also triggers `vibe:clarify` to interview why these repos are being grouped together — a refresh of an already-existing hub never re-triggers it — and its synthesis, if any, becomes a short "why this workspace exists" paragraph in the hub repo's `CLAUDE.md`.
 
-A cross-repo blocker distinguishes two different waits, both read from prose rather than any structured field: waiting on another repo's backlog item reaching `status: done`, versus waiting on that repo actually publishing a tagged release — the latter is only confirmed once `next-task`'s own push/release step lands a matching Git tag on the remote, checked again after every run (Step 9) to report any repo this just unblocked.
+A cross-repo blocker distinguishes two different waits, both read from prose rather than any structured field: waiting on another repo's backlog item reaching `status: done`, versus waiting on that repo actually publishing a tagged release — the latter is only confirmed once `next-task`'s own push/release step lands a matching Git tag on the remote, checked again after every run (Step 8) to report any repo this just unblocked.
