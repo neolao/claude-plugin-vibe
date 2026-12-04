@@ -2,7 +2,7 @@
 name: debrief
 description: End-of-task retrospective turned into durable memory — asks the user 1–3 short questions about the task just finished, then records each preference, correction or project fact in the project's memory directory. Trigger on "debrief", "retro", "what should I remember from this", or at the end of a substantial task (the build workflow invokes it after its report). Not for a one-off question, a read-only exchange, a one-line fix, or a cross-project rule (that is /vibe:learn).
 argument-hint: "[no argument — runs on the task just finished in this conversation]"
-version: 1.0.0
+version: 1.1.0
 model: claude-sonnet-5-5
 ---
 
@@ -12,7 +12,7 @@ A lesson learned during a task must not stay in the conversation: it has to outl
 
 Run it only after a substantial task — the build workflow invokes it after its report, outside `--auto`. Never for a trivial exchange (a one-off question, a read-only task, a one-line correction): a debrief costs the user attention and is worth it only when something deserves to be kept.
 
-Boundary with `/vibe:learn`: a cross-project preference ("always…", "never…") is a global rule and belongs to `/vibe:learn`; a fact or preference tied to this project is this skill's.
+Boundary with `/vibe:learn`: a rule valid in every repository ("always…", "never…", "in every project", nothing tying it to this one) is a global rule and belongs to `/vibe:learn`; a fact or preference tied to this project is this skill's, even said with "never" ("never add pandas to this project").
 
 Everything said to the user is written in the language the conversation is being conducted in.
 
@@ -23,6 +23,8 @@ Ask 1 to 3 short retrospective questions with `AskUserQuestion`, fitted to what 
 If `AskUserQuestion` is not available, ask the same questions in text (numbered, same concrete options) and **stop**: without an answer, search no memory, write nothing, and show no closing block. Never invent an answer on the user's behalf. Steps 2 and 3 resume once the user has answered.
 
 ## Step 2 — Capture
+
+An answer on `/vibe:learn`'s side of that boundary is handed to the `vibe:learn` skill (Skill tool), which asks its own confirmation and writes in `~/.claude/rules/`: it counts in no memory of this skill, and its confirmation question and `🗒` line follow the closing block below.
 
 For each answer that reveals a preference, a correction or a project fact not derivable from the code, in this order:
 
