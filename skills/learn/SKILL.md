@@ -2,7 +2,7 @@
 name: learn
 description: Turns a correction, refusal, or constraint about how Claude works — stated in general terms ("always", "never", "every time", "from now on", "stop doing", "in every project") or repeated in the session ("again", "I already told you") — into a one-line global rule in ~/.claude/rules/, after the user confirms; load it on reading such a message, before answering and before any project memory, even when the instruction rides along another request, and again when the protocol is already in progress (rule confirmed or declined). Not for an isolated local correction ("here, rename X") nor for a fact that only holds in one project.
 argument-hint: "[optional: the rule to save; empty infers it from the correction just given]"
-version: 1.1.1
+version: 1.2.0
 model: claude-sonnet-5-5
 ---
 
@@ -18,6 +18,8 @@ Activate as soon as the user:
 - refuses a deliverable or asks for an adjustment to the way of working.
 
 **Threshold:** only when the correction is stated in general terms ("always", "never", "every time") or repeats within the session. An isolated local correction ("here, do X instead") triggers nothing — otherwise a review with five local fixes costs five interruptions.
+
+**With an argument.** The argument — typed by the user, or handed over by another skill such as `/vibe:debrief` — is the instruction to save: the threshold is already met, go to Step 2. It is not a confirmation: Step 4 still asks. Without an argument, the instruction is the correction the user just gave.
 
 **In addition to the answer, never instead of it.** Apply the instruction from the first word of the current answer (an instruction about how to open or format an answer already applies to this one), handle the request it came with, and redo the deliverable the correction targets in this same answer under the new instruction — if it is no longer visible in context, rebuild it from what the user says about it rather than asking them to share it again. The procedure below is added to that answer.
 
