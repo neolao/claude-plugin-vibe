@@ -3,7 +3,7 @@ name: usage-report
 description: "Usage report of a vibe workflow: counts, while the work runs, the bricks called, the loop rounds, the findings, the questions asked to the user and the fixes, then writes these statistics to `.vibe/usage-reports/` in the project at the end. Invoked by `vibe:feature` and `vibe:fix` through their shared workflow, at the start of the work and at the end. Never triggered by a user request."
 argument-hint: "init <entry> <model> <backlog: yes|no> | write"
 user-invocable: false
-version: 1.2.0
+version: 1.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -28,7 +28,7 @@ The script refuses an unknown entry or counter, a model id or brick name outside
 `init` overwrites a counters file left by a run that stopped early; `write` removes the counters once the report is on disk. One `init`, one `write` per run.
 
 ## At the start: `init`
-The workflow calls `init` before its first step, with its entry (`feature` or `fix`), the full model id of the session, and `yes` when the brief came from a backlog item, `no` otherwise.
+The workflow calls `init` before its first step, with its entry (`feature` or `fix`), the full model id of the session, and `yes` when the brief came from a backlog item, `no` otherwise. A model id that carries a bracketed suffix is passed without it (`claude-opus-4-7[1m]` → `claude-opus-4-7`): unquoted, the shell reads the brackets as a pattern and the call fails; quoted, the script refuses them. Either way the run would leave no report.
 
 ## During the work: `incr` and `brick`
 Each event is counted when it happens, not reconstructed at the end: the session is long and context gets lost.
