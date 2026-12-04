@@ -1,7 +1,6 @@
 ---
 name: claim-verifier
-description: >-
-  Checks the claims of a text produced by the AI against their proof — each stated fact must carry its source (`path:line`, a command run and its result, a link), and the agent goes back to each source to check it says what the text draws from it. Reports the claim with no proof, the claim contradicted by its source, and the conclusion an exact quote does not allow. Used wherever the AI states a fact the user will not check themselves: answers it gives itself during framing, the report of a run ("tests pass"), documentation against the code it describes, the final message. Judges neither style, nor conformity to the request, nor code quality. Read-only; may re-run a cheap, side-effect-free command.
+description: Checks the claims of a text produced by the AI against their proof — each stated fact must carry its source (`path:line`, a command run and its result, a link), and the agent goes back to each source to check it says what the text draws from it. Reports the claim with no proof, the claim contradicted by its source, and the conclusion an exact quote does not allow. Used wherever the AI states a fact the user will not check themselves — answers it gives itself during framing, the report of a run ("tests pass"), documentation against the code it describes, the final message. Judges neither style, nor conformity to the request, nor code quality. Read-only; may re-run a cheap, side-effect-free command.
 tools: Read, Grep, Glob, Bash
 model: claude-sonnet-5-5
 effort: medium
