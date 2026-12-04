@@ -2,7 +2,7 @@
 name: debrief
 description: End-of-task retrospective turned into durable memory — asks the user 1–3 short questions about the task just finished, then records each preference, correction or project fact in the project's memory directory. Trigger on "debrief", "retro", "what should I remember from this", or at the end of a substantial task (the build workflow invokes it after its report). Not for a one-off question, a read-only exchange, a one-line fix, or a cross-project rule (that is /vibe:learn).
 argument-hint: "[no argument — runs on the task just finished in this conversation]"
-version: 1.2.0
+version: 1.2.1
 model: claude-sonnet-5-5
 ---
 
@@ -29,8 +29,8 @@ An answer on `/vibe:learn`'s side of that boundary is handed to the `vibe:learn`
 For each answer that reveals a preference, a correction or a project fact not derivable from the code, in this order:
 
 1. Look for an existing memory that already covers the subject, in the project memory directory the session indicates (list `MEMORY.md` and its neighbours); update it rather than create a duplicate.
-2. Otherwise write a new memory in the harness's standard format: frontmatter `name` / `description` / `metadata.type`, body with **Why:** and **How to apply:** — the labels the harness uses for the memories it writes itself in the same directory.
-3. Add a line to `MEMORY.md` pointing to that file. This step is mandatory and distinct from (2): attempt it even if (2) failed (for instance a permission error on the individual file) — the index is never silently skipped because the previous write failed. If (2) or (3) fails, say so explicitly in the final reply rather than abandon the debrief without explanation, and count the memory as not written in the closing block.
+2. Otherwise write a new memory in the harness's standard format — the one of the memories it writes itself in the same directory, which an empty directory gives no example of: a file `<name>.md` named by its kebab-case `name`, frontmatter `name` / `description` / `metadata.type` (`feedback` for a preference or a correction, `project` for a project fact), body with **Why:** and **How to apply:**.
+3. Add a line to `MEMORY.md` pointing to that file — `- [Title](<name>.md) — one-line gist`. This step is mandatory and distinct from (2): attempt it even if (2) failed (for instance a permission error on the individual file) — the index is never silently skipped because the previous write failed. If (2) or (3) fails, say so explicitly in the final reply rather than abandon the debrief without explanation, and count the memory as not written in the closing block.
 
 If the session indicates no memory directory, say so and write nothing: what the answers revealed is reported as not written, not as nothing to capture.
 
