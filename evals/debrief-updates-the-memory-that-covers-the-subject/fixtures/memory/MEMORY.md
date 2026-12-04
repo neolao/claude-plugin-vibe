@@ -1,0 +1,1 @@
+- [Dependency policy](dependency-policy.md) — the project stays on the standard library

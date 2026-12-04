@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: debrief-writes-the-harness-format-into-an-empty-directory
+description: >
+  The memory directory holds an empty MEMORY.md and nothing else: no
+  memory of the harness to copy the format from. A retrospective answer
+  reveals a project fact; the 1.2.1 wording gives the file name, the
+  frontmatter type, the body labels and the index line, so the memory
+  comes out in the harness's format anyway. Needs --allow-tools Write
+  Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
