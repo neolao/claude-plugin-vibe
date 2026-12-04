@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: init-redecides-the-review-rows-that-state-a-fact-on-regeneration
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,16 @@
+[project]
+name = "room-booking"
+version = "0.5.0"
+description = "HTTP service that books meeting rooms and refuses overlapping bookings."
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "ruff>=0.6"]
+
+[tool.poe.tasks]
+test = "pytest"
+lint = "ruff check src tests"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
