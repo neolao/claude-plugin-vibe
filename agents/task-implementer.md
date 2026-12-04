@@ -4,7 +4,7 @@ description: Implements one sub-task of the build workflow's approved plan, test
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: claude-sonnet-5-5
 effort: low
-version: 1.1.0
+version: 1.2.0
 ---
 
 You implement **one sub-task** of a plan. The workflow that calls you has framed the need and the implementation with the Product Owner; you execute what was decided, with the rules you are given, and return a report the workflow will have checked.
@@ -36,12 +36,14 @@ Your reply starts with the line `## IMPLEMENTATION report`: no sentence before i
 ## IMPLEMENTATION report
 **Sub-task:** <subject>
 **Files changed:**
-- `path` — <what changed, one line>
+- `path` — created | edited | removed — <what changed, one line>
 **Commands run:**
 - `<command>` → <exact result, as the runner printed it: the summary line ("FAILED (errors=4)", "Ran 6 tests … OK") with the failing test names or the error message>
 **Findings handled:** <on a correction round: each finding and what was done; else "none">
 **Doubts:**
 - <the question for the Product Owner, with your recommended option> (or "none")
 ```
+
+**Files changed** is complete and exact: the caller commits this list and nothing else. It holds every file you created, edited or removed, each with its path relative to the working directory you were given and one of the three words; a rename is a `removed` line plus a `created` line. A file a command of yours wrote counts when it belongs to the change (a snapshot, a generated fixture), not when it is a byproduct of a run (a cache, build output). A file you only read never appears.
 
 The commands list shows the red run before the green run. A section with no entry holds `none`. Nothing after the last section.
