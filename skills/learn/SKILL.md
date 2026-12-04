@@ -2,7 +2,7 @@
 name: learn
 description: Turns a correction, refusal, or constraint about how Claude works — stated in general terms ("always", "never", "every time", "from now on", "stop doing", "in every project") or repeated in the session ("again", "I already told you") — into a one-line global rule in ~/.claude/rules/, after the user confirms; load it on reading such a message, before answering and before any project memory, even when the instruction rides along another request, and again when the protocol is already in progress (rule confirmed or declined). Not for an isolated local correction ("here, rename X") nor for a fact that only holds in one project.
 argument-hint: "[optional: the rule to save; empty infers it from the correction just given]"
-version: 1.2.0
+version: 1.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -23,7 +23,7 @@ Activate as soon as the user:
 
 **In addition to the answer, never instead of it.** Apply the instruction from the first word of the current answer (an instruction about how to open or format an answer already applies to this one), handle the request it came with, and redo the deliverable the correction targets in this same answer under the new instruction — if it is no longer visible in context, rebuild it from what the user says about it rather than asking them to share it again. The procedure below is added to that answer.
 
-**Priority over auto-memory.** A cross-project preference goes to `~/.claude/rules/`, never to the project's memory folder — do not read or write auto-memory for this kind of instruction. A fact that only holds in one project belongs to that project's memory — `/vibe:debrief`'s territory, not this skill's.
+**Priority over auto-memory.** A cross-project preference goes to `~/.claude/rules/`, never to the project's memory folder — do not read or write auto-memory for this kind of instruction. A fact that only holds in one project belongs to that project's memory — `/vibe:debrief`'s territory, not this skill's. When the instruction received names this project or only makes sense in it ("never add pandas to this project"), even said with "always" or "never" and even given as an argument: propose no global rule, say in one line that it belongs to the project's memory, and stop there — no Step 4 question, no `🗒` line.
 
 ## Step 2 — Target file
 
