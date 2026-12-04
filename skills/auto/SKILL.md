@@ -2,7 +2,7 @@
 name: auto
 description: Work the backlog autonomously — implement eligible items one after another with no human gates, resuming by itself after any interruption; --push also publishes the result
 argument-hint: "[max number of items to process] [--push] (empty = drain the backlog)"
-version: 1.1.1
+version: 1.2.0
 model: claude-sonnet-5-5
 ---
 
@@ -23,7 +23,7 @@ Otherwise read `.vibe/auto-state.md` (format at the end).
 | State | Meaning | Action |
 |---|---|---|
 | absent or `idle` | new run | go to Step 1 — the file is written when the first item starts (Step 3), so a run that starts nothing leaves no trace |
-| `stopped` | the last run aborted on a global blocker | if HEAD is still that run's closing commit (`chore: auto run — …`) and the tree is clean, nothing was fixed since: repeat the journaled reason, launch nothing, stop; otherwise new run |
+| `stopped` | the last run aborted on a global blocker | if HEAD is still that run's closing commit (`chore: auto run — …`) and the tree is clean, nothing was fixed since: repeat the reason of the journal's `aborted:` line, launch nothing, stop; otherwise new run |
 | `running`, `current` unset | interrupted between items | commit any dirty tree as `wip: resume auto run`; go to Step 1 |
 | `running`, `current: NNN` now under `done/` | it finished after all | journal it `done`; go to Step 1 |
 | `running`, `current: NNN` is `blocked` | the skill gave up | journal it `blocked` with its `## Blocked` reason; go to Step 1 |
@@ -54,17 +54,17 @@ Read `AUTO-RESULT:` — `done` (shipped and closed), `blocked` (the skill marked
 
 ## Step 3 — Persist the state
 
-One commit per item: before starting NNN, record the previous verdict, set `current: NNN`, `attempt: 1` (a re-run keeps the count Step 0 incremented), append NNN's journal line, commit `chore: auto run — start NNN`. The first item of a new run also creates the frontmatter (`status: running`, `started`, `limit` — `none` if empty — and `push`) and opens the run's journal section. After the verdict, update the line and clear `current` without committing — that write ships with the next boundary or closing commit.
+One commit per item: before starting NNN, record the previous verdict, set `current: NNN`, `attempt: 1` (a re-run keeps the count Step 0 incremented), append NNN's journal line, commit `chore: auto run — start NNN`. The first item of a new run also creates the frontmatter (`status: running`, `started`, `limit` — `none` if empty — and `push`) and opens the run's journal section. After the verdict, rewrite the line in its verdict form (State file) and clear `current` without committing — that write ships with the next boundary or closing commit.
 
-Print one status line per item: `● NNN slug — feature|fix` when starting, `✓ NNN slug — shipped <hash>` or `⚠ NNN slug — blocked (<reason>)` when the verdict lands. With a limit set, end the verdict line with ` — K left`, K being the limit minus the items in the run's journal section; `0 left` means the next step is Step 5, never another item.
+Print one status line per item: `● NNN slug — feature|fix` when starting, `✓ NNN slug — shipped <hash>`, `⚠ NNN slug — blocked (<reason>)` or `⚠ NNN slug — aborted (<reason>)` when the verdict lands. With a limit set, end the verdict line with ` — K left`, K being the limit minus the items in the run's journal section; `0 left` means the next step is Step 5, never another item.
 
 ## Step 4 — Stop conditions
 
-No eligible item, the limit reached, or an `aborted` verdict (keep the reason for the report).
+No eligible item, the limit reached, or an `aborted` verdict — its reason, journaled on the item's line, opens the report.
 
 ## Step 5 — Close the run and report
 
-Set `status: idle` (`stopped` after an `aborted` verdict), journal kept, clear `current`, commit `chore: auto run — N items (M done, K blocked)` — unless the run is new and started no item: then write and commit nothing, so a `/loop` firing on a drained backlog adds no commit, and the report only says why nothing was eligible (empty backlog, every item blocked or waiting on a dependency). If `--push` was given, invoke the `vibe:publish` skill now and include its result below.
+Set `status: idle` (`stopped` after an `aborted` verdict), journal kept, clear `current`, commit `chore: auto run — N items (M done, K blocked)`, the parenthesis ending with `, 1 aborted` after an abort — unless the run is new and started no item: then write and commit nothing, so a `/loop` firing on a drained backlog adds no commit, and the report only says why nothing was eligible (empty backlog, every item blocked or waiting on a dependency). If `--push` was given, invoke the `vibe:publish` skill now and include its result below.
 
 Report, short and plain: a table `# | Type | Verdict | Commit`; each blocked item with its one-line reason; why the run stopped; the publish result if any; if eligible items remain, that `/loop 45m /vibe:auto` continues unattended.
 
@@ -89,7 +89,8 @@ attempt: 1             # resume attempts on `current`
 
 ## 2026-07-29T21:14 — run started (limit: 3)
 - 002 — feature — done (a1b2c3d)
-- 004 — fix — blocked: 3 failed runtime verifications (see escalations.md)
+- 003 — fix — blocked: 3 failed runtime verifications (see escalations.md)
+- 004 — feature — in progress
 ```
 
-The journal is append-only across runs: each run appends its own `## [timestamp]` section.
+One line per item: `in progress` from its start commit to its verdict, then `done (<hash>)`, `blocked: <reason>` or `aborted: <reason>` — the reason an `AUTO-RESULT:` line gives is copied as is. The journal is append-only across runs: each run appends its own `## [timestamp]` section.
