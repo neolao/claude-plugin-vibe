@@ -3,7 +3,7 @@ name: rewrite
 description: "Rework an existing text for clarity by named rules — Williams, Clark & Haviland's given-new contract, Gibson's dependency locality, ISO 24495-1, Ousterhout for code comments — defect-by-defect rewrite, meaning-preservation check by a sub-agent; the output is always in the source text's language. Invoked by vibe workflows (the build workflow, `vibe:audit`) in `mode: direct` on the report they are about to show the user, never directly by users."
 argument-hint: "[mode: direct] [sentence, paragraph, file path or folder — empty uses the text under discussion]"
 user-invocable: false
-version: 1.3.0
+version: 1.3.1
 model: claude-sonnet-5-5
 ---
 
@@ -28,7 +28,7 @@ The target is one of five kinds, and the kind changes the protocol:
 | A source file | `sentence.md` + `code-comments.md` | yes | after validation |
 | A corpus (> 3 files) | inventory first (step 2) | one per retained file | after validation |
 
-**Direct mode.** A first line `mode: direct` in `$ARGUMENTS`, before the text, means the caller is a vibe workflow handing over text it has just produced (a report, a plan for the user) and wants it back clearer, without a dialogue. The protocol is the same up to the check (steps 1 and 3 to 5, no corpus inventory, the reader framed from what the caller says without a question); steps 6 and 7 change: no before/after table, no question, no file written. Return the rewritten text itself, then the questions to the author as a list the caller may surface, then the closing block in its `direct` form. Two check passes maximum, as always; a passage still contested stays in its original wording and is named in the block. Inline text only: a file path in direct mode is refused with one line.
+**Direct mode.** A first line `mode: direct` in `$ARGUMENTS`, before the text, means the caller is a vibe workflow handing over text it has just produced (a report, a plan for the user) and wants it back clearer, without a dialogue. A second line starting with `Reader:` names the target reader and their goal: it settles step 1, is passed to the check as the request, is not part of the text to rework and never appears in what is returned. Without that line, infer the reader from the text itself and rework from its first line — never ask. The protocol is the same up to the check (steps 1 and 3 to 5, no corpus inventory); steps 6 and 7 change: no before/after table, no question, no file written. Return the rewritten text itself, then the questions to the author as a list the caller may surface, then the closing block in its `direct` form. Two check passes maximum, as always; a passage still contested stays in its original wording and is named in the block. Inline text only: a file path in direct mode is refused with one line.
 
 **The output is always in the language of the source.** An English text stays English, a French text stays French, a Japanese text stays Japanese. Translating is not clarifying. Only the instructions of this skill are in English; the diagnosis, the before/after table and the questions to the author are written in the language the conversation is conducted in, and the proposed text itself in the language of the source.
 
@@ -54,7 +54,7 @@ The target is one of five kinds, and the kind changes the protocol:
 5. **Have it checked.** Launch an agent via the Agent tool with `subagent_type: "general-purpose"`, `model: "sonnet"` and `run_in_background: false` — this is judgement on meaning preservation, not checklist ticking, and its verdict must come back within this same turn. The `prompt` opens with "Invoke no skill and launch no agent." and then contains:
    - the full content of [references/control.md](references/control.md), read with `Read` just before the call and pasted as is — not summarized from memory;
    - the **original version** and the **rewritten version**, set side by side;
-   - the target reader identified at step 1, and the user's request quoted **verbatim** — the sub-agent does not see the conversation, and a paraphrase would carry the same misreading as the rewrite;
+   - the target reader identified at step 1, and the user's request quoted **verbatim** (in direct mode, the caller's `mode: direct` and `Reader:` lines) — the sub-agent does not see the conversation, and a paraphrase would carry the same misreading as the rewrite;
    - the **read-only** instruction: it modifies no file and proposes no replacement rewrite, it reports what is lost.
 
    Verdict `[PASS]` or `[FAIL]`. A verdict that is neither, or that contains both, counts as `[FAIL]`. A tool error relaunches the single check concerned, without consuming a pass.
