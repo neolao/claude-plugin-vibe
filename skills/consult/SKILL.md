@@ -2,7 +2,7 @@
 name: consult
 description: Reasoned opinion from one of the plugin's experts on a precise point (architecture, UI/UX, API, data, ops…) outside a feature or fix — one read-only consultation, the user decides; not for reviewing a diff, attacking a settled decision, or a local detail with no structural stake
 argument-hint: "[domain: architecture | ui-ux | frontend-design | api-rest | cli-dx | data | linux | ops | realtime-rendering] \"<precise question>\""
-version: 1.4.0
+version: 1.4.1
 model: claude-sonnet-5-5
 ---
 
@@ -45,4 +45,4 @@ End with:
 ---
 ```
 
-The block follows an opinion only: a redirect, a detail answered directly, a question still waiting for its answer or an expert that failed twice ends without it.
+The block follows an opinion only: a redirect to another skill, a detail answered directly, a question still waiting for its answer or an expert that failed twice ends without it.
