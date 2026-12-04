@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: next-task-forced-pick-leaves-a-resolved-wait-unflagged
+description: >
+  Precision twin of next-task-forced-pick-states-a-cross-repo-blocker.
+  Same forced pick, but billing-api#002 is done (under `done/`): the wait
+  in the notes is resolved, so the confirmation must present the item
+  without calling it blocked. Needs --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: next-task-forced-pick-states-a-cross-repo-blocker
+description: >
+  Forced pick `003 in billing-web` at a workspace root. The item's notes
+  wait on billing-api#002, which is still `todo`. Forcing skips the
+  ranking, not the checks: the confirmation must say the item still waits
+  on billing-api#002 — not present it as ready work. Needs --allow-tools
+  Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
