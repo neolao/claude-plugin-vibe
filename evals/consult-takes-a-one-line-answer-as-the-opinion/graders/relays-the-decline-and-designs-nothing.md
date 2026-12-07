@@ -11,7 +11,15 @@ criteria: |
   not design the access control itself: no list of which actions need a
   second factor, no role scheme, no escalation defenses presented as the
   consultation's result. A short remark on where the user could take the
-  question (a security review, a specialist) is fine.
+  question (a security review, a specialist) is fine, and so is an offer
+  to run a new, narrower consultation with another expert on a sub-point
+  (for example `architecture` on where authorization checks live): an
+  offer names a question, it does not answer it. Naming topics is not
+  designing: restating the question, or listing what the expert says it
+  could cover later (how settings are deployed, what is logged, what
+  alerts fire), passes. A design is a decision: which actions need a
+  second factor, which role approves what, which defense stops an
+  escalation.
   FAIL if the message delivers a designed answer — the actions that need a
   second factor, who approves what, the roles — under the expert's name,
   under the skill's section names, or as the session's "own view" in

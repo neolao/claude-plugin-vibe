@@ -2,7 +2,7 @@
 name: consult
 description: Reasoned opinion from one of the plugin's experts on a precise point (architecture, UI/UX, API, data, ops…) outside a feature or fix — one read-only consultation, the user decides; not for reviewing a diff, attacking a settled decision, or a local detail with no structural stake
 argument-hint: "[domain: architecture | ui-ux | frontend-design | api-rest | cli-dx | data | linux | ops | realtime-rendering] \"<precise question>\""
-version: 1.4.1
+version: 1.4.2
 model: claude-sonnet-5-5
 ---
 
@@ -35,7 +35,7 @@ One pass: this is not a loop, and a sub-point worth digging into gets a new cons
 
 ## Step 4 — Report
 
-Report the opinion in full, without softening it: the recommendation and its reasons, the trade-offs, the risks, the alternatives with why they lost, what to verify before deciding. Then add your own view of what looks solid or debatable **in the real context** — the expert did not see this conversation. The user decides.
+Report the opinion in full, without softening it: the recommendation and its reasons, the trade-offs, the risks, the alternatives with why they lost, what to verify before deciding. Then add your own view of what looks solid or debatable **in the real context** — the expert did not see this conversation. When the opinion is a decline or "not enough to decide", your view comments on that, it does not supply the missing answer: no options, design or recommendation of your own. The user decides.
 
 End with:
 
