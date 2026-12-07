@@ -77,3 +77,13 @@ that. Results land in `evals/results/<timestamp>-<case>/` (gitignored).
   every run of a target to finish before editing the target for its next try.
 - The container runs Linux: a fixture that assumes macOS tools (BSD `sed`,
   `open`) behaves differently there.
+- The container sees only the case folders matching the glob under
+  `evals/` (plus its shared files: `results/`, `tokens.py`…), not the whole
+  `evals/`. The harness passes a `Read(...)` and an `Edit(...)` deny per case
+  folder in one `--disallowed-tools` argument; past ~500 cases it went over
+  Linux's 128 KB per-argument cap and every run failed in 4 s at $0 with
+  `E2BIG: argument list too long, posix_spawn '…/claude.exe'` (seen
+  2026-12-07, found with `strace -f -e trace=execve` in the container). macOS
+  has no per-argument cap, so host runs are not affected. A side effect: the
+  `✗ <case>: invalid YAML frontmatter` lines of unrelated cases no longer show
+  in a Docker run; list them on the host with `--case zz-no-such-case`.

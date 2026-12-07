@@ -20,6 +20,27 @@ docker image inspect "$image" >/dev/null 2>&1 \
 
 out="evals/results/$(date +%Y%m%d-%H%M%S)-${case_glob//[^A-Za-z0-9_-]/_}"
 
+# The harness passes one Read and one Edit deny per case folder under evals/ in
+# a single --disallowed-tools argument; with 500+ cases it passes Linux's 128 KB
+# per-argument cap and every run fails with E2BIG. The container therefore sees
+# only the cases matching the glob, plus the shared files of evals/.
+mkdir -p "$repo/evals/results"
+mounts=(-v "$repo:/work" --tmpfs /work/evals)
+matched=0
+for entry in "$repo"/evals/*; do
+  name="${entry##*/}"
+  if [ -f "$entry/prompt.md" ]; then
+    # shellcheck disable=SC2053  # the glob must match as a pattern
+    [[ "$name" == $case_glob ]] || continue
+    matched=$((matched + 1))
+  fi
+  mounts+=(-v "$entry:/work/evals/$name")
+done
+if [ "$matched" -eq 0 ]; then
+  echo "run.sh: no case folder under evals/ matches '$case_glob'" >&2
+  exit 1
+fi
+
 # seccomp=unconfined: bubblewrap needs user namespaces, which Docker's default
 # seccomp profile blocks. systempaths=unconfined: without it, bubblewrap cannot
 # mount /proc in its sandbox ("Can't mount proc on /newroot/proc"). The
@@ -28,7 +49,7 @@ docker run --rm \
   --security-opt seccomp=unconfined \
   --security-opt systempaths=unconfined \
   -e CLAUDE_CODE_OAUTH_TOKEN -e ANTHROPIC_API_KEY \
-  -v "$repo:/work" \
+  "${mounts[@]}" \
   "$image" \
   bash -c '
     set -uo pipefail
