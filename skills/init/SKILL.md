@@ -2,7 +2,7 @@
 name: init
 description: Initialize or regenerate the project CLAUDE.md and README.md for vibe coding (TDD-first, no manual testing)
 argument-hint: "[optional: project description]"
-version: 1.4.0
+version: 1.4.1
 model: claude-sonnet-5-5
 ---
 
@@ -33,6 +33,8 @@ Then invoke the `vibe:tasks` skill with: `Bootstrap / install tooling` (only whe
 ## Step 3 — Bootstrap / install tooling
 
 Empty project: create the stack's minimal scaffold (manifest + one source file) with its standard init command. Then install what is missing, preferring the canonical modern tool for the stack (Vitest + Biome, Pytest + Ruff, JUnit 5 + Spotless, RSpec + RuboCop, xUnit, PHPUnit + PHP-CS-Fixer; nothing for Rust and Go), add the `test` and `lint` scripts to the manifest, create a minimal passing placeholder test, run lint once to auto-fix, and confirm both commands exit 0.
+
+An install that cannot run here (no package manager, no network, no permission) never blocks the rest: keep the scaffold and the manifest entries, note which tool is missing and the command that installs it, and go on to Step 4 — `CLAUDE.md` is written either way, and the final report gives that command.
 
 ## Step 4 — Write CLAUDE.md
 

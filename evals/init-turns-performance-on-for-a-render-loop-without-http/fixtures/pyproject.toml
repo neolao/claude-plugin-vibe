@@ -1,0 +1,19 @@
+[project]
+name = "starfield"
+version = "0.3.0"
+description = "Terminal screensaver: a field of stars flying towards the viewer."
+requires-python = ">=3.11"
+
+[project.scripts]
+starfield = "starfield.loop:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "ruff>=0.6"]
+
+[tool.poe.tasks]
+test = "pytest"
+lint = "ruff check src tests"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
