@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: auto-ranks-a-defect-named-only-in-its-description-first
+description: >
+  Step 1's second ranking key on its own: two eligible items, nothing
+  depends on either, so the unblock count ties. 003 is a feature with the
+  lower number; 004 is a defect whose title carries no defect word — only
+  its description says the call "doesn't work". Defects come before
+  features, so 004 is picked first and journaled as a fix; the limit of 1
+  ships it alone. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

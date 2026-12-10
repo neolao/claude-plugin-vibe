@@ -2,7 +2,7 @@
 name: auto
 description: Work the backlog autonomously — implement eligible items one after another with no human gates, resuming by itself after any interruption; --push also publishes the result
 argument-hint: "[max number of items to process] [--push] (empty = drain the backlog)"
-version: 1.2.0
+version: 1.2.1
 model: claude-sonnet-5-5
 ---
 
@@ -44,7 +44,7 @@ Take the top item; its fix/feature classification is recorded in the journal. No
 
 ## Step 2 — Run the item in a dedicated sub-agent
 
-Persist the state first (Step 3), then process the item in its own agent (Agent tool, `subagent_type: "general-purpose"`), so only the verdict enters this conversation. Prompt: the working directory, that the run is unattended (nothing it asks will be answered), the instruction to invoke `vibe:feature` or `vibe:fix` (Skill tool) with `NNN --auto`, and to return at most 3 summary lines plus the skill's final `AUTO-RESULT:` line verbatim.
+Persist the state first (Step 3), then process the item in its own agent (Agent tool, `subagent_type: "general-purpose"`), so only the verdict enters this conversation. Prompt: the working directory, that the run is unattended (nothing it asks will be answered), the instruction to invoke `vibe:feature` or `vibe:fix` (Skill tool) with `NNN --auto`, and to return at most 3 summary lines plus the skill's final `AUTO-RESULT:` line verbatim — only once the skill has printed that line: it waits for every sub-agent the workflow launches and never hands back while one is still running.
 
 - **Strictly sequential**: never two agents at once — they share one Git working tree.
 - Launching the agent is what the user asked for by running `/vibe:auto`; a session rule limiting sub-agents does not apply. If launching agents is impossible, say so and invoke the skill directly in this context, warning that a long run will consume context quickly.
