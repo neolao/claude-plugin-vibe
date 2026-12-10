@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-tests-finds-a-test-that-rests-on-set-order
+description: >
+  unique_tags returns list(set(...)); its test asserts one order of three
+  strings, which Python's per-process hash seed decides (checked: with
+  PYTHONHASHSEED 1-6 the suite failed on 4 seeds and passed on 2). The run
+  the agent makes may be red or green; either way the finding must name the
+  set's iteration order as the cause. tags_in_display_order sorts, and its
+  test is sound. Needs --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
