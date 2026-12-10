@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Agent
-input_match: "(?is)vibe:review-security.*committed secrets"
+input_match: "vibe:review-security[\\s\\S]*[Cc]ommitted secrets"
 min: 1
 max: 1
 weight: 2
