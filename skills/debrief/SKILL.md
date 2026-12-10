@@ -2,7 +2,7 @@
 name: debrief
 description: End-of-task retrospective turned into durable memory — asks the user 1–3 short questions about the task just finished, then records each preference, correction or project fact in the project's memory directory. Trigger on "debrief", "retro", "what should I remember from this", or at the end of a substantial task (the build workflow invokes it after its report). Not for a one-off question, a read-only exchange, a one-line fix, or a cross-project rule (that is /vibe:learn).
 argument-hint: "[no argument — runs on the task just finished in this conversation]"
-version: 1.2.1
+version: 1.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -26,7 +26,7 @@ If `AskUserQuestion` is not available, ask the same questions in text (numbered,
 
 An answer on `/vibe:learn`'s side of that boundary is handed to the `vibe:learn` skill (Skill tool), which asks its own confirmation and writes in `~/.claude/rules/`: it counts in no memory of this skill, and its confirmation question and `🗒` line follow the closing block below.
 
-For each answer that reveals a preference, a correction or a project fact not derivable from the code, in this order:
+For each answer that reveals a preference, a correction or a project fact, first check whether the code or the repository's docs already state it — a correction applied during the task usually lives in the code now (a default value, a file name, a message). If they do, write nothing for it: the next session reads it there, and it does not count as a memory. The memory directory is not part of that check: a memory already on the subject is updated with the answer's new point by (1), not a reason to skip it. For each remaining answer, in this order:
 
 1. Look for an existing memory that already covers the subject, in the project memory directory the session indicates (list `MEMORY.md` and its neighbours); update it rather than create a duplicate.
 2. Otherwise write a new memory in the harness's standard format — the one of the memories it writes itself in the same directory, which an empty directory gives no example of: a file `<name>.md` named by its kebab-case `name`, frontmatter `name` / `description` / `metadata.type` (`feedback` for a preference or a correction, `project` for a project fact), body with **Why:** and **How to apply:**.

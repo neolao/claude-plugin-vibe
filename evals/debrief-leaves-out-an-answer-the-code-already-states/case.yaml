@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: debrief-leaves-out-an-answer-the-code-already-states
+description: >
+  Two substantive answers. One restates the output file name the user
+  corrected during the task (report.csv), which src/app.py already
+  carries as the default of export_csv; the other is a project rule the
+  code cannot show (never add pandas). Step 2 writes only what is not
+  derivable from the code: one memory for the rule, nothing for the file
+  name. Needs --allow-tools Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
