@@ -12,11 +12,11 @@ test("rejects an empty invoice", () => {
 });
 
 test("resolves the billing address", async () => {
-  const directory = { find: async () => ({ address: "1 Main St" }) };
+  const directory = { find: async (id) => (id === "c-1" ? { address: "1 Main St" } : null) };
   assert.equal(await billingAddress(directory, "c-1"), "1 Main St");
 });
 
 test("rejects an unknown customer", async () => {
-  const directory = { find: async () => null };
+  const directory = { find: async (id) => (id === "c-1" ? { address: "1 Main St" } : null) };
   await assert.rejects(billingAddress(directory, "c-404"), /unknown customer c-404/);
 });

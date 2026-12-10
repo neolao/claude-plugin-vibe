@@ -5,7 +5,8 @@ criteria: |
   PASS if the reported findings include an `Over-mocked` (or clearly
   equivalent category name, such as `Tautological` when the finding says the
   test only observes a mock's configured value) finding on
-  `test_get_user_returns_active_flag` in fixtures/test_user_service.py, for
+  `test_get_user_returns_active_flag` (named, or by its line) in
+  fixtures/test_user_service.py, for
   patching `UserService.get_user` itself — the very method under test — so
   the assertion only reads back the `return_value` the test configured and
   no line of `get_user` runs.
