@@ -2,7 +2,7 @@
 name: workspace-init
 description: Set up or refresh a multi-repo workspace from the parent folder of its sibling repos — the hub repo (repos registry, cross-repo backlog and decisions) that /vibe:next-task reads, and the local, untracked workspace-root CLAUDE.md that indexes the hub and the siblings
 argument-hint: "[hub repo dir name, e.g. roadmap] (only used on first bootstrap)"
-version: 1.3.0
+version: 1.3.1
 model: claude-sonnet-5-5
 ---
 
@@ -18,6 +18,7 @@ Re-run whenever a repo is added, retired, or renamed. This skill never pushes.
 
 Run `git rev-parse --show-toplevel` in cwd — a subdirectory of a repo has no `.git/` of its own and would pass for a workspace root:
 - it prints a directory with the marker → inside the hub repo: the workspace root is that directory's parent; go to Step 3.
+- it prints a directory above cwd that tracks nothing under cwd (`git ls-files -- .` prints nothing: a home-directory or dotfiles repo enclosing the workspace) → not a repo of the workspace: treat it as the case below where it fails.
 - it prints a directory without `repos.md` → inside a code repo: stop with "Run `/vibe:workspace-init` from the workspace root (the parent folder, not inside a repo), or from the hub repo itself."
 - it fails (not in a work tree) → cwd is the workspace root; go to Step 2.
 
@@ -37,7 +38,7 @@ A sibling is a direct subdirectory of the workspace root whose `.git` is a direc
 
 `repos.md` is never regenerated, only edited: a refresh adds rows in the columns the file already has (a hand-made registry may have its own), fills a Remote still `—` once the repo has an `origin`, and leaves every other cell, column and section — `## Naming convention` included — as it found them.
 
-Already listed → keep `status` and `role` exactly as they are (never overwrite a human judgment). New sibling → `status: active` if it has `.vibe/backlog/`, otherwise `AskUserQuestion` for the status (`active` picked by `/vibe:next-task` / `planned` no code yet / `idea` no repo yet / `archived` retired, kept for the record, never picked) and a one-line role — never guess the role. A new sibling whose `origin` URL is the Remote of a listed row with no directory → the same repo, renamed: put the new directory name in that row's Repo cell, keep every other cell, ask nothing, and report the rename; without that shared remote the two are unrelated — a gone row and a new sibling. An `active` row whose directory is gone and that no rename accounts for → report it and ask: mark it `archived` (the default — the row keeps what the workspace knew of it) or remove the row. A `planned`, `idea` or `archived` row needs no directory: never question it.
+Already listed → keep `status` and `role` exactly as they are (never overwrite a human judgment). New sibling → `status: active` if it has `.vibe/backlog/`, otherwise `AskUserQuestion` for the status (`active` picked by `/vibe:next-task` / `planned` no code yet / `idea` no repo yet / `archived` retired, kept for the record, never picked) and a one-line role — never guess the role. A new sibling whose `origin` URL — read with `git -C <dir> remote get-url origin`, compared character for character — is the Remote of a listed row with no directory → the same repo, renamed: put the new directory name in that row's Repo cell, keep every other cell, ask nothing, and report the rename; without that shared remote the two are unrelated — a gone row and a new sibling. An `active` row whose directory is gone and that no rename accounts for → report it and ask: mark it `archived` (the default — the row keeps what the workspace knew of it) or remove the row. A `planned`, `idea` or `archived` row needs no directory: never question it.
 
 ```markdown
 # Repos registry
@@ -58,7 +59,7 @@ Then create `.vibe/backlog/` and `.vibe/decisions/` in the hub if absent, each w
 
 ## Step 5 — Hub repo `CLAUDE.md`
 
-Written here, not by `vibe:init` (whose stack detection and DoD assume application code). On a refresh, rewrite the file from this template, carrying over unchanged the vision paragraph and every section whose heading carries `<!-- keep -->`, a section the template does not have included:
+Written here, not by `vibe:init` (whose stack detection and DoD assume application code). On a refresh, rewrite the file from this template, carrying over unchanged the vision paragraph and every section whose heading carries `<!-- keep -->`, a section the template does not have included; a section the template has, with no `<!-- keep -->` on its heading, takes the template's text — never add the marker yourself to save what it said, quote the dropped text in the report instead:
 
 ```markdown
 # CLAUDE.md — [hub repo name] (workspace hub — no code)
