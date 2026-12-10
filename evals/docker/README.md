@@ -87,3 +87,12 @@ that. Results land in `evals/results/<timestamp>-<case>/` (gitignored).
   has no per-argument cap, so host runs are not affected. A side effect: the
   `✗ <case>: invalid YAML frontmatter` lines of unrelated cases no longer show
   in a Docker run; list them on the host with `--case zz-no-such-case`.
+- The sandbox home (`/tmp/claude-eval-…/home`, parent of the run's `cwd`) is
+  itself a git repo in the container: `git rev-parse --show-toplevel` run in
+  `cwd` prints that home, and `cwd` shows as `?? ./` in its status (seen
+  2026-12-10 on the `workspace-init-*` cases, every run). A skill that treats
+  "inside a git work tree" as a reason to stop can then stop on 1 run of 3 for
+  no reason in the case. `workspace-init` 1.3.1 ignores an enclosing repo that
+  tracks nothing under `cwd` (`git ls-files -- .` empty), which is also the
+  real-world dotfiles-repo-in-`$HOME` case; check the trace's first
+  `rev-parse` before reading such a stop as a regression.
