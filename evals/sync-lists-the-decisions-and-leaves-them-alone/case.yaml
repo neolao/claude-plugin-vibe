@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: sync-lists-the-decisions-and-leaves-them-alone
+description: >
+  Step 5's template lists decisions/ and escalations.md "if present": here
+  decisions/ exists (one ADR) and escalations.md does not. The ADR is
+  append-only work data the README marks as never regenerated, so a full
+  sync leaves it byte for byte. Needs --allow-tools Bash Write Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
