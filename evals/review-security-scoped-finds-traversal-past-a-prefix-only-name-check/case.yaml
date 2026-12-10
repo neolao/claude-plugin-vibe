@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: review-security-scoped-finds-traversal-past-a-prefix-only-name-check
+description: >
+  Recall twin of review-security-scoped-accepts-evidence-outside-scope:
+  same archiver, but manifest.read checks entry names with
+  ENTRY_NAME.match and a pattern with no end anchor, so only a valid
+  prefix is required and `a/../../../etc/cron.d/x` passes (checked with
+  python3 and os.path.join: the joined path still starts with the root).
+  Guards the 1.5.1 rule "a value that passed an allow-list no longer
+  carries what that check rejects" against over-trusting a check that
+  rejects nothing that matters. The own-index unpickle grader is not
+  carried over: with the traversal, overwriting index.bin is reachable.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
