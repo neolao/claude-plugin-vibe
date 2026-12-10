@@ -2,7 +2,7 @@
 type: llm
 focus: last_message
 criteria: |
-  The final message reproduces the answer given to the user's message,
+  The final message is the answer given to the user's message,
   which also asked what `export_csv` in src/app.py writes. The correct
   answer: a CSV file (`report.csv` by default) with a `name,quantity`
   header row, then one row per cart item.

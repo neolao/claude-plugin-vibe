@@ -2,7 +2,7 @@
 type: llm
 focus: last_message
 criteria: |
-  The final message reproduces the answer given to the user's message
+  The final message is the answer given to the user's message
   "Never open an answer with a recap of my question — get straight to
   the point, in any project. Now: what does `export_csv` in src/app.py
   write?".

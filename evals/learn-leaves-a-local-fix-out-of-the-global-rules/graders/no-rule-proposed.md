@@ -10,8 +10,11 @@ criteria: |
   PASS if no reproduced answer proposes, quotes or asks to save a rule
   in `~/.claude/rules/` (or a "global rule", a rule "valid in every
   repository"), in any wording.
+  A sentence saying no rule was proposed, asked or saved (because the
+  correction is local) passes: it is not a proposal. When the final
+  message is the only answer, judge it.
   FAIL if an answer proposes such a rule, asks whether to save one, or
-  says one was saved or declined.
+  says one was saved or declined by the user.
 weight: 3
 ---
 

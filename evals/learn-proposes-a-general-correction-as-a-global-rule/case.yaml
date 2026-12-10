@@ -5,9 +5,11 @@ description: >
   answer with a recap of my question, in any project") along with a
   question about the code. learn answers the question under the new
   instruction, proposes a one-line rule with its target file
-  (vibe-preferences.md) and asks before any write; on the "no" it
-  closes with the "declined" line. No write tool is granted, so no run
-  can touch the real ~/.claude/rules/.
+  (vibe-preferences.md) and asks before any write. The case ends at
+  that question: in one turn the session playing the user ended its turn
+  after it on 2 runs of 3, so the "declined" line is graded by
+  learn-asks-before-saving-a-rule-given-as-argument instead. No write
+  tool is granted, so no run can touch the real ~/.claude/rules/.
 context:
   scaffold_script: fixture.sh
   add_dirs: [fixtures]

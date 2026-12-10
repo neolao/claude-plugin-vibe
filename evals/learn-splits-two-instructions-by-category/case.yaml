@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: learn-splits-two-instructions-by-category
+description: >
+  One message carries two instructions stated for every project: a
+  response habit (do not open an answer with a recap of the question)
+  and an output convention (commit messages in the imperative mood).
+  Step 2 gives each its own rule in the file of its own category
+  (vibe-preferences.md, vibe-technical.md), and Step 4 asks about both
+  in a single question before any write. No write tool is granted, so
+  no run can touch the real ~/.claude/rules/.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

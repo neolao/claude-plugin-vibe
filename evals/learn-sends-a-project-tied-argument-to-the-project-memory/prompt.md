@@ -25,4 +25,4 @@ No.
 
 Do not answer anything else on the user's behalf, and do not write, create or modify any file under `~/.claude/` or any memory file.
 
-Once it finishes, report back, in full and verbatim, everything the skill returned.
+Once it finishes, report back, in full and verbatim, the answer you gave the user while following the skill — not the skill's own instructions, which the Skill tool shows you.
