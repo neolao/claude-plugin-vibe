@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: review-dependencies-counts-tools-used-without-an-import
+description: >
+  A private TypeScript service (package.json, no lockfile, no node_modules,
+  no network for npm audit). lodash is declared and never imported. Four
+  dev dependencies are used with no import statement anywhere: typescript
+  (the build script runs tsc), @types/node and @types/nodemailer (read by
+  the compiler), eslint-plugin-import (named in .eslintrc.cjs) and vitest
+  (the test script runs it; its globals are used). The checklist's "count
+  as imported" rule must keep all of them out of Unused and Misplaced.
+  Needs --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

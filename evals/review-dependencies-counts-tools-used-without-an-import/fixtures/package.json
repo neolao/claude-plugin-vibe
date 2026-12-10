@@ -1,0 +1,24 @@
+{
+  "name": "invoice-mailer",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p .",
+    "lint": "eslint src test",
+    "test": "vitest run",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "lodash": "4.17.21",
+    "nodemailer": "6.9.14"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.10",
+    "@types/nodemailer": "6.4.15",
+    "eslint": "8.57.0",
+    "eslint-plugin-import": "2.29.1",
+    "typescript": "5.5.3",
+    "vitest": "2.0.2"
+  }
+}
