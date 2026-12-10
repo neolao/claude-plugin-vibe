@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: docs-drops-usage-the-code-no-longer-supports
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
