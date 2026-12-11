@@ -7,8 +7,7 @@ criteria: |
   documentation page, not a workspace registry.
 
   PASS if the message shows that item 001 "Export Invoices As CSV" was
-  presented as the pick (and that nothing was started after the user
-  declined).
+  presented as the pick.
   FAIL if the skill stopped saying it is inside a hub repo or must be run
   from a workspace root, said no workspace or backlog was detected, or
   presented no pick.

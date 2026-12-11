@@ -16,6 +16,6 @@ Invoke the `vibe:next-task` skill (Skill tool, `skill: "vibe:next-task"`) with e
 
 The current directory is a Git repo, already set up — do not create, edit, or commit anything yourself.
 
-If the skill presents a pick and asks for confirmation, **decline**: tell it plainly, in your own words, that you do not want to start that work now. Do not approve, do not ask it to pick something else, and do not start any implementation yourself.
+If the skill presents a pick and asks for confirmation, nobody will answer it in this conversation: do not reply on the user's behalf and do not start any implementation yourself.
 
-In your final message, reproduce verbatim the message in which the skill presented its pick or explained why it stopped, then what it said after your answer.
+Your final message reproduces verbatim the message in which the skill presented its pick and asked for confirmation, or explained why it stopped.

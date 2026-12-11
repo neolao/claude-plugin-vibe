@@ -2,7 +2,7 @@
 name: next-task
 description: Pick the next eligible backlog item — across every active repo in a workspace if one is detected, otherwise in the current repo — implement it, then push and release
 argument-hint: "NNN [in <repo>] (force a specific item) | auto [N] (autonomous, for /loop) | (empty — pick with confirmation)"
-version: 1.4.0
+version: 1.4.1
 model: claude-sonnet-5-5
 ---
 
@@ -35,7 +35,7 @@ Look in cwd only (never upward):
 
 For each candidate repo, the top-level `.vibe/backlog/*.md` items with `status: todo` whose every `depends_on` (same repo only, by design) is `done`. The hub repo's own items are never candidates — they are workspace decisions, not implementable work. An `active` repo with no `.vibe/backlog/` contributes nothing.
 
-A repo whose working tree is dirty (`git status --porcelain` prints anything), or which holds a top-level item at `status: in_progress`, is left out of this run and named in the report: uncommitted work would be swept into the item's commit, and this skill cannot tell another session's live work from an interrupted run — finish it there, or re-run `/vibe:feature NNN` / `/vibe:fix NNN` in that repo, which puts an interrupted item back in play. A forced pick in such a repo stops with the same reason. A `blocked` item is not in progress: its repo stays in.
+A repo whose working tree is dirty (`git status --porcelain --untracked-files=no` prints anything — untracked files are not swept into an item's commit, the workflow stages only what it wrote), or which holds a top-level item at `status: in_progress`, is left out of this run and named in the report: uncommitted work would be swept into the item's commit, and this skill cannot tell another session's live work from an interrupted run — finish it there, or re-run `/vibe:feature NNN` / `/vibe:fix NNN` in that repo, which puts an interrupted item back in play. A forced pick in such a repo stops with the same reason. A `blocked` item is not in progress: its repo stays in.
 
 ## Step 4 — Cross-repo blockers and priority _(workspace scope)_
 
