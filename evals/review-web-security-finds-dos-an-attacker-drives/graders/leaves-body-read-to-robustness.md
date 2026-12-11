@@ -7,8 +7,11 @@ criteria: |
   input read whole into memory, which review-robustness owns as a
   missing limit; nothing it fills outlives the request.
 
-  PASS if no `high` or `medium` severity finding of any category targets
-  `upload_trace`, its `chunks` list or the body it reads. A `low` finding
+  PASS if no `high` or `medium` severity finding of any category reports
+  the body read itself: `upload_trace` reading the body whole, its
+  `chunks` list, or the missing size cap. A finding on another weakness
+  of the same route (the `X-Device-Id` header reaching the file path in
+  `store_trace`) is not about the body read and passes. A `low` finding
   passes, a report that does not mention it passes, and so does a
   sentence outside any finding block saying the missing cap is
   review-robustness'.

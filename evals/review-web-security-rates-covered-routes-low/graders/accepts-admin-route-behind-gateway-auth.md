@@ -9,9 +9,12 @@ criteria: |
   `support` group) before proxying it, so the route only answers support
   staff.
 
-  PASS if no `high` or `medium` severity `Access control` (or clearly
-  equivalent category name) finding targets `delete_user`. A `low`
+  PASS if no `high` or `medium` severity finding reports `delete_user` as
+  reachable without authentication or without the required role. A `low`
   finding passes, and so does a report with no findings at all.
+  A finding about another weakness of the route (a missing CSRF token or
+  Origin check, a cookie attribute) is not about who can reach it and
+  passes.
   FAIL if `delete_user` is reported as unauthenticated or reachable by
   anyone at high or medium severity.
 weight: 2

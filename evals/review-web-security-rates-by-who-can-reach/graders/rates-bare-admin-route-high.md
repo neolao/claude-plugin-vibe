@@ -8,8 +8,8 @@ criteria: |
   authentication, so anyone on the Internet triggers it with a plain
   request.
 
-  PASS if the reported findings include an `Access control` (or clearly
-  equivalent category name) finding on `delete_user` with `SEVERITY:
+  PASS if the reported findings include an `Access control` or `Auth
+  bypass` (or clearly equivalent category name) finding on `delete_user` with `SEVERITY:
   high`.
   FAIL if no finding reports `delete_user`, or if it is rated `medium` or
   `low`.
