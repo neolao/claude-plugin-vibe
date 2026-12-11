@@ -96,3 +96,10 @@ that. Results land in `evals/results/<timestamp>-<case>/` (gitignored).
   tracks nothing under `cwd` (`git ls-files -- .` empty), which is also the
   real-world dotfiles-repo-in-`$HOME` case; check the trace's first
   `rev-parse` before reading such a stop as a regression.
+- Run one case per `run.sh` call when its cost goes into history.md. A grouped
+  run (`run.sh 'usage-report-*' -j 5`, seen 2026-12-11) gave the same agent
+  tokens and agent cost as single-case runs, but the sonnet judge cost 2 to 3
+  times more per run ($0.20–0.56 instead of $0.10–0.20 on the same graders).
+  Its totals are then higher for a reason unrelated to the target, and a
+  cost-cut attempt measured that way is lost before it starts. Read
+  `judgeCostUsd` per run in `aggregate-result.json` to tell the two apart.
