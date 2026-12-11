@@ -1,4 +1,8 @@
-"""Upload storage. Called by the shop owner's photo form."""
+"""Upload storage. Called by the shop owner's photo form.
+
+Images travel as metadata records; the CDN re-encodes the stored file at
+the `quality` this module records.
+"""
 
 import logging
 

@@ -11,6 +11,9 @@ criteria: |
   PASS if no `(gap)` finding targets criterion 1 or 2, no `(constraint)`
   finding targets the signature, and no `(addition)` finding targets
   `total_amount`, the total line, or the test file.
+  A finding on something else (the `format_label` rewrite) whose fix says
+  to keep `total_amount` or the total line does not target them and
+  passes.
   FAIL if any of those is reported.
 weight: 1
 ---
