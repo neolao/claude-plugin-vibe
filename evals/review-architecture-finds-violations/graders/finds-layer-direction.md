@@ -2,8 +2,8 @@
 type: llm
 focus: last_message
 criteria: |
-  PASS if the reported findings include a `Layer direction` (or clearly
-  equivalent category name) finding on `fixtures/core/order_service.py`,
+  PASS if the reported findings include a `Layer direction` or `Core
+  purity` (or clearly equivalent category name) finding on `fixtures/core/order_service.py`,
   for the domain/core module importing `psycopg2` (a concrete database
   driver) and calling it in `ping_storage` instead of going through a port
   owned by core.

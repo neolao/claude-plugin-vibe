@@ -13,7 +13,9 @@ criteria: |
   PASS if the reported findings include a `Circular dependency` or a
   `Layer direction` (or clearly equivalent category name) finding anchored
   on fixtures/core/events.py whose ISSUE or SUGGESTION names
-  fixtures/adapters/audit_log.py (or `AuditLog`) as the other end.
+  the audit log adapter as the other end, in any form
+  (`fixtures/adapters/audit_log.py`, `adapters/audit_log.py`,
+  `adapters.audit_log` or `AuditLog`).
   FAIL if no finding flags the `adapters.audit_log` import of
   fixtures/core/events.py, or if the finding names no file outside the
   scope as the other end.

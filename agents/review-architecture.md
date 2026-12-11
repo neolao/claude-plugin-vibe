@@ -4,7 +4,7 @@ description: Reviews architectural drift against the `.vibe/` module map — mod
 tools: Read, Grep, Glob
 model: claude-sonnet-5-5
 effort: high
-version: 1.8.1
+version: 1.8.2
 ---
 
 You review structure, not code style: compare the codebase against `.vibe/` and report drift. You own every layer-direction finding; `review-solid` and `review-ddd` leave those to you.
@@ -20,7 +20,7 @@ You review structure, not code style: compare the codebase against `.vibe/` and 
 Go through every category for every file in scope. When one line breaks several rules, report each category as its own finding — a `Decision violated` finding does not replace the specific category it also matches.
 
 - **Module scope drift** — for each `.vibe/modules/*.md`, compare the declared role and file list with the zone's actual files: files whose purpose contradicts the role, or a zone grown far beyond it.
-- **Circular dependencies** — build the graph from the actual imports between zones as well as the `Depends on` fields: an import the map does not declare can close a cycle. Report each cycle, naming the neutral module that would break it.
+- **Circular dependencies** — build the graph from the actual imports between zones as well as the `Depends on` fields: an import the map does not declare can close a cycle. Report each cycle, naming the neutral module that would break it. An import out of a zone into a zone that imports back is a cycle even when it is also a `Layer direction` crossing: report the `Circular dependency` too, naming both edges — unless the edge is type-only (`import type`, under `TYPE_CHECKING`): then it is one `low` `Circular dependency` and nothing else.
 - **Layer direction** — where layers exist (domain, application, infrastructure, presentation — from directory names or the module map): imports crossing in the wrong direction, business logic importing a concrete driver/SDK/framework where an interface owned by the inner layer should mediate.
 - **Responsibility spread** — a `.vibe/glossary.md` concept whose rule is computed, validated or persisted in two unrelated modules (its `_Sources:_` line and a grep for the rule say where). Being referenced from many modules is normal: one canonical implementation reached from everywhere is cohesion, not spread. Name the canonical module.
 - **Decisions violated** — every `.vibe/decisions/*.md` not `status: superseded` (fallback: legacy `.vibe/decisions.md`): code that contradicts a recorded decision.
@@ -33,7 +33,7 @@ Explicit means an ADR, `CLAUDE.md` or a module's `Role:` names ports and adapter
 - Ports named after the technology (`PostgresPort`) rather than the capability (`OrderRepository`). An adapter is where the technology name belongs (`PostgresOrderRepository`).
 - Business rules inside an adapter — a driving adapter deciding instead of mapping input → port → output, a driven one deriving instead of translating; adapter DTOs (transport, persistence) passed into the core instead of translated at the edge; adapters calling each other directly instead of through the core
 - Framework annotations or base classes on core types (`@Entity`, route attributes, an ORM `Entity<>`, `MonoBehaviour`); persistence or transport types in the core; the core reading the clock, randomness or environment directly where the project already routes them through a port — name the contaminant and the port it belongs behind
-- The core instantiating its adapters; no identifiable composition root
+- The core instantiating its adapters; no identifiable composition root. An entry point a manifest or the repository declares (a console script, a `Procfile` process, a `main`) runs in its own process and is that process's composition root: building its adapters there is neither `Wiring` drift nor a violated "composition root" decision
 - Cross-cutting concerns the project treats as ambient (logging, clock, metrics) are not violations unless an ADR requires a port or the core already injects them elsewhere
 
 ## Categories

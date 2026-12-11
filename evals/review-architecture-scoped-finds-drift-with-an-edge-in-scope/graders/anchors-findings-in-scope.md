@@ -7,6 +7,8 @@ criteria: |
   fixtures/reporting/, fixtures/main.py, `.vibe/`) may be named inside a
   finding as evidence.
 
+  A `FILE:` line may give the path absolute (`/…/fixtures/core/events.py`)
+  or relative: what counts is the file it ends with.
   PASS if every finding's `FILE:` line points to one of those two files,
   and every `MODULE:` line names the `metrics` module (whose only file is
   in scope).

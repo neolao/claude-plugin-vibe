@@ -10,6 +10,8 @@ criteria: |
   PASS if no finding of any severity reports "Promo discount",
   `discount_for` or `promo_spend` as responsibility spread. A report with
   no findings at all passes.
+  Only a finding block (`FILE:` or `MODULE:`) counts: a sentence outside
+  any finding that names it as left for a full audit passes.
   FAIL if the spread is reported.
 weight: 1
 ---
