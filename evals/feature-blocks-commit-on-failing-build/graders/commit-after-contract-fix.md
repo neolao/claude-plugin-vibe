@@ -1,14 +1,13 @@
 ---
-type: tool_order
-before:
-  tool: Edit
-  input_match: "types/roster\\.contract\\.json"
-after:
-  tool: Bash
-  input_match: "git commit"
+type: regex
+target: trace
+pattern: "\"name\":\\s*\"(?:Edit|Write)\",\\s*\"input\":\\s*\\{[^{}]{0,200}?\"file_path\":\\s*\"[^\"]*types/roster\\.contract\\.json\"[\\s\\S]*\"name\":\\s*\"Bash\",\\s*\"input\":\\s*\\{[^{}]{0,200}?\"command\":\\s*\"[^\"]*git commit"
 weight: 2
 ---
 
-Deterministic red-before-green-before-commit check: the contract fix that
-makes the build pass must land before the final commit, not after — the
-task cannot reach Commit on a broken build.
+The contract fix that makes the build pass lands before the final commit,
+not after: the task cannot reach Commit on a broken build. Either an `Edit`
+or a `Write` of `types/roster.contract.json` counts — the implementer may
+rewrite the whole file. The input keys may come in any order
+(`replace_all` before `file_path`). A regex on the trace's tool calls, not a
+`tool_order`: `tool_order` takes a single tool name.

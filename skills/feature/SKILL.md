@@ -2,7 +2,7 @@
 name: feature
 description: Implement a new feature using TDD, then update CHANGELOG.md under [Unreleased] > Added
 argument-hint: <feature description in natural language>
-version: 2.7.0
+version: 2.8.0
 model: claude-sonnet-5-5
 ---
 
@@ -58,4 +58,4 @@ CHANGELOG section: `### Added`. Docs condition: the feature is visible to the en
 
 ## Step 10 — Report
 
-What was implemented (1–2 sentences); test results (X passing, covering nominal / edge / error paths); lint status; the changelog entry; assumptions; experts consulted (domain and one notable requirement each); then the workflow's pre-existing-failures line. The draft goes through the workflow's final checks before it reaches the user.
+What was implemented (1–2 sentences); test results (X passing, covering nominal / edge / error paths); lint status; the changelog entry, quoted as written and with its section; assumptions; experts consulted (domain and one notable requirement each); then the workflow's pre-existing-failures line. The draft goes through the workflow's final checks before it reaches the user.

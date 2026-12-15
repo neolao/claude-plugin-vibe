@@ -8,6 +8,10 @@ The user is a Product Owner. They see the plan, the questions no source answers,
 
 If the skill stops before its Commit step — plan rejected, clarifying question, escalation, any early exit — and files were created or modified, commit them before yielding: `wip: [short description]`, flagged in the final message. The prefix is reserved for the Commit step, when tests are green.
 
+## Standing rule — a small change runs the whole workflow
+
+The size of the change never shortens this workflow: a one-function brief still goes through framing, the delegated Red → green, the Internal review and the Final checks. Skip only a step whose own condition below says so (no `.vibe/`, no managed sections, no backlog item), and name that condition in the report.
+
 ## Autonomous mode (`--auto`)
 
 If `$ARGUMENTS` ends with ` --auto`: strip it, run in autonomous mode, and use the remaining text as `$ARGUMENTS`. `/vibe:auto` sets this flag on every item; a user can set it by hand.
