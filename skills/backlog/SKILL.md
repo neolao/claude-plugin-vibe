@@ -2,7 +2,7 @@
 name: backlog
 description: Manage the feature backlog — list tasks, add one or several items, or remove an item
 argument-hint: "[feature description to add] | <multi-line list> | remove NNN | (empty to list all)"
-version: 1.5.0
+version: 1.6.0
 model: claude-sonnet-5-5
 ---
 
@@ -84,3 +84,5 @@ Single item: `chore: add backlog item NNN - [Title]`. Batch: one commit `chore: 
 ## Step 10 — Report
 
 Short and plain. Single: file, title, number of criteria, commit, and the next step (`/vibe:feature NNN`, or `/vibe:fix NNN` for a bug). Batch: a table `# | File | Title | Criteria`, the total, the commit, and the same next step.
+
+In a hub repo (a `repos.md` at the repo root) an item is a workspace decision, not implementable work, and `/vibe:feature` and `/vibe:fix` refuse it: give no next step, and say instead that the item is handled by hand and that `/vibe:next-task`, run from the workspace root, picks the work in the sibling repos.
