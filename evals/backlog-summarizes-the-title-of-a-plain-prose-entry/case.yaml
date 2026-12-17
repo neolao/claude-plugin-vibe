@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: backlog-summarizes-the-title-of-a-plain-prose-entry
+description: >
+  Precision twin of
+  backlog-keeps-the-title-and-every-location-of-a-handed-over-entry:
+  the same need written as plain prose, with no title of its own. The
+  1.7.0 rule keeps a title only when the entry opens with one: here
+  Step 7's default still applies, a title of 3 to 7 words summarizing
+  the change, not the opening clause of the description copied as the
+  heading. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
