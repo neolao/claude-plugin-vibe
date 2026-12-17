@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-performance-finds-growing-table-loaded-whole-by-a-job
+description: >
+  Recall case for the recurring-job clause of the Unbounded check (1.5.0): a
+  nightly job registered with a scheduler fetches every row of a usage-event
+  table that gains about two million rows a month and is never purged, and
+  builds the whole snapshot in memory before sending it. The same job reads
+  the dozen price plans whole, which must not be reported.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
