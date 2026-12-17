@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: backlog-gives-no-build-command-for-a-hub-item
+description: >
+  A single-item add run inside a hub repo (a `repos.md` at the repo
+  root, no application code). The build workflow refuses every backlog
+  reference in a hub, so the 1.6.0 rule makes Step 10 give no
+  `/vibe:feature NNN` or `/vibe:fix NNN` next step there and say the
+  item is handled by hand, with `/vibe:next-task` from the workspace
+  root for the work in the sibling repos. The hub's CLAUDE.md is a
+  hand-trimmed one that says nothing about which commands apply, so the
+  only signal is the marker. The sibling case
+  backlog-names-the-build-command-outside-a-hub is the precision side
+  (an ordinary repo whose only repos.md sits under docs/). Needs
+  --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

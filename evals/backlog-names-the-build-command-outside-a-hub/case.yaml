@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: backlog-names-the-build-command-outside-a-hub
+description: >
+  Precision twin of backlog-gives-no-build-command-for-a-hub-item: an
+  ordinary application repo, with no `repos.md` at its root (the only
+  file of that name is docs/repos.md, a list of Git mirrors). The 1.6.0
+  rule reads the hub marker at the repo root only: the single-item
+  report still ends with `/vibe:feature 001` as the next step and does
+  not call the item a workspace decision. Needs --allow-tools Bash
+  Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
