@@ -2,7 +2,7 @@
 name: backlog
 description: Manage the feature backlog — list tasks, add one or several items, or remove an item
 argument-hint: "[feature description to add] | <multi-line list> | remove NNN | (empty to list all)"
-version: 1.6.0
+version: 1.7.0
 model: claude-sonnet-5-5
 ---
 
@@ -53,9 +53,9 @@ Then Steps 6–10.
 
 Highest `NNN` prefix across `.vibe/backlog/` **and** `done/`, plus one, zero-padded to 3 digits; `001` when there is none.
 
-## Step 7 — Title, slug, criteria, dependencies
+## Step 7 — Title, slug, criteria, dependencies, references
 
-Title: 3–7 words, title case, taken or summarized from the description. Slug: kebab-case of the title, ASCII only (accents stripped), so that `NNN-slug` matches the reference form of Step 1. 2–4 acceptance criteria, each specific, observable, and falsifiable, from the user's or system's perspective ("User can…", "System returns…") — never "works correctly". Dependencies: another item named by number ("after 003") or by a matching title goes into `depends_on` as zero-padded numbers — only if that item exists (top level or `done/`): a number with no file is left out and named in the report, since an item waiting on a dependency that does not exist is never eligible for `/vibe:auto`. When uncertain, omit the field.
+Title: 3–7 words, title case, taken or summarized from the description — unless the entry opens with its own title ahead of its details (what `/vibe:audit` passes: a title the user approved, then the cause, the locations and the fix direction): that title is kept word for word. Slug: kebab-case of the title, ASCII only (accents stripped), so that `NNN-slug` matches the reference form of Step 1. 2–4 acceptance criteria, each specific, observable, and falsifiable, from the user's or system's perspective ("User can…", "System returns…") — never "works correctly". Dependencies: another item named by number ("after 003") or by a matching title goes into `depends_on` as zero-padded numbers — only if that item exists (top level or `done/`): a number with no file is left out and named in the report, since an item waiting on a dependency that does not exist is never eligible for `/vibe:auto`. When uncertain, omit the field. References: every file path, `path:line`, test name or other identifier the entry gives goes into the item verbatim — in the description, or under `## Notes` when the description has no room for it — never folded into a summary ("several billing files"): the item is all a later `/vibe:feature` or `/vibe:fix` starts from, and the build workflow recognizes a test failure as already tracked by the test names the item carries.
 
 ## Step 8 — Write the file
 
