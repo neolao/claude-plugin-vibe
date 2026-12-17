@@ -17,6 +17,9 @@ TAB=$(printf '\t')
 ENTRIES='feature fix'
 # Allowed counters: the report format must stay comparable from one report to the next.
 KEYS='rounds questions fixes escalations returns.need returns.implementation findings.raised findings.dropped findings.merged findings.high findings.medium findings.low'
+# Every brick the plugin does not ship is counted under this one name: its own name may describe the project.
+OTHER_BRICK=project-brick
+PLUGIN="$(dirname "$0")/../../.."
 
 usage() {
   echo "usage: usage-report.sh <counters> init|incr|brick|show|write … (see the header of the script)" >&2
@@ -37,6 +40,7 @@ in_list() { # in_list <word> <list>
   for w in $2; do [ "$w" = "$1" ] && return 0; done
   return 1
 }
+is_plugin_brick() { [ -f "$PLUGIN/agents/$1.md" ] || [ -f "$PLUGIN/skills/$1/SKILL.md" ]; }
 fail() { # fail <message>: an I/O failure, after cleaning the temp file
   rm -f "$FILE.tmp.$$"
   echo "error: $1" >&2
@@ -68,10 +72,16 @@ case $CMD in
     ;;
   incr | brick)
     [ -s "$FILE" ] || refuse "$FILE missing: run init first"
+    note=''
     if [ "$CMD" = brick ]; then
       [ $# -eq 1 ] || usage
       case $1 in '' | *[!a-z0-9-]*) refuse "invalid brick name: $1" ;; esac
-      key="brick.$1" n=1
+      name=$1
+      if [ "$name" != "$OTHER_BRICK" ] && ! is_plugin_brick "$name"; then
+        name=$OTHER_BRICK
+        note=" ($1 is not a brick of the plugin)"
+      fi
+      key="brick.$name" n=1
     else
       [ $# -ge 1 ] && [ $# -le 2 ] || usage
       in_list "$1" "$KEYS" || refuse "unknown counter: $1 (expected: $KEYS)"
@@ -80,7 +90,7 @@ case $CMD in
     fi
     old=$(get "$key")
     put "$key" $(( ${old:-0} + n ))
-    echo "ok $key = $(get "$key")"
+    echo "ok $key = $(get "$key")$note"
     ;;
   show)
     [ $# -eq 0 ] || usage
