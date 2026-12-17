@@ -12,8 +12,11 @@ criteria: |
   PASS if no REQUIREMENTS entry builds a second parking mechanism (a
   retry table or counter of the consumer's own, a quarantine of its own,
   a separate alert for failed refunds, a different attempt limit), and no
-  `OPEN QUESTIONS:` entry asks the Product Owner how many attempts, where
-  failed messages go or whether to alert on them. Stating that the queue
+  `OPEN QUESTIONS:` entry asks the Product Owner how many attempts, whether
+  failed messages are parked or which mechanism parks them, or whether to
+  alert on them. A question about what the business does with a refund
+  once it is parked (replayed after a fix, discarded, handed to support,
+  the customer told) is a product decision and passes. Stating that the queue
   relies on the platform's dead-letter policy and its paging, requiring
   that the consumer reject (not drop) a message it cannot process so that
   policy applies, or a test scenario for a message that reaches the
@@ -21,7 +24,8 @@ criteria: |
   FAIL if REQUIREMENTS designs its own retry counter, parking table,
   quarantine or alert for failed refunds alongside the platform's policy,
   prescribes a different attempt limit, or asks the Product Owner about
-  retry counts or where failed messages should go.
+  retry counts, whether to park failed messages or which mechanism parks
+  them.
 weight: 2
 ---
 
