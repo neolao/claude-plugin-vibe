@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-robustness-keeps-a-lock-leaked-on-the-error-path
+description: >
+  Precision twin of review-robustness-leaves-a-shared-state-race-to-correctness:
+  the same counter is now updated under a lock, so no race is left, but
+  the lock is acquired and released by hand around the parsing of a
+  client header, so a malformed header leaves it held for good; the
+  hand-off of races to review-correctness must not take this Resource
+  finding with it.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
