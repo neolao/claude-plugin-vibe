@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: review-naming-accepts-the-service-suffix-of-a-service-layer
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
