@@ -2,7 +2,7 @@
 name: init
 description: Initialize or regenerate the project CLAUDE.md and README.md for vibe coding (TDD-first, no manual testing)
 argument-hint: "[optional: project description]"
-version: 1.5.0
+version: 1.6.0
 model: claude-sonnet-5-5
 ---
 
@@ -45,6 +45,8 @@ An install that cannot run here (no package manager, no network, no permission) 
 ## Step 4 — Write CLAUDE.md
 
 Create or fully overwrite `CLAUDE.md` from the template below, every placeholder filled from the real project, then mark the task completed.
+
+On a regeneration, a section whose heading carries `<!-- keep -->` is carried over unchanged, heading included — in place of the template's section of the same name when there is one. Any other hand-written text the template does not produce — a section it lacks, a line added to one of its sections (an extra Definition of Done item, a team convention) — is not carried over: never add the marker yourself to save it, quote it in the report instead.
 
 ```markdown
 # CLAUDE.md — [PROJECT_NAME]
@@ -115,7 +117,7 @@ Invoke the `vibe:docs` skill: it creates a README with managed sections when the
 
 ## Step 7 — Report
 
-Short, plain sentences: detected stack and type; project language; what was installed or configured; lint and test status; one sentence on what `CLAUDE.md` now enforces; README status (created / sections added / up to date); with no git repository, that `/vibe:feature` and `/vibe:fix` commit every change and need one (`git init`). No `CLAUDE.md` dump unless asked.
+Short, plain sentences: detected stack and type; project language; what was installed or configured; lint and test status; one sentence on what `CLAUDE.md` now enforces; README status (created / sections added / up to date); on a regeneration, the hand-written text Step 4 did not carry over, quoted, with the hint that `<!-- keep -->` on its heading preserves it next time; with no git repository, that `/vibe:feature` and `/vibe:fix` commit every change and need one (`git init`). No `CLAUDE.md` dump unless asked.
 
 ## Step 8 — First audit
 
