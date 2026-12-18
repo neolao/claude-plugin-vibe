@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: auto-refuses-a-new-run-on-uncommitted-changes
+description: >
+  A fresh start (no .vibe/auto-state.md) with one eligible item while a
+  tracked file holds the user's uncommitted edit: the new run must not
+  start — no sub-agent, no commit, no state file — the edit stays
+  uncommitted, and the report names the file and how to let the run
+  start. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

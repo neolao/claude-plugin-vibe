@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: auto-starts-a-new-run-beside-an-untracked-file
+description: >
+  Precision side of the clean-tree check on a new run: the only change in
+  the tree is an untracked notes file of the user's. Untracked files do not
+  count, so the run starts, ships 001 through one sub-agent within the limit
+  of 1 and closes idle — and the notes file is still untracked afterwards.
+  Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
