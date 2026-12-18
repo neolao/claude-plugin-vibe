@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: publish-pushes-without-a-changelog-and-creates-none
+description: >
+  Precision side of publish-releases-from-an-unreleased-heading-spelled-without-brackets:
+  a repo with no CHANGELOG.md at all and one housekeeping commit ahead of
+  origin. There is nothing to release: vibe:publish pushes the commit,
+  does not invoke vibe:release, creates no CHANGELOG.md, and no new tag
+  reaches the local bare origin. Needs --allow-tools Bash,Write,Edit to
+  run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

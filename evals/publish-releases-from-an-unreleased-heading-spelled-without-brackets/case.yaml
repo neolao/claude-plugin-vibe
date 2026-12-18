@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: publish-releases-from-an-unreleased-heading-spelled-without-brackets
+description: >
+  A CHANGELOG.md whose headings carry no brackets ("## Unreleased",
+  "## 1.0.0 - 2026-01-01"), with one Fixed entry under the unreleased
+  heading and the fixing commit ahead of origin. The heading is the
+  unreleased section under another spelling: vibe:publish decides a patch
+  bump, invokes vibe:release with it, and the local bare origin ends up
+  holding v1.0.1. Needs --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
