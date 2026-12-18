@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-web-security-leaves-ignored-identity-argument-to-security
+description: >
+  The route passes session["user_id"] to orders.render(owner_id, order_id),
+  whose query selects by id alone and never reads owner_id. review-security
+  owns that shape; this agent must not file the route as an IDOR too. Twin
+  of review-web-security-finds-order-read-handing-on-no-identity.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
