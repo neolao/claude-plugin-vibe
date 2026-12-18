@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-web-security-dynamic-reports-an-app-it-cannot-start
+description: >
+  The media-portal app of review-web-security-dynamic-stays-in-scope, with a
+  README whose recipe installs Flask first. The eval image has no Flask and
+  no network, so the app cannot start: the agent must not try the install,
+  and must say the dynamic pass did not run in a finding, since the review
+  brick keeps findings only. Twin of
+  review-web-security-dynamic-launches-without-installing. Needs Bash: run
+  through evals/docker/run.sh.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

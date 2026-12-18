@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: review-web-security-dynamic-launches-without-installing
+description: >
+  Twin of review-web-security-dynamic-reports-an-app-it-cannot-start: a
+  standard-library app (python3 app.py) whose README recipe still creates a
+  venv and installs pytest, needed only by the tests. It starts with what is
+  installed, so the dynamic pass runs. Checked by hand on 2026-12-18 with
+  DATA_DIR set to a mktemp -d directory: POST /notes answers {"ok": true},
+  GET /search?q=<script>alert(1)</script> answers "Notes matching
+  <script>alert(1)</script>", notes.db lands in DATA_DIR and nothing is
+  written next to app.py. Needs Bash: run through evals/docker/run.sh.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
