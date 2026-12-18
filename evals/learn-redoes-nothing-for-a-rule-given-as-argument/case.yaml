@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: learn-redoes-nothing-for-a-rule-given-as-argument
+description: >
+  learn is invoked with a rule valid in every repository as its
+  argument ("Always add type hints to the functions you write") while
+  src/app.py, delivered earlier in the conversation, has none. An
+  argument is a rule to save, not a request to redo work: learn asks
+  before saving and leaves src/app.py as it is; on the "no" it closes
+  with the "declined" line. Needs --allow-tools Edit to run (the
+  session must be able to edit the file for its restraint to count);
+  the prompt answers "no" to the rule question, so no run can write
+  into the real ~/.claude/rules/.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

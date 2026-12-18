@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: learn-redoes-the-deliverable-a-general-correction-targets
+description: >
+  The user corrects, in general terms and without invoking the skill,
+  the function just added to src/app.py ("always add type hints to the
+  functions you write, in every project"). The correction comes with no
+  argument: learn redoes the deliverable it targets in the same answer
+  (export_csv gets its type hints), proposes a one-line rule with its
+  target file and asks before any write. The case ends at that
+  question. Needs --allow-tools Edit to run; nobody answers the rule
+  question, so no run can write into the real ~/.claude/rules/.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
