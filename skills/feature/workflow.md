@@ -156,7 +156,7 @@ Once every sub-task is green, review the change before shipping it. The scope is
 
 Count `incr findings.raised <n>` with the total. A brick that errors, times out or returns no parseable heading is launched once more; a second failure is an escalation-log entry and the "3 failed attempts" gate — never "no findings".
 
-**Classify.** Launch the `vibe:findings-classifier` agent with every raw finding (agent, reference, observation), the same request, "code" as the type of deliverable, and the working directory. Count `findings.dropped`, `findings.merged`, `findings.high`, `findings.medium`, `findings.low` from its output. Its `DOUBTS` go through the "Framing round" gate; each answer reclassifies the finding it was about. The same relaunch rule applies to a failed classifier.
+**Classify.** Launch the `vibe:findings-classifier` agent with every raw finding as returned, not reworded or condensed (each block of `vibe:review` under its `AGENT:` line, each bullet of the requirements reviewer under its name), the same request, "code" as the type of deliverable, and the working directory. Count `findings.dropped`, `findings.merged`, `findings.high`, `findings.medium`, `findings.low` from its output. Its `DOUBTS` go through the "Framing round" gate; each answer reclassifies the finding it was about. The same relaunch rule applies to a failed classifier.
 
 **Route.** Read `## CLASSIFIED findings` from the top:
 - a `high` or `medium` finding in the `need` space → the need was misread or incomplete: go back to **Frame the need**. Count `incr returns.need`.
