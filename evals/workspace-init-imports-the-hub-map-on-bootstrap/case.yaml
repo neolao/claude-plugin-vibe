@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: workspace-init-imports-the-hub-map-on-bootstrap
+description: >
+  vibe:workspace-init bootstrapping a hub runs vibe:sync there, which
+  writes `roadmap/.vibe/index.md`. A map nothing imports is never loaded:
+  the hub `CLAUDE.md` must carry the `@.vibe/index.md` import line, as
+  every CLAUDE.md vibe writes does, and the index must exist once the
+  run ends. Needs --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

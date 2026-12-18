@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: workspace-init-keeps-one-map-import-on-refresh
+description: >
+  Precision side of workspace-init-imports-the-hub-map-on-bootstrap: the
+  hub `CLAUDE.md` already carries the `@.vibe/index.md` import and the
+  hub already has its `.vibe/index.md`. Rewriting the file from the
+  template on a refresh must leave exactly one import line, not a second
+  one next to the first, and the registry row stays as written. Needs
+  --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
