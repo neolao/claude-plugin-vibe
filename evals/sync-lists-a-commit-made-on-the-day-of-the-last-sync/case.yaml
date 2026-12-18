@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: sync-lists-a-commit-made-on-the-day-of-the-last-sync
+description: >
+  vibe:sync in incremental mode on a clean tree whose only change since the
+  last sync is a commit made early on the very day .vibe/index.md records
+  (2024-02-01 00:05). Git reads a bare `--since` date as that day at the
+  current time of day, so a run that passes the date alone never lists the
+  commit and wrongly reports "already up to date": the auth module doc must
+  gain the new signOut export and the index date must move. Needs
+  --allow-tools Bash Write Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
