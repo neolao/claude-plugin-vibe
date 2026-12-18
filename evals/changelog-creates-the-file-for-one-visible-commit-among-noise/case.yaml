@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: changelog-creates-the-file-for-one-visible-commit-among-noise
+description: >
+  Precision side of changelog-creates-no-file-when-every-commit-is-noise.
+  Same untagged history without a CHANGELOG.md, plus one commit that lets
+  users export a report as CSV, written without a type prefix. The skill
+  must create the file with the Keep a Changelog header and a single
+  [Unreleased] section holding that one entry under Added, no version
+  section and nothing for the housekeeping commits.
+  Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

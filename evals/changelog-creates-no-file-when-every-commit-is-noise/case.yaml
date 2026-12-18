@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: changelog-creates-no-file-when-every-commit-is-noise
+description: >
+  No tag, no CHANGELOG.md, and a history made only of housekeeping (initial
+  scaffold, CI workflow, a smoke test, a dependency bump). There is no
+  entry to write, so the skill must create no CHANGELOG.md at all and say
+  that nothing was written. Twin of
+  changelog-creates-the-file-for-one-visible-commit-among-noise.
+  Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
