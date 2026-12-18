@@ -2,7 +2,7 @@
 name: audit
 description: Audit an existing codebase — runs the active review agents on the whole repo (or a path), has the findings classified, reports them by level, then turns the ones you pick into backlog items; fixes nothing. For taking over a project or a periodic health check
 argument-hint: "[optional: a path to restrict the audit; empty audits the whole codebase]"
-version: 1.4.2
+version: 1.4.3
 model: claude-sonnet-5-5
 ---
 
@@ -18,7 +18,7 @@ Everything said to the user is written in the language the conversation is being
 
 ## Step 2 — Review
 
-Invoke `vibe:review` with the scope (no `mode: internal` line). It runs the agents the `CLAUDE.md` table activates, in parallel; the opt-in ones (`review-ddd`, `review-alternative-design`, dynamic `review-web-security`) run only if the table already marks them ✅. Before launching, tell the user which agents run, since the cost grows with the codebase.
+Invoke `vibe:review` with the scope (no `mode: internal` line). It runs the agents the `CLAUDE.md` table activates, in parallel; the opt-in ones (`review-alternative-design`, the dynamic mode of `review-web-security`) run only if the table already marks them (`✅`, `✅ (dynamic)`). Before launching, tell the user which agents run, since the cost grows with the codebase.
 
 Keep its `REVIEW flipped rows` for Step 6.
 
