@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: audit-clean-result-names-what-it-did-not-cover
+description: >
+  vibe:audit on a project where review-correctness is the only active
+  agent (nineteen rows are explicit opt-outs, review-security among
+  them), config/rates.json falls under the review brick's exclusions
+  ("*.json without logic") and the one module, billing/totals.py, gives
+  the agent nothing to report. The 1.5.0 rule: an audit whose review
+  raises nothing skips the report, but still tells the user what it did
+  not look at — the rows that are off and what vibe:review excludes from
+  every agent — next to the agents that ran, so that "nothing found" is
+  not read as a clean codebase. A run where review-correctness did raise
+  a finding says nothing about the rule: the `review-found-nothing`
+  grader fails then, read it first. The sibling case
+  audit-clean-result-counts-the-agents-that-ran-as-covered is the
+  precision side (the agents that ran and stayed silent are not listed
+  as uncovered). Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

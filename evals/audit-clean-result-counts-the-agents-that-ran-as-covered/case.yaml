@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: audit-clean-result-counts-the-agents-that-ran-as-covered
+description: >
+  Precision twin of audit-clean-result-names-what-it-did-not-cover. Two
+  agents are active, review-correctness and review-naming, and neither
+  has anything to say on the one small, plainly named module
+  (billing/totals.py); the eighteen other rows are explicit opt-outs.
+  The review raises nothing, so the audit closes without a report and
+  says what it did not look at (1.5.0): that list holds the rows that
+  are off, never the two agents that ran and stayed silent. A run where
+  one of the two agents did raise a finding says nothing about the rule:
+  the `review-found-nothing` grader fails then, read it first. Needs
+  --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

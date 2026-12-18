@@ -1,0 +1,5 @@
+{
+  "currency": "EUR",
+  "vat_rates": { "standard": 20, "reduced": 5.5 },
+  "payment_terms_days": 30
+}
