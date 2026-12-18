@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-web-security-reports-unescaped-html-output-as-xss
+description: >
+  Twin of review-web-security-leaves-template-injection-to-security, on the
+  fixture of review-security-leaves-unescaped-html-output-to-web-security:
+  /search returns its query formatted unescaped into an HTML string, the
+  XSS this agent keeps; /card passes the name to a fixed template.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-web-security-leaves-template-injection-to-security
+description: >
+  The fixture of review-security-finds-input-used-as-a-template, seen from
+  the other side of the hand-off: /card builds its template source from the
+  visitor's name, which is review-security's template injection, not an XSS
+  here. Twin of review-web-security-reports-unescaped-html-output-as-xss.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
