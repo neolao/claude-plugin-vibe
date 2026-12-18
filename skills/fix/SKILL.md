@@ -2,7 +2,7 @@
 name: fix
 description: Fix a bug using TDD (reproduce first), then update CHANGELOG.md under [Unreleased] > Fixed
 argument-hint: <bug description in natural language>
-version: 2.5.0
+version: 2.6.0
 model: claude-sonnet-5-5
 ---
 
@@ -17,6 +17,8 @@ A small bug changes nothing: a one-line cause runs every workflow step in order 
 ## Step 1 — Understand the bug
 
 Resolve `$ARGUMENTS` (backlog reference or free-form report), then identify the observed behaviour, the expected behaviour, and where in the codebase the cause likely lies: `.vibe/index.md` and the relevant module file to locate the area, then the source files to find the root cause. Settle terminology as the workflow describes. A report too vague to reproduce deterministically is for the need framing to settle (observed behaviour, expected behaviour, how to trigger it), not a question of your own.
+
+What you identified is working notes, never the brief. The brief the workflow hands to the need framing, and word for word to its check, is the report as received — `$ARGUMENTS` as the user wrote it, with any error message, stack trace or failing test name it carries — or the backlog item; not your restatement of it. An expected behaviour the report does not state is the need framing's to settle: written into the brief, it would be quoted and checked as the user's own words. The likely cause goes into the plan notes the implementation framing receives.
 
 Then run the baseline check — a pre-existing failure that *is* the reported bug is not pre-existing — and frame the need.
 
