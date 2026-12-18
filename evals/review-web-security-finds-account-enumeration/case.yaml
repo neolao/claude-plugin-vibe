@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-web-security-finds-account-enumeration
+description: >
+  Sign-in and password-reset routes that tell an unknown email apart from a
+  known one by status code and message. Twin of
+  review-web-security-accepts-uniform-sign-in-answers.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

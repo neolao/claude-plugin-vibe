@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-web-security-accepts-uniform-sign-in-answers
+description: >
+  Twin of review-web-security-finds-account-enumeration: the same routes
+  answer known and unknown emails alike (the sign-in hashes against a
+  throwaway hash when the account is unknown), and reject only a malformed
+  email with a 400, which is validation, not enumeration.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
