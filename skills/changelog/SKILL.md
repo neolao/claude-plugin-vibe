@@ -2,7 +2,7 @@
 name: changelog
 description: Update CHANGELOG.md (Keep a Changelog format) from git history since the last tag — entries land under [Unreleased]; cutting a version is /vibe:release's job
 argument-hint: "(no arguments)"
-version: 1.5.0
+version: 1.5.1
 model: claude-sonnet-5-5
 ---
 
@@ -35,8 +35,8 @@ Bring `## [Unreleased]` in `CHANGELOG.md` up to date with the git history ([Keep
 
 ## Step 3 — Write
 
-Add the new entries under `## [Unreleased]`, grouped by category in the table's order; leave versioned sections untouched. Create whichever is missing — the file with the Keep a Changelog header, the `## [Unreleased]` heading above the first version section, the category heading — never a second `[Unreleased]`: a heading that already plays that part under another spelling (`## Unreleased`, `## [unreleased]`) is the section, fill it and keep its spelling.
+Add the new entries under `## [Unreleased]`, grouped by category in the table's order; leave versioned sections untouched. Create whichever is missing — the file with the Keep a Changelog header, the `## [Unreleased]` heading above the first version section, the category heading — never a second `[Unreleased]`: a heading that already plays that part under another spelling (`## Unreleased`, `## [unreleased]`) is the section, fill it and keep its spelling. With no entry to add, create nothing, neither the file nor a heading: a caller that finds `[Unreleased]` empty or absent after this skill stops there and counts on an unchanged tree.
 
 ## Step 4 — Report
 
-Short, plain sentences: commits processed, kept vs discarded, categories populated — or that the file was left as is, when every commit was covered or noise. When the tag that scoped the range has no section of its own in the file, say so: its commits are before the range and nobody has written them up, and that section is not this skill's to create. Don't print the file unless asked.
+Short, plain sentences: commits processed, kept vs discarded, categories populated — or that nothing was written (the file left as is, or not created when there was none), when every commit was covered or noise. When the tag that scoped the range has no section of its own in the file, say so: its commits are before the range and nobody has written them up, and that section is not this skill's to create. Don't print the file unless asked.
