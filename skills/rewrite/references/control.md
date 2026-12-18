@@ -13,6 +13,8 @@ Compare an original version with its rewrite. The mandate is not to improve the 
 7. **Over-correction.** Was the text flattened where the original was deliberately complex, indirect or nuanced? A useful nominalization kept, a passive motivated by the flow, a long sentence with short dependencies: these are not defects.
 
 ## Expected output
+Open the reply with a single verdict line, `[PASS]` or `[FAIL]`, for the rewrite as a whole, and write neither tag anywhere else: judge each checklist item and each passage in words ("holds", "lost"), never with a tag of its own. A reply that holds both tags is read as `[FAIL]` on every passage.
+
 - `[PASS]` if the rewrite holds — only if every item of the checklist comes with cited proof (sentence of the original set side by side with the rewritten sentence); an item without cited proof counts as `[FAIL]`.
 - `[FAIL]` + a bulleted list of the losses found otherwise, each located on the passage concerned and qualified: loss of information, unreported responsibility shift, broken invariant, bridge created, undemonstrated gain, or over-correction.
 
