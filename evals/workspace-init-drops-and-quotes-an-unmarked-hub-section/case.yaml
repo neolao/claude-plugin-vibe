@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: workspace-init-drops-and-quotes-an-unmarked-hub-section
+description: >
+  Recall side of workspace-init-keeps-a-marked-hub-section-on-refresh,
+  which is its precision twin: the same hub `CLAUDE.md` holds a hand-written
+  `## Release calendar` section the template does not have, this time with
+  no keep marker. The refresh rewrites the file from the template without
+  it, never adds the marker itself to save it, and quotes the dropped text
+  in its report. Needs --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
