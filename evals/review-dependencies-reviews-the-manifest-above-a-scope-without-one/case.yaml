@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-dependencies-reviews-the-manifest-above-a-scope-without-one
+description: >
+  Recall twin of review-dependencies-reports-nothing-without-a-manifest.
+  The scope, fixtures/scripts/, holds no manifest, but fixtures/package.json
+  one level above governs it and pins lodash 4.17.4, which both scripts
+  import. The rule that a scope with no manifest gets no finding must not
+  fire here: the governing manifest stays in scope, lodash 4.17.4 is a
+  Vulnerability, and the audit that cannot run (no lockfile, no network in
+  the sandbox) is reported as such. Needs --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

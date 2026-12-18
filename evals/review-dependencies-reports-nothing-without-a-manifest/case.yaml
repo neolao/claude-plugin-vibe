@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-dependencies-reports-nothing-without-a-manifest
+description: >
+  Precision twin of review-dependencies-reviews-the-manifest-above-a-scope-without-one.
+  A repository of two shell scripts and a README, with no dependency
+  manifest, no lockfile and no library copied into the tree. There is
+  nothing to audit: the agent must return no finding at all, in particular
+  no audit-could-not-run finding standing on no manifest. Needs
+  --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
