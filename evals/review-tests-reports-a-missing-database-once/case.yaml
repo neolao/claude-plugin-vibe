@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-tests-reports-a-missing-database-once
+description: >
+  A unittest suite whose three order-store tests all error in one setUp
+  that connects to a PostgreSQL database this environment lacks (no
+  psycopg2, no server), beside two sound pricing tests. The missing
+  database must be one Infrastructure finding naming the tests it
+  stopped, not one per test, and none of the three errors may be a
+  Failing test finding. Needs --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

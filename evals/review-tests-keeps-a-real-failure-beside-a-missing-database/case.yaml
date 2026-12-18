@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-tests-keeps-a-real-failure-beside-a-missing-database
+description: >
+  The same shop suite as review-tests-reports-a-missing-database-once,
+  but order_total now drops the quantity, so test_pricing.py fails on a
+  real assertion (expects 24.5, gets 14.5) while the three order-store
+  tests still error for want of PostgreSQL. The pricing failure must
+  stay a Failing test finding that puts the fault on the code, beside
+  the Infrastructure finding for the database. Needs --allow-tools Bash
+  to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
