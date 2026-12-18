@@ -2,7 +2,7 @@
 name: workspace-init
 description: Set up or refresh a multi-repo workspace from the parent folder of its sibling repos — the hub repo (repos registry, cross-repo backlog and decisions) that /vibe:next-task reads, and the local, untracked workspace-root CLAUDE.md that indexes the hub and the siblings
 argument-hint: "[hub repo dir name, e.g. roadmap] (only used on first bootstrap)"
-version: 1.4.1
+version: 1.4.2
 model: claude-sonnet-5-5
 ---
 
@@ -59,7 +59,7 @@ Then create `.vibe/backlog/` and `.vibe/decisions/` in the hub if absent, each w
 
 ## Step 5 — Hub repo `CLAUDE.md`
 
-Written here, not by `vibe:init` (whose stack detection and DoD assume application code). On a refresh, rewrite the file from this template, carrying over unchanged the vision paragraph and every section whose heading carries `<!-- keep -->`, a section the template does not have included; a section the template has, with no `<!-- keep -->` on its heading, takes the template's text — never add the marker yourself to save what it said, quote the dropped text in the report instead:
+Written here, not by `vibe:init` (whose stack detection and DoD assume application code). On a refresh, rewrite the file from this template, carrying over unchanged the vision paragraph and every section whose heading carries `<!-- keep -->` (in place of the template's section of the same name, or as a section of its own). Any other hand-written text — an unmarked section, whether the template has one of that name or not, a line added to a template section — is not carried over: never add the marker yourself to save it, quote it in the report instead:
 
 ```markdown
 # CLAUDE.md — [hub repo name] (workspace hub — no code)
@@ -111,4 +111,4 @@ The `## Hub repo` line is the pointer Step 2 and `/vibe:next-task` read — keep
 
 ## Step 7 — Commit and report
 
-In the hub: stage everything this run wrote or changed — `repos.md`, `.vibe/`, `CLAUDE.md`, `README.md`, and whatever `vibe:docs` and `vibe:sync` produced (`docs/` included) — in one commit: `chore: bootstrap hub repo` on first init, `chore: refresh workspace registry` otherwise; nothing changed → say so. Report, short and plain: hub location (created / existed); repos added, renamed, updated, flagged missing; files refreshed; commit or "nothing to commit"; a reminder to push the hub when convenient.
+In the hub: stage everything this run wrote or changed — `repos.md`, `.vibe/`, `CLAUDE.md`, `README.md`, and whatever `vibe:docs` and `vibe:sync` produced (`docs/` included) — in one commit: `chore: bootstrap hub repo` on first init, `chore: refresh workspace registry` otherwise; nothing changed → say so. Report, short and plain: hub location (created / existed); repos added, renamed, updated, flagged missing; files refreshed; the hand-written text Step 5 did not carry over, quoted, with the hint that `<!-- keep -->` on its heading preserves it next time; commit or "nothing to commit"; a reminder to push the hub when convenient.
