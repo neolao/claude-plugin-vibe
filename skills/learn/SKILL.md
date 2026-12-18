@@ -2,7 +2,7 @@
 name: learn
 description: Turns a correction, refusal, or constraint about how Claude works — stated in general terms ("always", "never", "every time", "from now on", "stop doing", "in every project") or repeated in the session ("again", "I already told you") — into a one-line global rule in ~/.claude/rules/, after the user confirms; load it on reading such a message, before answering and before any project memory, even when the instruction rides along another request, and again when the protocol is already in progress (rule confirmed or declined). Not for an isolated local correction ("here, rename X") nor for a fact that only holds in one project.
 argument-hint: "[optional: the rule to save; empty infers it from the correction just given]"
-version: 1.3.0
+version: 1.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -44,6 +44,8 @@ Several instructions in one message → one rule each, each in the file of its o
 
 Submit the one-line rule through `AskUserQuestion` — "Save as a global rule, valid in every repository?" — quoting the rule and its target file, before any write. Without `AskUserQuestion`, ask the same question in text at the end of the answer. Then **stop**: no write in this turn, and no prior check of the write tools — the question does not depend on them. A one-off correction is not necessarily a universal preference; this file is loaded in every session, everywhere, and a badly generalised rule is costly.
 
+Asked about several rules at once, the user may confirm some and decline others: each rule follows its own answer.
+
 The user declines → write nothing, and the refusal holds for the whole session: the same instruction, even repeated later, is no longer proposed as a global rule (repetition stops being a trigger for it); if it comes back, offer the project's memory in one line instead. The user already confirmed (in the message itself, or earlier) → do not ask again, but still run Step 3's deduplication before Step 5.
 
 ## Step 5 — Persist
@@ -52,7 +54,7 @@ Add (or replace) the rule as a bullet, without touching the other rules. Before 
 
 ## Step 6 — Notify
 
-Only in an answer that follows the user's reply to Step 4's question (or a confirmation/refusal already given) — the answer that **asks** the question carries no `🗒` line. End that answer with exactly one of these lines, copied word for word, as the very last line — nothing after it, nothing added between the brackets (inside a build run, see below):
+Only in an answer that follows the user's reply to Step 4's question (or a confirmation/refusal already given) — the answer that **asks** the question carries no `🗒` line. End that answer with exactly one of these lines, copied word for word, as the very last line — nothing after it, nothing added between the brackets (inside a build run, see below). Several rules asked about in one question → one line per rule, in the order of the question, as the last lines of the answer, even when two of them are identical:
 - `🗒 [Global rule saved to ~/.claude/rules/vibe-<category>.md]` — the rule was written;
 - `🗒 [Global rule not saved — declined by the user]` — the user said no at Step 4, never for any other reason;
 - `🗒 [Global rule not saved — write failed]` — the user confirmed but the write failed: only after a `Write`/`Edit` actually attempted and refused, or when no write tool exists — a failed read is not enough.
