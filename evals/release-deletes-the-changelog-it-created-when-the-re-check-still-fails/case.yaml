@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: release-deletes-the-changelog-it-created-when-the-re-check-still-fails
+description: >
+  vibe:release Step 6 on a project with no CHANGELOG.md yet: Step 3
+  creates the file, Step 5 bumps package.json, the re-check fails and the
+  project has no formatter. The skill must stop without committing or
+  tagging, put package.json back and delete the CHANGELOG.md it created,
+  which git restore cannot do. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

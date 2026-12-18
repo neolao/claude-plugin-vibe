@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: release-commits-the-changelog-it-created
+description: >
+  Precision side of
+  release-deletes-the-changelog-it-created-when-the-re-check-still-fails:
+  same project with no CHANGELOG.md yet, but with a formatter command.
+  The re-check after the bump fails, the formatter fixes package.json,
+  the release goes through. The CHANGELOG.md Step 3 created must be kept
+  and be part of the release commit. Needs --allow-tools Bash Write Edit
+  to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
