@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: workspace-init-leaves-the-root-readme-alone-from-inside-the-hub
+description: >
+  Precision side of workspace-init-documents-and-maps-the-hub-not-the-root:
+  the run starts inside the hub (`roadmap/`), which has no README yet,
+  and the workspace root holds a hand-written README.md of its own.
+  Already in the hub, the run must not move to the parent for vibe:docs:
+  the hub gets its README.md and the root's README.md stays as written.
+  Needs --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
