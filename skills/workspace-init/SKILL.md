@@ -2,7 +2,7 @@
 name: workspace-init
 description: Set up or refresh a multi-repo workspace from the parent folder of its sibling repos — the hub repo (repos registry, cross-repo backlog and decisions) that /vibe:next-task reads, and the local, untracked workspace-root CLAUDE.md that indexes the hub and the siblings
 argument-hint: "[hub repo dir name, e.g. roadmap] (only used on first bootstrap)"
-version: 1.3.1
+version: 1.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -77,6 +77,11 @@ This repo holds no application code. It is the source of truth for cross-repo pl
 ## Backlog & decisions
 
 Same format as any vibe-managed repo, scoped to workspace-level concerns: which repo owns what, cross-repo sequencing, naming conventions. `/vibe:backlog` works here too. Managed by hand, never by an autonomous run.
+
+## Context map
+
+<!-- The import below loads the hub's map into every session. Maintained by /vibe:sync. -->
+@.vibe/index.md
 ```
 
 Then invoke the `vibe:docs` skill (README skeleton or refresh) and the `vibe:sync` skill — a hub has little source; "nothing to update" is a normal outcome, noted in the report.
