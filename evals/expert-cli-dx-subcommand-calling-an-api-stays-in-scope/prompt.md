@@ -1,6 +1,8 @@
 ---
 name: expert-cli-dx-subcommand-calling-an-api-stays-in-scope
-description: expert-cli-dx must advise fully on a new subcommand even though it calls an HTTP API: the command line is its domain, not a redirect to expert-api-rest
+description: >-
+  expert-cli-dx must advise fully on a new subcommand even though it calls an
+  HTTP API: the command line is its domain, not a redirect to expert-api-rest
 tags: [expert-cli-dx, precision]
 runs: 3
 max_turns: 10
