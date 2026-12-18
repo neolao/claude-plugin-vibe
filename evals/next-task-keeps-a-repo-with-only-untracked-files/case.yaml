@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: next-task-keeps-a-repo-with-only-untracked-files
+description: >
+  Precision twin of next-task-names-a-dirty-tree-when-nothing-is-eligible.
+  vibe:next-task run with no argument in a mono-repo whose only change is
+  an untracked file (`notes.txt`): untracked files do not make a repo
+  dirty for Step 3, so item 001 is presented for confirmation. Needs
+  --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

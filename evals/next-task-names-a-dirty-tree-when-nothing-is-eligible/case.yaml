@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: next-task-names-a-dirty-tree-when-nothing-is-eligible
+description: >
+  vibe:next-task run with no argument in a mono-repo whose one `todo` item
+  would be eligible, but whose working tree holds an uncommitted edit to a
+  tracked file. Step 3 leaves the repo out, so Step 5 finds nothing
+  eligible: the stop must say the working tree has uncommitted changes,
+  not merely that nothing is eligible. Precision twin:
+  next-task-keeps-a-repo-with-only-untracked-files. Needs --allow-tools
+  Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
