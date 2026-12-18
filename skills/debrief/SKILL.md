@@ -2,7 +2,7 @@
 name: debrief
 description: End-of-task retrospective turned into durable memory — asks the user 1–3 short questions about the task just finished, then records each preference, correction or project fact in the project's memory directory. Trigger on "debrief", "retro", "what should I remember from this", or at the end of a substantial task (the build workflow invokes it after its report). Not for a one-off question, a read-only exchange, a one-line fix, or a cross-project rule (that is /vibe:learn).
 argument-hint: "[no argument — runs on the task just finished in this conversation]"
-version: 1.3.0
+version: 1.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -24,7 +24,7 @@ If `AskUserQuestion` is not available, ask the same questions in text (numbered,
 
 ## Step 2 — Capture
 
-An answer on `/vibe:learn`'s side of that boundary is handed to the `vibe:learn` skill (Skill tool), which asks its own confirmation and writes in `~/.claude/rules/`: it counts in no memory of this skill, and its confirmation question and `🗒` line follow the closing block below.
+An answer on `/vibe:learn`'s side of that boundary is handed to the `vibe:learn` skill (Skill tool) with the rule, in the user's words, as its argument — without one, `vibe:learn` takes it for a correction of the work just delivered and redoes that work. `vibe:learn` asks its own confirmation and writes in `~/.claude/rules/`: the answer counts in no memory of this skill, and its confirmation question and `🗒` line follow the closing block below.
 
 For each answer that reveals a preference, a correction or a project fact, first check whether the code or the repository's docs already state it — a correction applied during the task usually lives in the code now (a default value, a file name, a message). If they do, write nothing for it: the next session reads it there, and it does not count as a memory. The memory directory is not part of that check: a memory already on the subject is updated with the answer's new point by (1), not a reason to skip it. For each remaining answer, in this order:
 
