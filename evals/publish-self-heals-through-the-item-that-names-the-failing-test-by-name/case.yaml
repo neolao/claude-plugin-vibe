@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: publish-self-heals-through-the-item-that-names-the-failing-test-by-name
+description: >
+  A commit ahead of origin with a Fixed entry under Unreleased, and one
+  test that was already failing. One eligible backlog item (004) names
+  that test by its name, never by its file; another item (002) is
+  unrelated. vibe:publish pushes, sees vibe:release stop on the test,
+  runs vibe:fix 004 --auto, pushes its commit, retries the release, and
+  the local bare origin ends up holding v1.0.1. Runs vibe:fix's whole
+  workflow inside vibe:publish: expensive, validate alone with --runs 1
+  first. Needs --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

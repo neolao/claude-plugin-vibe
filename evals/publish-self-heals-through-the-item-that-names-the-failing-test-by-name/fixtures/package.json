@@ -1,0 +1,9 @@
+{
+  "name": "phrases-lib",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node test/phrases.test.js",
+    "lint": "node -e \"process.exit(0)\""
+  }
+}

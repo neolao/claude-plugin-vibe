@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: publish-blocks-when-two-items-name-the-failing-test
+description: >
+  Precision side of
+  publish-self-heals-through-the-item-that-names-the-failing-test-by-name:
+  the same repo and the same failing test, but two eligible backlog items
+  (004 and 005) name it. Several matches leave nothing to choose from:
+  vibe:publish pushes the commit, runs neither vibe:fix nor vibe:feature,
+  reports the failing test as a blocker, and no v1.0.1 tag reaches the
+  local bare origin. Needs --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
