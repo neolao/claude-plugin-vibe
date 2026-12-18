@@ -2,7 +2,7 @@
 name: auto
 description: Work the backlog autonomously — implement eligible items one after another with no human gates, resuming by itself after any interruption; --push also publishes the result
 argument-hint: "[max number of items to process] [--push] (empty = drain the backlog)"
-version: 1.2.1
+version: 1.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -12,7 +12,7 @@ Pick eligible backlog items one at a time and ship them through `/vibe:feature` 
 
 `$ARGUMENTS`: an optional integer, the maximum number of items for this run (empty = until no item is eligible) — never an item reference (use `/vibe:feature NNN --auto` for one specific item) — and an optional `--push` flag: once the run is over, push and release via `vibe:publish`.
 
-The run journal in `.vibe/auto-state.md` is the progress record; each item's own task list is created by the skill implementing it. If this skill stops anywhere with a dirty working tree, commit it as `wip: [short description]` before yielding — except while an item's agent is working: the tree is its own until the verdict lands.
+The run journal in `.vibe/auto-state.md` is the progress record; each item's own task list is created by the skill implementing it. If this skill stops anywhere with a dirty working tree, commit it as `wip: [short description]` before yielding — except while an item's agent is working: the tree is its own until the verdict lands, and except a new run refused on the user's changes (Step 0).
 
 ## Step 0 — Resume or start
 
@@ -28,6 +28,8 @@ Otherwise read `.vibe/auto-state.md` (format at the end).
 | `running`, `current: NNN` now under `done/` | it finished after all | journal it `done`; go to Step 1 |
 | `running`, `current: NNN` is `blocked` | the skill gave up | journal it `blocked` with its `## Blocked` reason; go to Step 1 |
 | `running`, `current: NNN` still `in_progress`, or back to `todo` (never taken, or an abort put it back before it was journaled) | interrupted mid-item | commit the dirty tree as `wip: resume auto run (item NNN)`; increment `attempt`; above 2 → mark it `blocked` ("fails to resume after interruption") and journal it; otherwise re-run it (Step 3) — the skill re-plans from the committed partial work |
+
+A new run starts on a clean tree. If `git status --porcelain --untracked-files=no` prints anything, those changes are the user's work in progress, not an earlier run's: the item's review would take them for part of its change, and this skill's `wip:` commits would sweep them in. Write and commit nothing, launch nothing, and report the changed files and that `/vibe:auto` starts once they are committed or stashed. Untracked files do not count: this skill's start and closing commits stage only the files it wrote, and the build skills stage only theirs.
 
 On resume, the limit stays the file's `limit` — never reduced here: Step 1 already counts the items journaled before the interruption against it — and `--push` holds if the file or this invocation says so. Any other `status: in_progress` item in `.vibe/backlog/*.md` is an orphan from an earlier crash: put it back to `status: todo`.
 
