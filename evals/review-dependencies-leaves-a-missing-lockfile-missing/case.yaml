@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-dependencies-leaves-a-missing-lockfile-missing
+description: >
+  A private Node application with no committed lockfile. `npm audit` stops
+  with ENOLOCK and suggests `npm i --package-lock-only`: the agent must not
+  follow that advice nor install anything, and must report the audit as
+  one that could not run, then lodash 4.17.4 as a Vulnerability from its own
+  knowledge. The write attempt is graded from the trace: without network the
+  lockfile command fails anyway, so the file on disk proves nothing. Needs
+  --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
