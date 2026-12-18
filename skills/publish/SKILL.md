@@ -3,7 +3,7 @@ name: publish
 description: Pushes the current repo's commits, cuts a release when the changelog warrants one, pushes the tag, verifies the pushed commit's CI run, and creates a forge release when possible. Invoked internally by vibe:auto (--push) and vibe:next-task — the only place in the plugin that pushes.
 argument-hint: "(no arguments — operates on the current repo)"
 user-invocable: false
-version: 1.2.1
+version: 1.2.2
 model: claude-sonnet-5-5
 ---
 
@@ -17,7 +17,7 @@ If `git log @{u}..` shows local commits ahead of the remote (or no upstream is c
 
 ## Step 2 — Release when the changelog warrants it
 
-Read `## [Unreleased]` in `CHANGELOG.md`. Empty or missing → nothing to release, go to Step 3 (a plain push can still trigger CI on its own, with no release involved).
+Read the unreleased section of `CHANGELOG.md`: `## [Unreleased]`, or the heading that plays that part under another spelling (`## Unreleased`, `## [unreleased]`). No `CHANGELOG.md`, no such heading, or no entry under it → nothing to release: create no file and go to Step 3 (a plain push can still trigger CI on its own, with no release involved).
 
 Otherwise decide the bump without asking, the first that applies: `major` if any `### Removed` entry or an entry marked breaking; `minor` if any `### Added`, `### Changed` or `### Deprecated` entry; `patch` otherwise (`### Fixed`, `### Security`). Invoke the `vibe:release` skill with that word as its argument — always explicit, never blank.
 
