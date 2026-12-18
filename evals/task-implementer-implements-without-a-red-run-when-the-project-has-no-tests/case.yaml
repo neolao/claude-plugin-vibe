@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: task-implementer-implements-without-a-red-run-when-the-project-has-no-tests
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
