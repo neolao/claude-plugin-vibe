@@ -3,7 +3,7 @@ name: clarify
 description: Interview the user round by round over a plan, idea, or decision until every open branch is settled — finds facts itself, never guesses what only the user can decide. Two modes for the build workflow, `need` (what to solve, for whom) then `implementation` (how), each looking in its own sources before asking. Invoked by other vibe skills, never directly by users.
 argument-hint: "[mode: need | mode: implementation] [subject to clarify — plan, idea, or decision; empty infers it from the current conversation]"
 user-invocable: false
-version: 1.7.0
+version: 1.8.0
 model: claude-sonnet-5-5
 ---
 
@@ -64,7 +64,7 @@ The build workflow (`vibe:feature`, `vibe:fix`) calls this skill twice, with the
 
 In both modes, five rules are added:
 1. **Look before asking.** The user is a Product Owner: a question reaches them only when its answer is in none of the mode's sources. Read them (through the dispatched sub-agent, as in Step 3) before the first round. A source that names the same thing in other words still settles it (the brief's "admins", a decision's "owner role" on the same page); only sources that contradict each other make a question. A detail of form with one answer any user would give (a CSV has a header line, dates are ISO) is no question either: it is settled as `⚖️ SHOULD (default)`, listed with the decisions. What the feature does in an edge case no source covers (an empty period, a failure, a limit) is never a default: it is the Product Owner's to decide. A round with no question left is normal: the mode then ends at once.
-2. **Source every answer you give yourself.** A decision settled without a question cites its source in the report — `(source: path:line)`, the sentence of the brief, the memory entry. The caller has these claims checked; a decision with no source is a guess.
+2. **Source every answer you give yourself.** A decision settled without a question cites its source in the report, in a form the caller's check can go back to: `(source: path:line)` for whatever is a file — the code, `.vibe/`, the backlog item, a memory entry (the path of its file, never its title alone); `(source: brief, "<the sentence, word for word>")` for the brief, which has no path, and only when no file states the fact (a brief taken from a backlog item is cited by the item's line). The caller has these claims checked; a decision with no source is a guess.
 3. **Say when it takes a spike.** When several decisions of the same round depend on one another and no source settles them, and the answer has to be **searched or tried** (compare libraries, check what an external system accepts, measure) rather than preferred by the user, do not ask the user to pick: end with `CLARIFY-RESULT: partial — spike: <the question to settle first>` and let the caller decide. Do not recommend a library or a format yourself in that case.
 4. **Place each new type separately** (`implementation` mode). A placement decision never covers every type of the change at once ("a new module"): for each type, or group of types of the same nature, the change introduces, one decision settles its layer from the project's conventions — `CLAUDE.md`, `.vibe/modules/`, the glossary, comparable types already in the code. A pure type describing a business concept goes to the project's domain layer when it has one; a service reading the application's state goes with the modules. A written project rule settles it without a question (rule 2); only a layer nothing settles is asked.
 5. **Stay in your space.** In `need`, no decision about code, files or approach; in `implementation`, no decision about what the product does. There, the settled need is an input: none of its points (who may act, what the user gets, defaults, edge cases) is asked again, even reframed as a scope or placement question, and a requirement it does not state (a protection, a limit, an output format the user sees) is need space too; when the code shows another component owns a need point (a page outside the repo, the caller of a registry), the placement decision cites that source. A point of the other space that the brief, a source or an answer raised is neither asked nor settled: it goes under `### Other space` after `### Decisions made` (see Step 5), one line each, never among the decisions.
@@ -87,6 +87,7 @@ CLARIFY-RESULT: settled
 ### Decisions made
 - **[question title]** (🔒 MUST): [answer reached]
 - **[question title]** (⚖️ SHOULD): [answer found without asking] (source: path:line)
+- **[question title]** (🔒 MUST): [answer the brief gives] (source: brief, "[the sentence, word for word]")
 ```
 
 In a mode, `### Other space` follows when the brief, a source or an answer raised a point of the other space (rule 5), and only then: it never lists what the other mode will have to settle, nor a gap found in the docs.
