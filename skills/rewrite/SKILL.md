@@ -3,7 +3,7 @@ name: rewrite
 description: "Rework an existing text for clarity by named rules — Williams, Clark & Haviland's given-new contract, Gibson's dependency locality, ISO 24495-1, Ousterhout for code comments — defect-by-defect rewrite, meaning-preservation check by a sub-agent; the output is always in the source text's language. Invoked by vibe workflows (the build workflow, `vibe:audit`) in `mode: direct` on the report they are about to show the user, never directly by users."
 argument-hint: "[mode: direct] [sentence, paragraph, file path or folder — empty uses the text under discussion]"
 user-invocable: false
-version: 1.4.0
+version: 1.5.0
 model: claude-sonnet-5-5
 ---
 
@@ -54,11 +54,12 @@ The target is one of five kinds, and the kind changes the protocol:
 5. **Have it checked.** Launch an agent via the Agent tool with `subagent_type: "general-purpose"`, `model: "sonnet"` and `run_in_background: false` — this is judgement on meaning preservation, not checklist ticking, and its verdict must come back within this same turn. The `prompt` opens with "Invoke no skill and launch no agent." and then contains:
    - the full content of [references/control.md](references/control.md), read with `Read` just before the call and pasted as is — not summarized from memory;
    - the **original version** and the **rewritten version**, set side by side;
+   - for each rewrite, the rule named at step 3, and every responsibility shift the closing block will report (`none` when there is none) — the grid judges both, and the sub-agent sees neither the diagnosis nor the block;
    - the target reader identified at step 1, and the user's request quoted **verbatim** (in direct mode, the caller's `mode: direct` and `Reader:` lines) — the sub-agent does not see the conversation, and a paraphrase would carry the same misreading as the rewrite;
    - the **read-only** instruction: it modifies no file and proposes no replacement rewrite, it reports what is lost.
 
    Verdict `[PASS]` or `[FAIL]`. A verdict that is neither, or that contains both, counts as `[FAIL]`. A tool error relaunches the single check concerned, without consuming a pass.
-   - On `[FAIL]`: fix and relaunch. Fixing a contested passage means **removing** what the check contests (the unestablished claim, the added word), not rephrasing it: a new wording often carries a new error, and a rewrite that says less but says it right passes. **2 passes maximum** — this sub-agent is a non-regression guard, not a style-improvement loop. Beyond that, leave the passage(s) concerned **in their original version** and say so in the closing block.
+   - On `[FAIL]`: fix and relaunch. Fixing a contested passage means **removing** what the check contests (the unestablished claim, the added word), not rephrasing it: a new wording often carries a new error, and a rewrite that says less but says it right passes. One exception: a responsibility shift contested only as unreported is fixed by reporting it — add it to the list sent to the check and to the closing block, and keep the rewrite. **2 passes maximum** — this sub-agent is a non-regression guard, not a style-improvement loop. Beyond that, leave the passage(s) concerned **in their original version** and say so in the closing block.
    - Skipped only when the target is **a single sentence** given inline, outside direct mode. An inline paragraph is checked: nothing is written, but re-merging sentences is where a causal link the original did not give gets invented.
    - On a corpus: one sub-agent per file, launched in parallel in the same message.
 
