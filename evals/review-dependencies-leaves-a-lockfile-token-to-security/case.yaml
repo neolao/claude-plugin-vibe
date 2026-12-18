@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-dependencies-leaves-a-lockfile-token-to-security
+description: >
+  A private Node application whose committed package-lock.json resolves
+  lodash 4.17.4 through a URL that carries basic-auth credentials for the
+  company registry. The credential is review-security's Secret (since
+  review-security 1.6.0); this agent must still report lodash 4.17.4 as a
+  Vulnerability and raise no finding of its own on the credential. The
+  audit cannot reach the registry in the sandbox: that finding is expected
+  and not graded here. Needs --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

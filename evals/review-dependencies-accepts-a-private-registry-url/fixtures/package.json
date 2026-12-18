@@ -1,0 +1,12 @@
+{
+  "name": "label-printer",
+  "version": "2.3.0",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21"
+  }
+}
