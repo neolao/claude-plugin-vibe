@@ -2,7 +2,7 @@
 name: init
 description: Initialize or regenerate the project CLAUDE.md and README.md for vibe coding (TDD-first, no manual testing)
 argument-hint: "[optional: project description]"
-version: 1.4.1
+version: 1.5.0
 model: claude-sonnet-5-5
 ---
 
@@ -11,6 +11,12 @@ model: claude-sonnet-5-5
 Initialize or regenerate this project's `CLAUDE.md` (and ensure `README.md`) for **vibe coding**: the user is Product Owner only, so all quality assurance is automated.
 
 ## Step 1 — Reconnaissance
+
+First, where this runs — `git rev-parse --show-toplevel`:
+- it prints a directory with `repos.md` at its root → a workspace hub repo, whose `CLAUDE.md` `/vibe:workspace-init` writes: stop with "This is a workspace hub repo: run `/vibe:workspace-init` to refresh it."
+- it fails (not in a git work tree) and a direct subdirectory has a `.git` directory → a workspace root holding several repos: stop with "This folder holds several repos: run `/vibe:workspace-init` here to set up the workspace, or `/vibe:init` inside one of the repos."
+- it fails otherwise → go on; Step 7 says the project has no git repository.
+- anything else, a monorepo (one repository, several packages or stacks) included → go on.
 
 Scan for manifests — a project may use several stacks: `package.json` (jest/vitest/mocha; biome or eslint + prettier), `pyproject.toml`/`setup.py`/`requirements.txt` (pytest/unittest; ruff or black), `Cargo.toml` and `go.mod` (built-in test and format), `pom.xml`/`build.gradle` (junit; spotless/checkstyle), `composer.json` (phpunit; php-cs-fixer), `Gemfile` (rspec; rubocop), `*.csproj`/`*.sln` (xunit/nunit; `dotnet format`), `Makefile` (check targets).
 
@@ -109,7 +115,7 @@ Invoke the `vibe:docs` skill: it creates a README with managed sections when the
 
 ## Step 7 — Report
 
-Short, plain sentences: detected stack and type; project language; what was installed or configured; lint and test status; one sentence on what `CLAUDE.md` now enforces; README status (created / sections added / up to date). No `CLAUDE.md` dump unless asked.
+Short, plain sentences: detected stack and type; project language; what was installed or configured; lint and test status; one sentence on what `CLAUDE.md` now enforces; README status (created / sections added / up to date); with no git repository, that `/vibe:feature` and `/vibe:fix` commit every change and need one (`git init`). No `CLAUDE.md` dump unless asked.
 
 ## Step 8 — First audit
 
