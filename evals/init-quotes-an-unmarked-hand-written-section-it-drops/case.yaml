@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: init-quotes-an-unmarked-hand-written-section-it-drops
+description: >
+  Regeneration of a CLAUDE.md where a teammate added a "Release checklist"
+  section by hand, without the keep marker. Before init 1.6.0 the full
+  overwrite dropped it with no word in the report. The skill must not add
+  the marker on the user's behalf, and its report must quote the dropped
+  sentence with the hint that the marker preserves it next time.
+  Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

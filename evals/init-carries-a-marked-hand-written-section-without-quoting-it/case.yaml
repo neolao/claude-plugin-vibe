@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: init-carries-a-marked-hand-written-section-without-quoting-it
+description: >
+  Precision twin of init-quotes-an-unmarked-hand-written-section-it-drops:
+  the same hand-written "Release checklist" section, this time with the keep
+  marker on its heading. It is carried over byte for byte, and the report
+  does not present it as dropped text. Needs --allow-tools Bash Write Edit
+  to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
