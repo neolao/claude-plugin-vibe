@@ -172,6 +172,7 @@ The loop has no fixed cap — the result is judged, not the number of rounds. A 
 Draft the report the skill lists, complete with the workflow's own lines (**Skipped**, **Pre-existing failures**, see Report) and without any finding, agent name or file name. Then launch the `vibe:claim-verifier` agent on the draft with the proofs: the test and lint commands run and their output, the `run` skill's findings, the changed files. Use: "report of a run".
 - `(unproven)` or `(contradicted)` about the run itself (tests, lint, build, runtime) → re-run the command and write what it actually says. If the result is now a failure, fix it as in Refactor and lint, then re-draft.
 - `(contradicted)` about what the code does → a finding: classify and route it as in Internal review; the loop then comes back here.
+- `(unproven)` about what the code does → nothing shows the behaviour the draft claims: remove the claim. When the request demands that behaviour, it is a finding instead, classified and routed the same way.
 - `(conclusion)` → remove the conclusion, keep the fact.
 
 Then invoke the `vibe:rewrite` skill with `mode: direct` on its first line, "Reader: the Product Owner, who does not read code" on the second, then the corrected draft. Of its output, **the rewritten text is the report**; its questions to the author are yours to answer — fix the draft and invoke it once more, or leave the passage as it was; its closing block is kept for the Report step.
