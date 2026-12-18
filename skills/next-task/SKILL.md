@@ -2,7 +2,7 @@
 name: next-task
 description: Pick the next eligible backlog item — across every active repo in a workspace if one is detected, otherwise in the current repo — implement it, then push and release
 argument-hint: "NNN [in <repo>] (force a specific item) | auto [N] (autonomous, for /loop) | (empty — pick with confirmation)"
-version: 1.4.1
+version: 1.4.2
 model: claude-sonnet-5-5
 ---
 
@@ -54,7 +54,7 @@ Rank the unblocked candidates, the same tiers as `vibe:auto` with the workspace 
 3. Defects before features (the classification of Step 7).
 4. Lowest number, then the registry order of the repo.
 
-Zero unblocked candidates → stop and list what blocks each, including hub items that need a Product Owner decision.
+Zero unblocked candidates → stop and list what blocks each, including hub items that need a Product Owner decision, and each repo Step 3 left out with its reason: a dirty tree or an item in progress is often why nothing is eligible. Nothing to list → say no `todo` item is left in scope.
 
 ## Step 6 — Present and confirm
 
