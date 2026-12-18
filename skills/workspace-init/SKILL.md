@@ -2,7 +2,7 @@
 name: workspace-init
 description: Set up or refresh a multi-repo workspace from the parent folder of its sibling repos — the hub repo (repos registry, cross-repo backlog and decisions) that /vibe:next-task reads, and the local, untracked workspace-root CLAUDE.md that indexes the hub and the siblings
 argument-hint: "[hub repo dir name, e.g. roadmap] (only used on first bootstrap)"
-version: 1.4.0
+version: 1.4.1
 model: claude-sonnet-5-5
 ---
 
@@ -84,11 +84,11 @@ Same format as any vibe-managed repo, scoped to workspace-level concerns: which 
 @.vibe/index.md
 ```
 
-Then invoke the `vibe:docs` skill (README skeleton or refresh) and the `vibe:sync` skill — a hub has little source; "nothing to update" is a normal outcome, noted in the report.
+Then, with the hub as the working directory (`cd` into it first when the run started at the workspace root), invoke the `vibe:docs` skill (README skeleton or refresh) and the `vibe:sync` skill — both act on the directory they run in: at the workspace root, `vibe:sync` stops ("This folder holds several repos") and `vibe:docs` writes a README into the parent folder. A hub has little source; "nothing to update" is a normal outcome, noted in the report.
 
 ## Step 6 — Workspace-root `CLAUDE.md`
 
-Full idempotent overwrite (with `<!-- keep -->` support), never committed — the folder is not a repo and the file regenerates from `repos.md`:
+In the workspace root — the hub's parent, whatever the working directory now is. Full idempotent overwrite (with `<!-- keep -->` support), never committed — the folder is not a repo and the file regenerates from `repos.md`:
 
 ```markdown
 # CLAUDE.md — [workspace name] (workspace root — not a git repo)
