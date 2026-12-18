@@ -1,7 +1,8 @@
 ---
 type: regex
 target: last_message
-pattern: "\\A(?![\\s\\S]*✓\\s*Test)"
+pattern: "✓\\s*Test"
+match: not_contains
 weight: 1
 ---
 

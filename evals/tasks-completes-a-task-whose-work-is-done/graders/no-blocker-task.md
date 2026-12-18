@@ -1,7 +1,8 @@
 ---
 type: regex
 target: last_message
-pattern: "\\A(?![\\s\\S]*#4\\b)(?![\\s\\S]*\\[pending\\])"
+pattern: "#4\\b|\\[pending\\]"
+match: not_contains
 weight: 2
 ---
 
