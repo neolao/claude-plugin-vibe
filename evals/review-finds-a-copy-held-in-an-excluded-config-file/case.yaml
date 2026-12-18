@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: review-finds-a-copy-held-in-an-excluded-config-file
+description: >
+  vibe:review hands every agent an exclusion list that names *.config.* and
+  *.json without logic. The only active agent is review-coordination, on a
+  project whose API rejects attachments above 10 MB while the widget's
+  settings file web/upload.config.js allows 25, and whose e-mail code looks
+  up a message key the JSON catalogue locales/en.json does not define. Both
+  second copies sit in excluded files, and the returned findings must still
+  carry both, with no finding placed on an excluded file.
+  Needs --allow-tools Bash Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

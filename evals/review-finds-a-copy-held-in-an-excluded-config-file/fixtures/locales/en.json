@@ -1,0 +1,5 @@
+{
+  "invoice.sent": "Invoice {number} is on its way.",
+  "invoice.overdue": "Invoice {number} is {days} days overdue.",
+  "invoice.cancelled": "Invoice {number} was cancelled."
+}
