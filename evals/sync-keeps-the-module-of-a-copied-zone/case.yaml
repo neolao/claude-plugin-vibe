@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: sync-keeps-the-module-of-a-copied-zone
+description: >
+  Precision twin of sync-drops-the-module-of-a-renamed-zone. The commit
+  copies src/auth/ to src/identity/ instead of moving it, so git log lists
+  the same new path while src/auth/index.js still exists: identity gets its
+  doc and index line, and the auth doc and its index line stay as they are.
+  Needs --allow-tools Bash Write Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

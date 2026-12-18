@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: sync-drops-the-module-of-a-renamed-zone
+description: >
+  vibe:sync in incremental mode after a commit that renames src/auth/ to
+  src/identity/, on a clean tree. git log lists a renamed file under its new
+  path only, so src/auth/ never shows up as changed: the module doc of the
+  old zone must go anyway, with its index line, because none of its files
+  exists, while identity gets its own doc and the untouched billing doc
+  stays byte for byte. Needs --allow-tools Bash Write Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
