@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: clarify-need-mode-recall-keeps-a-brief-quote-the-checker-could-not-reach
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
