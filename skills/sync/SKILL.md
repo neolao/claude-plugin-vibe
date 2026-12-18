@@ -2,7 +2,7 @@
 name: sync
 description: Sync .vibe/ — generate on first run, incrementally update on subsequent runs
 argument-hint: "[optional: --full to force full regeneration]"
-version: 1.2.2
+version: 1.3.0
 model: claude-sonnet-5-5
 ---
 
@@ -31,6 +31,8 @@ Functional zones follow the directory structure (`src/auth/`, `src/api/`, …); 
 **Exports:** `signIn(email, password): Promise<Session>`, `AuthMiddleware`
 **Depends on:** `modules/db.md`, `modules/config.md`
 ```
+
+Incremental mode also checks **every** existing module doc, changed or not — `git log` lists a renamed file under its new path only, so the old zone never shows up as changed: list each `Files:` path and test that it exists on disk. A missing path is dropped from the doc; a module none of whose files exists is deleted, with its `index.md` line and every `Depends on:` entry naming it (one-line reason each in the report). The same check runs on `models.md`: an entry whose `Defined in:` file is gone is re-derived from where the type now lives, or removed.
 
 ## Step 3 — `.vibe/models.md`
 
@@ -111,4 +113,4 @@ A legacy single-file `.vibe/decisions.md`: propose (explicit confirmation) to sp
 
 ## Step 7 — Report
 
-Short, plain sentences: mode; modules updated out of total; data models updated; glossary terms (added, redefined, removed with reasons). Do not print file contents unless asked.
+Short, plain sentences: mode; modules updated out of total, and removed with reasons; data models updated or removed; glossary terms (added, redefined, removed with reasons). Do not print file contents unless asked.
