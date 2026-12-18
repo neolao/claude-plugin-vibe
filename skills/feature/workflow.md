@@ -205,4 +205,4 @@ The report is the text Final checks returned. The skill lists its points; the wo
 
 Never a finding, an agent name or a file name: what the review found is what the code now does.
 
-After the report come, in this order: `vibe:rewrite`'s closing block, then `vibe:usage-report` `write` and its two closing lines, then — in `--auto` — the `AUTO-RESULT:` line as the very last line, or — otherwise — the `vibe:debrief` skill.
+After the report come, in this order: the `🗒` line or lines `vibe:learn` handed back when the user confirmed or declined a global rule during the run (an early stop carries them the same way, before the usage report's lines), then `vibe:rewrite`'s closing block, then `vibe:usage-report` `write` and its two closing lines, then — in `--auto` — the `AUTO-RESULT:` line as the very last line, or — otherwise — the `vibe:debrief` skill.
