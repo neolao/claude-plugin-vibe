@@ -2,7 +2,7 @@
 name: feature
 description: Implement a new feature using TDD, then update CHANGELOG.md under [Unreleased] > Added
 argument-hint: <feature description in natural language>
-version: 2.9.0
+version: 2.10.0
 model: claude-sonnet-5-5
 ---
 
@@ -18,7 +18,7 @@ Resolve `$ARGUMENTS` (backlog reference or free-form brief), read the project co
 
 - **Duplicate check** — compare the brief against the titles of the active backlog items (`.vibe/backlog/*.md`) and the `[Unreleased]` entries of `CHANGELOG.md`, looking for the same capability under another wording. If one matches, quote it and ask "This feature seems to already exist (`<match>`). Is this really a new, distinct feature?" — proceed only on confirmation.
 - **Design challenge** — if the feature contradicts an established pattern in `.vibe/modules/` or `.vibe/index.md` (a new module that belongs in an existing one), challenge the approach before implementing. A requirement ambiguous on a point that leads to fundamentally different implementations is for the need framing to settle, not a question of your own.
-- **Scope check** — if the brief bundles several independently shippable capabilities ("add CSV export, a dark mode, and email notifications"), as opposed to one feature with several technical sub-tasks, propose a split: "This request seems to cover several distinct features: [candidate titles]. Do you want me to split it into separate tasks?" On confirmation, invoke `vibe:backlog` with the titles as a batch, report the created items, and stop. On refusal, implement as one feature.
+- **Scope check** — if the brief bundles several independently shippable capabilities ("add CSV export, a dark mode, and email notifications"), as opposed to one feature with several technical sub-tasks, propose a split: "This request seems to cover several distinct features: [candidate titles]. Do you want me to split it into separate tasks?" On confirmation, invoke `vibe:backlog` with one line per feature: its title as proposed, then everything the brief says about that capability, in the brief's words and nothing the brief does not say. `vibe:backlog` builds each item from its line alone, without a question: a line that carries only a title gives an item whose criteria are guessed from the title. Report the created items, and stop. On refusal, implement as one feature.
 
 Then run the baseline check and frame the need.
 
