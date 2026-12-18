@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: sync-hands-a-project-without-claude-md-to-init
+description: >
+  Precision twin of sync-runs-full-mode-without-a-git-repository. The same
+  source, no git repository, but no CLAUDE.md and no .vibe/: the project
+  was never set up. Without CLAUDE.md nothing would import
+  .vibe/index.md, so the run must stop, point to /vibe:init and write no
+  .vibe/ file. Needs --allow-tools Bash Write Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

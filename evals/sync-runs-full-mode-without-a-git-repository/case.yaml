@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: sync-runs-full-mode-without-a-git-repository
+description: >
+  vibe:sync on a project init set up without a git repository: CLAUDE.md
+  and .vibe/index.md exist, the workspace is not a git work tree, and
+  src/auth/index.js exports a signOut the auth module doc does not list.
+  Incremental mode has no change list there (git log fails), so the run
+  must go to full mode, say why, document signOut and move the index
+  date. Needs --allow-tools Bash Write Edit.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
