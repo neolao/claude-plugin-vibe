@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-security-leaves-unescaped-html-output-to-web-security
+description: >
+  Precision twin of review-security-finds-input-used-as-a-template: /card
+  now passes the name as a template variable, and /search returns its query
+  formatted unescaped into an HTML string. That reflection is XSS, which
+  review-web-security owns; review-security reports neither route.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
