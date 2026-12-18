@@ -36,12 +36,14 @@ class Scene:
     def __init__(self, shapes):
         self.shapes = shapes
 
-    def hit_test(self, pointer):
+    def hit_test(self, pointer, include_hidden):
         """Return the Hit of the topmost shape within reach of the pointer, or None.
 
-        Hidden shapes are tested too: the outliner panel highlights them.
+        The outliner panel passes include_hidden=True: it highlights hidden shapes too.
         """
         for shape in reversed(self.shapes):
+            if shape.hidden and not include_hidden:
+                continue
             corners = shape.outline
             for index in range(len(corners)):
                 start = corners[index]

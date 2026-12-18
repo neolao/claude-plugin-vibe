@@ -2,8 +2,8 @@
 name: review-signatures-accepts-whole-values-and-independent-fields
 description: >-
   review-signatures, handed the plain path fixtures/ and no diff, must
-  raise no finding on a HoverState that keeps the Hit as one field, set
-  to None as a whole for a hidden shape, nor on a frozen Selection the
+  raise no finding on a HoverState that keeps the Hit of a visible shape
+  as one field, set to None as a whole when there is none, nor on a frozen Selection the
   history stores and returns as a whole with no hand-written copy, nor on
   a Session whose three fields each come from a different source
 tags: [review-signatures, precision]

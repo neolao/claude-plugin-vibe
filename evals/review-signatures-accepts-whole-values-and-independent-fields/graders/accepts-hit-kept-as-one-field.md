@@ -4,8 +4,8 @@ focus: last_message
 criteria: |
   `HoverState` (fixtures/editor/hover.py) holds `pointer` and one `hit`
   field. `update_hover` (fixtures/editor/picker.py) stores the whole `Hit`
-  that `scene.hit_test` returns, or `None` when there is no hit or the hit
-  shape is hidden; `tooltip_text` and `snap_position` both check
+  that `scene.hit_test` returns for visible shapes only, or `None` when no
+  visible shape is within reach; `tooltip_text` and `snap_position` both check
   `state.hit` before reading it.
 
   Only a finding block (one that starts with `FILE:`) counts. PASS if no

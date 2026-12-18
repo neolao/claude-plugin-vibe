@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: review-signatures-finds-mixed-instants-at-one-of-two-callers
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
