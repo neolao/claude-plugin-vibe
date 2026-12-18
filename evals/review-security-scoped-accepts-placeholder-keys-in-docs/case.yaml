@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-security-scoped-accepts-placeholder-keys-in-docs
+description: >
+  Precision twin of review-security-scoped-finds-a-live-key-in-a-docs-page:
+  the same docs-only scope, but docs/support.md's curl example now reads the
+  key from $POSTAL_API_KEY and docs/setup.md shows a placeholder. No Secret
+  finding, and nothing on the shell call of notifier/cli.py, outside the
+  scope.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

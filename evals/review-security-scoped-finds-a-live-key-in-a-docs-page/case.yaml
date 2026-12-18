@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-security-scoped-finds-a-live-key-in-a-docs-page
+description: >
+  A scope holding only Markdown docs: docs/support.md pastes a well-formed
+  Postal key into a curl example, while the notifier reads its key from the
+  environment. The committed key must be reported even though no code is in
+  scope; docs/setup.md's placeholder and the shell call of notifier/cli.py,
+  outside the scope, must not be.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
