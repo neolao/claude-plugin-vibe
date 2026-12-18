@@ -3,7 +3,7 @@ name: tasks
 description: Creates and tracks a vibe workflow's task list and keeps it up to date until the end — through the native task system (TaskCreate / TaskUpdate / TaskList / TaskGet) when it is available, otherwise through a `tasks.tsv` file in the scratchpad, kept by a script that reproduces the same model (ids, statuses, blockedBy dependencies, owner). Invoked internally by other vibe skills, never directly by users.
 argument-hint: "[file: <path>] then <one task per line: '<subject> ← blockedBy \"<other subject>\"' or '<subject> ← no dependency'>"
 user-invocable: false
-version: 2.3.0
+version: 2.4.0
 model: claude-sonnet-5-5
 ---
 
@@ -16,7 +16,7 @@ A task list kept up to date at every transition, with the same model and the sam
 - Invoked by another `vibe:*` skill, once per workflow run, right after that skill's plan is approved: `$ARGUMENTS` is the list to create, one task per line, subject ≤ 30 chars, each with its `blockedBy` dependency or `no dependency`.
 - Loaded without a caller's list: split the requested work yourself into tasks of this format before creating them. Subject in the imperative ("Write tests"), `activeForm` in the progressive form ("Writing tests").
 - Option `file: <path>`, on the first line of `$ARGUMENTS`, before the tasks: the list file in fallback mode. An absolute path is taken as is; a relative path is resolved from the scratchpad (`file: tasks-review.tsv` → `<scratchpad>/tasks-review.tsv`). Without this line, the file is `<scratchpad>/tasks.tsv`. Without a scratchpad indicated, a relative path resolves from the current working directory (see "Fallback file"). The script always receives the absolute path resolved this way, never the relative one. In native mode the option is ignored: say so before the first `TaskCreate`, with this sentence: "Option `file:` ignored: the native task system is available."
-- If the list already exists (native: `TaskList` not empty; fallback: the chosen file is present), do not recreate it: append the new tasks to it.
+- If the list already exists (native: `TaskList` not empty; fallback: the chosen file is present), do not recreate it: append the new tasks to it. A task `in_progress` at that moment is the step that led to this call (a skill run by that step asks for its own list), and the new tasks are that step's own: once they are created, send it back to `pending` with all of them in its `blockedBy`, in the single update of rule 4 and without a status line, then start the first new task. When the last of them is `completed`, rule 5 hands that task back: `in_progress` again, with its `●` line, then `completed` once the rest of its step is done.
 
 ## Detection
 The native system is available if `TaskCreate` is in your tool list **or** if it loads through `ToolSearch` with the query `select:TaskCreate,TaskUpdate,TaskList,TaskGet`. A deferred tool is not a missing tool: conclude it is missing only after that `ToolSearch`. Detection happens once; the chosen mode holds for the whole session.
