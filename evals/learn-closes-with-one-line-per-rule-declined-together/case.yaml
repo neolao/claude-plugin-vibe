@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: learn-closes-with-one-line-per-rule-declined-together
+description: >
+  learn is invoked with two rules valid in every repository as its
+  argument (no recap of the question at the start of an answer, commit
+  messages in the imperative mood). Step 4 asks about both in a single
+  question; the user declines both, and the answer that follows ends
+  with one "declined" line per rule, two in all. No write tool is
+  granted, so no run can touch the real ~/.claude/rules/.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
