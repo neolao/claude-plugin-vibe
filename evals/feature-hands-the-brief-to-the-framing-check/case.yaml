@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: feature-hands-the-brief-to-the-framing-check
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
