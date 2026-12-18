@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-tests-scoped-leaves-an-unrelated-red-test-alone
+description: >
+  Internal-mode scope, one changed file: fixtures/billing/invoice.py,
+  whose two branches are tested in fixtures/tests/test_invoice.py. The
+  full suite is red on fixtures/tests/test_rates.py, a stale expectation
+  on fixtures/shipping/rates.py that imports nothing from billing/. The
+  run's counts must show that failure, but no finding may report it: a
+  red test outside the subject that reaches no in-scope code is not this
+  review's. Needs --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

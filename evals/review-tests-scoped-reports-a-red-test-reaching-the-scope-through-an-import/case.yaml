@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-tests-scoped-reports-a-red-test-reaching-the-scope-through-an-import
+description: >
+  Internal-mode scope, two changed files: fixtures/billing/invoice.py,
+  which now returns cents, and its updated test. The full suite is red on
+  fixtures/tests/test_cart.py, outside the scope, which imports
+  checkout/cart.py, which imports billing/invoice.py and still adds a fee
+  in euros. The red test reaches the scope through an import, so it must
+  be a Failing test finding on test_cart.py that puts the fault on the
+  code, not on the test. Needs --allow-tools Bash to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
