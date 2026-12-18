@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: init-sets-up-a-monorepo-as-one-project
+description: >
+  Precision twin of init-hands-a-workspace-root-to-workspace-init. One git
+  repository holding two packages, packages/billing (Python) and
+  packages/portal (TypeScript), with no .git of their own: a monorepo, which
+  the Step 1 location check must leave to init. The skill must not hand it
+  to /vibe:workspace-init; it writes one CLAUDE.md at the repo root covering
+  both stacks. Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

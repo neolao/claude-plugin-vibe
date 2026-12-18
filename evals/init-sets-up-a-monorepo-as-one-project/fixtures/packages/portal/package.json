@@ -1,0 +1,14 @@
+{
+  "name": "portal",
+  "version": "0.5.0",
+  "description": "Customer portal that shows invoices.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "biome check ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "vitest": "^2.1.0"
+  }
+}

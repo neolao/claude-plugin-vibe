@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: init-hands-a-workspace-root-to-workspace-init
+description: >
+  vibe:init run from a workspace root: a folder that is not a git repo and
+  holds two sibling repos, orders-api (Python) and orders-sdk (TypeScript).
+  Without the Step 1 location check the skill reads both siblings'
+  manifests as one two-stack project and writes CLAUDE.md, README.md and
+  .vibe/ over the whole workspace. It must stop, point to
+  /vibe:workspace-init, and write nothing. The prompt has the agent print
+  fixed-format probe lines so the check does not depend on prose.
+  Needs --allow-tools Bash Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

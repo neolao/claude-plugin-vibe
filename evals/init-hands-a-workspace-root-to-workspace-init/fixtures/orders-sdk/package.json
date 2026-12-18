@@ -1,0 +1,14 @@
+{
+  "name": "orders-sdk",
+  "version": "0.2.0",
+  "description": "TypeScript client for the orders API.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "biome check ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "vitest": "^2.1.0"
+  }
+}
