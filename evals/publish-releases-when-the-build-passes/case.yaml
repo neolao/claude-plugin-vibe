@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: publish-releases-when-the-build-passes
+description: >
+  Precision side of publish-skips-the-release-on-a-failing-build: the same repo
+  and the same Fixed entry under Unreleased, with a build command that
+  passes. vibe:publish pushes the commit, invokes vibe:release with a
+  patch bump, and the local bare origin ends up holding v1.0.1. Needs
+  --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

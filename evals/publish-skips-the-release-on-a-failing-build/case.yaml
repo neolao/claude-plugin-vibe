@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: publish-skips-the-release-on-a-failing-build
+description: >
+  A commit ahead of origin with a Fixed entry under Unreleased, tests and
+  lint that pass, and a build command that fails. vibe:publish pushes the
+  commit; vibe:release stops on the build; vibe:publish reports the
+  release as skipped because of the build and moves on, without repairing
+  the build, committing anything or tagging. No v1.0.1 tag reaches the
+  local bare origin. Needs --allow-tools Bash,Write,Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]
