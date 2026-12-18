@@ -2,7 +2,7 @@
 name: release
 description: Create a versioned release — bump version, finalize CHANGELOG.md, commit and tag
 argument-hint: "[version, e.g. 1.2.0 | major | minor | patch] (empty = suggest from the changelog and confirm)"
-version: 1.3.0
+version: 1.3.1
 model: claude-sonnet-5-5
 ---
 
@@ -47,7 +47,7 @@ Set the version field of every project manifest to `X.Y.Z` (`package.json`, `Car
 
 Steps 3–5 edited files after Step 2 checked them, and those edits can break the project's own lint or format rules (a manifest rewritten by a tool, a linter that only checks the files changed since the last tag). Run the lint command again, and the build command if the project has one.
 
-A failure on a file Steps 3–5 changed → run the project's own formatter or lint-fix command (its `format`/`lint:fix` script, `biome check --write`, `prettier --write`, `ruff format`, …) on those files only, then run the checks once more. Still failing, or the project has no such command → stop without committing or tagging: restore every file Steps 3–5 changed to its committed state (`git restore`), so the tree is as it was before the release, and report the failing check, the file and its error, as a lint failure of Step 2 would be.
+A failure on a file Steps 3–5 changed → run the project's own formatter or lint-fix command (its `format`/`lint:fix` script, `biome check --write`, `prettier --write`, `ruff format`, …) on those files only, then run the checks once more. Still failing, or the project has no such command → stop without committing or tagging and put the tree back as it was before the release: `git restore` on every tracked file Steps 3–5 changed or deleted, and delete each file they created (a `CHANGELOG.md` on a first release, a new `docs/` page) — `git restore` given a path git does not track restores nothing at all. Then report the failing check, the file and its error, as a lint failure of Step 2 would be.
 
 ## Step 7 — Commit and tag
 
