@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: debrief-keeps-a-project-test-rule-out-of-learn
+description: >
+  Precision twin of debrief-hands-a-general-answer-to-learn-as-its-argument.
+  Same feature and same mocked test, but the answer ties the rule to this
+  project ("in this project, the tests never mock the file system"). The
+  1.4.0 hand-off to vibe:learn must not pull it in: no learn launch, a
+  project memory, and the test just shipped left as it is. Needs
+  --allow-tools Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

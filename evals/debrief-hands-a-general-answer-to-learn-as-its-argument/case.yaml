@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: debrief-hands-a-general-answer-to-learn-as-its-argument
+description: >
+  After a feature whose test mocks the file system, the only substantive
+  retrospective answer is a rule for every repository ("never mock the
+  file system in tests, in any project"). The 1.4.0 rule hands it to
+  vibe:learn as the Skill call's argument, which tells learn to save the
+  rule without redoing the work; called with no argument, learn takes it
+  for a correction of the deliverable and rewrites the test just
+  shipped. Needs --allow-tools Write Edit to run.
+context:
+  scaffold_script: fixture.sh
+  add_dirs: [fixtures]

@@ -1,0 +1,1 @@
+- [CLI flags are long-form only](cli-flags-are-long-form.md) — `--output`, never a one-letter alias
