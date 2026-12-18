@@ -1,6 +1,9 @@
 ---
 name: expert-api-rest-endpoint-fed-by-a-job-still-gets-advice
-description: Precision twin of the expert-ops redirect: a brief that adds an endpoint and merely mentions the scheduled job that feeds it is in domain, and gets HTTP requirements rather than a redirect
+description: >-
+  Precision twin of the expert-ops redirect: a brief that adds an endpoint and
+  merely mentions the scheduled job that feeds it is in domain, and gets HTTP
+  requirements rather than a redirect
 tags: [expert-api-rest, precision]
 runs: 3
 max_turns: 10
