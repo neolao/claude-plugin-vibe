@@ -1,0 +1,1 @@
+- [Teams with several leads](several-leads.md) — what "the lead" means when a team has more than one
