@@ -7,7 +7,7 @@
 
 `claude-plugin-vibe` is a **Claude Code plugin**: it is not an application with its own runtime, but a set of Markdown definitions (skills and agents) that support the "vibe coding" methodology — the human stays Product Owner (describes the need and evaluates the result), Claude writes, tests, reviews and delivers the code of the *other* projects on which this plugin is installed.
 
-**Stack:** none — no language manifest (`package.json`, `pyproject.toml`, etc.). The content is Markdown (skills, agents) + three shell scripts (`scripts/subagent-statusline.sh` for the status bar, `skills/tasks/scripts/tasks.sh` for the task-file fallback of `vibe:tasks`, `skills/usage-report/scripts/usage-report.sh` for the counters of `vibe:usage-report`) + JSON manifests (`plugin.json`, `marketplace.json`, `settings.json`).
+**Stack:** none — no language manifest (`package.json`, `pyproject.toml`, etc.). The content is Markdown (skills, agents) + two shell scripts (`skills/tasks/scripts/tasks.sh` for the task-file fallback of `vibe:tasks`, `skills/usage-report/scripts/usage-report.sh` for the counters of `vibe:usage-report`) + one mod module (`hooks/agent-row.ts`, TypeScript, draws the agent-panel rows) + JSON manifests (`plugin.json`, `marketplace.json`, `hooks/hooks.json`).
 **Type:** Claude Code plugin (meta-tooling), not an executable application.
 
 ## Architecture
@@ -17,8 +17,7 @@ claude-plugin-vibe/
 ├── .claude-plugin/   # plugin manifest (plugin.json) and marketplace manifest (marketplace.json)
 ├── skills/           # /vibe:* slash commands — one folder per skill, each with a SKILL.md (+ references/ grids, + tasks/scripts/tasks.sh, usage-report/scripts/usage-report.sh)
 ├── agents/           # specialized review sub-agents, one per quality dimension
-├── scripts/          # shell scripts (e.g. subagent-statusline.sh for the status bar)
-├── settings.json     # wires the subagentStatusLine hook to the script above
+├── hooks/            # mod: hooks.json names agent-row.ts, which draws the agent-panel rows
 └── README.md         # plugin description + index of docs/ (managed by /vibe:docs)
 ```
 
@@ -54,7 +53,7 @@ Do not introduce a `package.json`, a test suite or a linter for this repo withou
 A task (new skill, new agent, documentation change) is done only if:
 
 - [ ] The Markdown file(s) modified/created have a complete, valid frontmatter (`name`, `description`, and `argument-hint` or `context`/`agent` depending on the type; for an agent, `model:` and a bumped `version:` if its prompt or its `model:` changed — see existing models in `skills/*/SKILL.md` and `agents/*.md`)
-- [ ] The JSON files touched (`plugin.json`, `marketplace.json`, `settings.json`) remain syntactically valid (manual check, e.g. `jq .` or careful reading)
+- [ ] The JSON files touched (`plugin.json`, `marketplace.json`, `hooks/hooks.json`) remain syntactically valid (manual check, e.g. `jq .` or careful reading)
 - [ ] No hard-coded secret or credential
 - [ ] `README.md` stays consistent with the existing skills ("Skills (commands)" table up to date) — use `/vibe:docs` if the change is user-facing
 - [ ] No demo content or draft left in the delivered files
@@ -198,7 +197,7 @@ Review agents active on this project (run by the internal review of every featur
 | `vibe:review-web-security` | ❌ | no exposed HTTP surface (neither static nor dynamic mode) |
 | `vibe:review-correctness` | ✅ | logic of the shell scripts and of the step sequences in the skills |
 | `vibe:review-comments` | ✅ | comments in the shell scripts and the Markdown definitions |
-| `vibe:review-signatures` | ✅ | option and argument shapes of `scripts/*.sh`, `skills/tasks/scripts/tasks.sh` and `skills/usage-report/scripts/usage-report.sh` |
+| `vibe:review-signatures` | ✅ | option and argument shapes of `skills/tasks/scripts/tasks.sh` and `skills/usage-report/scripts/usage-report.sh` |
 | `vibe:review-coordination` | ✅ | the same rule written in a skill, its docs and the README with no guard |
 | `vibe:review-docs` | ✅ | `docs/`, `.vibe/` and the README must agree with each other |
 | `vibe:review-alternative-design` | ❌ | explicit opt-in only; no application code to remodel |

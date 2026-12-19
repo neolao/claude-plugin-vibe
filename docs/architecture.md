@@ -2,7 +2,7 @@
 
 # Architecture
 
-This plugin has **no runtime of its own**: it is a set of Markdown instruction files (skills and agents) consumed directly by Claude Code, plus three POSIX shell scripts and three JSON manifests. There is no build step, no package manifest, no test framework — deliberately (see `docs/development.md`).
+This plugin has **no runtime of its own**: it is a set of Markdown instruction files (skills and agents) consumed directly by Claude Code, plus two POSIX shell scripts, one TypeScript mod module and two JSON manifests. There is no build step, no package manifest, no test framework — deliberately (see `docs/development.md`).
 
 ## Repository layout
 
@@ -19,8 +19,8 @@ claude-plugin-vibe/
 ├── skills/*/references/   # grids and rule sets a skill reads at invocation
 ├── skills/tasks/scripts/tasks.sh   # task-file fallback of vibe:tasks (POSIX sh + awk, tested by evals/tasks-script-test.sh)
 ├── skills/usage-report/scripts/usage-report.sh # counters and writer of vibe:usage-report (POSIX sh + awk, tested by evals/usage-report-script-test.sh)
-├── scripts/subagent-statusline.sh  # renders the agent-panel status line
-├── settings.json          # wires the subagentStatusLine hook to the script
+├── hooks/hooks.json       # names the mod module below
+├── hooks/agent-row.ts     # mod: draws each agent-panel row
 └── docs/                  # this developer documentation + the GitHub Pages site
 ```
 
@@ -32,9 +32,8 @@ flowchart LR
     skills -- "internal review of feature/fix fans out" --> agents["agents/review-*.md<br/>20 review agents + 3 control agents"]
     skills -- "/vibe:feature, /vibe:fix, /vibe:consult" --> experts["agents/expert-*.md<br/>9 domain experts"]
     skills -- "generate & read" --> vibe[".vibe/ context map<br/>(in the target project)"]
-    manifests[".claude-plugin/*.json<br/>settings.json"] -- "register commands & hook" --> skills
-    manifests -- "subagentStatusLine hook" --> statusline["scripts/subagent-statusline.sh"]
-    agents -- "progress shown by" --> statusline
+    manifests[".claude-plugin/*.json"] -- "register commands" --> skills
+    agents -- "rows drawn by" --> agentrow["hooks/agent-row.ts<br/>(mod)"]
 ```
 
 ## Skills (`skills/`)
@@ -76,9 +75,9 @@ Read-only bricks of the build loop, with their own output contracts rather than 
 
 Where review agents critique code that already exists, `agents/expert-<domain>.md` agents prescribe requirements *before or during* implementation — consulted by `/vibe:feature` and `/vibe:fix` while planning (up to 3, selected per-task by matching the brief against agent descriptions) and on demand for one precise question per sub-task while coding. The roster (`ui-ux`, `frontend-design`, `api-rest`, `cli-dx`, `data`, `linux`, `ops`) is deliberately limited to domains with no `review-*` counterpart, to avoid two near-duplicate definitions of the same expertise — recorded in `.vibe/decisions/001-expert-personas-scope.md`. Two narrow exceptions exist: `expert-realtime-rendering` is paired with `review-performance` (widened to also cover frame budget/allocation/draw-call batching) because ex-ante frame-budget and allocation-discipline choices are hard to retrofit once rendering code is written — recorded in `.vibe/decisions/003-realtime-rendering-expert-exception.md`; and `expert-architecture` is paired with `review-architecture`/`review-alternative-design` for the same reason — a design choice costs far less before the code exists than after a review — recorded in `.vibe/decisions/005-architecture-expert-exception.md`. It is consulted when a brief involves a real design choice and answers with a named baseline, up to two named alternatives scored on an explicit grid, and the question the choice depends on. Unlike review agents, there is no per-project activation table: selection happens per task, not per project. `/vibe:consult` puts a precise question to any expert outside feature/fix work.
 
-## Status line (`scripts/` + `settings.json`)
+## Agent-panel rows (`hooks/`)
 
-`settings.json` declares a `subagentStatusLine` hook pointing at `scripts/subagent-statusline.sh`. The script reads a JSON payload (`{columns, tasks: [...]}`) on stdin, and emits one `{id, content}` JSON line per agent row via `jq` — status icon (looked up from the task's status through a small alias table), bold name, description, token count, truncated to the terminal width. Both failure modes — a stdin read that fails, or malformed JSON that `jq` can't parse — log a diagnostic to stderr and exit cleanly instead of aborting silently. It is most visible during the internal review of every feature and fix, which can run up to 20 agents side by side.
+`hooks/hooks.json` names one mod module, `hooks/agent-row.ts`. It hooks `ui.render` on the `AgentRow` component and sets the row's `body`: a status icon (green ✓ completed, red ✗ failed or killed, yellow ▶ running, dim ○ otherwise, from the agent's `taskStatus`), its bold name (or its type when it has none), its description on one line, and its token count. Claude Code cuts the text at the row's edge. Mods replace the `subagentStatusLine` setting, which Claude Code 2.1.323 removed. It is most visible during the internal review of every feature and fix, which can run up to 20 agents side by side.
 
 ## Generated state in target projects
 

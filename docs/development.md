@@ -2,7 +2,7 @@
 
 # Development
 
-How to work on the plugin itself. There is nothing to install or build: the deliverables are Markdown instruction files, three POSIX shell scripts, and three JSON manifests, all consumed directly by Claude Code.
+How to work on the plugin itself. There is nothing to install or build: the deliverables are Markdown instruction files, two POSIX shell scripts, one TypeScript mod module, and two JSON manifests, all consumed directly by Claude Code.
 
 ## No tests, no linter — by design
 
@@ -42,7 +42,7 @@ One file `agents/expert-<domain>.md`, frontmatter `name` + `description` + `mode
 - No secrets or credentials in any file.
 - `skills/*/SKILL.md` (and companion files such as `skills/feature/workflow.md`) and `agents/*.md` content — instructions to Claude, user-facing dialogue, report templates — is always written in English, no exceptions: the plugin runs on projects and conversations in any language, so nothing in its own source should be pinned to one. The *live dialogue* of the interactive skills (`clarify`, `challenge`, `consult`, `rewrite`, `debrief`, `learn`) adapts to the conversation's language at runtime, and `rewrite`'s output stays in the source text's language — their own instructions are English like everything else, only the behavior they describe is dynamic.
 - No orphan skill/agent files after a rename or removal.
-- JSON manifests (`plugin.json`, `marketplace.json`, `settings.json`) stay syntactically valid.
+- JSON manifests (`plugin.json`, `marketplace.json`, `hooks/hooks.json`) stay syntactically valid.
 - The `.vibe/` map of this repo is dogfooding — regenerate it with `/vibe:sync` rather than editing it by hand (entry lifecycles are listed in `.vibe/README.md`).
 - Generated `.vibe/` content and every skill's end-of-run report use short, plain sentences — no filler, one fact per line (`.vibe/decisions/002-concise-writing-convention.md`).
 

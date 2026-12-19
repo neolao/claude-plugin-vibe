@@ -4,8 +4,8 @@
 ## Modules
 - [`modules/skills.md`](modules/skills.md) — the `/vibe:*` slash-command definitions driving the workflow (16 commands), plus six internal skills
 - [`modules/agents.md`](modules/agents.md) — specialized sub-agents: `review-*` run by the internal review of `feature`/`fix`, `expert-*` consulted by `/vibe:feature`/`/vibe:fix`
-- [`modules/scripts.md`](modules/scripts.md) — the status-line script, plus the two skill scripts (`tasks.sh`, `usage-report.sh`) described in `modules/skills.md`
-- [`modules/plugin-manifest.md`](modules/plugin-manifest.md) — plugin/marketplace/settings manifests
+- [`modules/hooks.md`](modules/hooks.md) — the mod that draws the agent-panel rows (`hooks/agent-row.ts`)
+- [`modules/plugin-manifest.md`](modules/plugin-manifest.md) — plugin/marketplace manifests and `hooks/hooks.json`
 
 ## Observed patterns
 - Every skill lives in `skills/<name>/SKILL.md` with `name` + `description`, plus an optional `argument-hint`.

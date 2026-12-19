@@ -1,10 +1,10 @@
 # Module: plugin-manifest
 
-**Role:** Declares the plugin's identity for Claude Code's plugin system and marketplace, and wires the status-line hook.
-**Files:** `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `settings.json`
+**Role:** Declares the plugin's identity for Claude Code's plugin system and marketplace, and names the mod module.
+**Files:** `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `hooks/hooks.json`
 **Exports:**
 - `plugin.json` — plugin metadata: `name: "vibe"`, `version`, `description`, `author`, `license`, `keywords`
 - `marketplace.json` — marketplace listing: `name`, `description`, `owner`, `plugins[]` (each with `name`, `source`, `description`)
-- `settings.json` — `subagentStatusLine` hook pointing at `scripts/subagent-statusline.sh`
+- `hooks/hooks.json` — `modules: ["./agent-row.ts"]`, the mod module described in `modules/hooks.md`
 
-**Depends on:** [`modules/scripts.md`](scripts.md)
+**Depends on:** [`modules/hooks.md`](hooks.md)

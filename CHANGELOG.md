@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The color-coded agent-panel rows work again: they are now drawn by a mod, as Claude Code 2.1.323 removed the `subagentStatusLine` setting the plugin used.
 - The documentation a feature or fix updates is now checked against the code before it ships: a sentence the code does not back is corrected or removed.
 - The implementer now writes code knowing the checks the review will apply and your global rules, so fewer review rounds are needed.
 - Fewer false alarms from the review: a comment that disagrees with buggy code no longer gets "fixed" to match the bug, names imposed by a framework or an external API are left alone, a value object that checks its own rules is no longer called a mixed responsibility, a long but flat function or a business rule with many cases is no longer flagged for its size alone, and two words for one concept in two separate business areas are no longer flagged.
