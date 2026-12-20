@@ -2,7 +2,7 @@
 name: init
 description: Initialize or regenerate the project CLAUDE.md and README.md for vibe coding (TDD-first, no manual testing)
 argument-hint: "[optional: project description]"
-version: 1.6.0
+version: 1.7.0
 model: claude-sonnet-5-5
 ---
 
@@ -46,7 +46,7 @@ An install that cannot run here (no package manager, no network, no permission) 
 
 Create or fully overwrite `CLAUDE.md` from the template below, every placeholder filled from the real project, then mark the task completed.
 
-On a regeneration, a section whose heading carries `<!-- keep -->` is carried over unchanged, heading included — in place of the template's section of the same name when there is one. Any other hand-written text the template does not produce — a section it lacks, a line added to one of its sections (an extra Definition of Done item, a team convention) — is not carried over: never add the marker yourself to save it, quote it in the report instead.
+On a regeneration, a section whose heading carries `<!-- keep -->` is carried over unchanged, heading included — in place of the template's section of the same name when there is one. Any other hand-written text the template does not produce — a section it lacks, a line added to one of its sections (an extra Definition of Done item, a team convention) — is not carried over: never add the marker yourself to save it, quote it in the report instead. The exception is a `## Architecture` section, which earlier versions of this template wrote as a directory tree: drop it without quoting it. Claude reads the layout from the code, and a written copy goes stale. Keep it only if it carries `<!-- keep -->`.
 
 ```markdown
 # CLAUDE.md — [PROJECT_NAME]
@@ -56,7 +56,7 @@ On a regeneration, a section whose heading carries `<!-- keep -->` is carried ov
 
 ## Project overview
 
-[1–3 sentences from the manifest description, $ARGUMENTS, the Step 1 answers, and the directory structure]
+[1–3 sentences from the manifest description, $ARGUMENTS, and the Step 1 answers]
 
 **Stack:** [e.g. Python 3.12 / FastAPI / Pytest / Ruff]
 **Type:** [CLI / REST API / frontend / library / full-stack / other]
@@ -64,10 +64,6 @@ On a regeneration, a section whose heading carries `<!-- keep -->` is carried ov
 ## Project language
 
 [Language] — all documentation, backlog items, code comments, and other generated content for this project are written in [language].
-
-## Architecture
-
-[Top-level directories and their roles, as a short annotated tree]
 
 <!-- The import below loads the compact codebase map into every session. It is maintained by /vibe:sync; details (modules/, models.md, glossary.md) stay on-demand. -->
 @.vibe/index.md

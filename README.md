@@ -39,7 +39,13 @@ A Claude Code plugin for **vibe coding**: the human stays Product Owner only —
 ## Installation
 
 <!-- vibe:begin:install -->
-Add the marketplace, then install the plugin, from within Claude Code:
+From within Claude Code 2.1.337 or later, install the plugin straight from its GitHub address:
+
+```
+/plugin install neolao/claude-plugin-vibe
+```
+
+This installs without a confirmation step: read the plugin's source first if you have not. On an earlier version, add the marketplace, then install the plugin:
 
 ```
 /plugin marketplace add neolao/claude-plugin-vibe
