@@ -77,7 +77,7 @@ No automated test suite in this repo (deliberate choice, see "Specifics of this 
 
 Each agent in `agents/*.md` carries a `model:` field and a `version:` field (semver, e.g. `1.0.0`) in its frontmatter. The model is a cost/quality choice per agent, distinct from the manual review above; the version identifies unambiguously *which definition* of the agent produced a given score — both are validated with `claude plugin eval`, not with the test suite (which does not exist and must not exist here).
 
-**Agent ladder (model + effort)** — the only place it is written; the `improve-skills-and-agents` scheduled task references it. Three models (full IDs for the frontmatter `model:`), each with three efforts (`effort:` is `low`, `medium` or `high`, never `xhigh` or `max`). Cheapest to most expensive, one notch = one line:
+**Agent ladder (model + effort)** — the only place it is written; the `improve-skills-and-agents` scheduled task references it. Five models (full IDs for the frontmatter `model:`), each with three efforts (`effort:` is `low`, `medium` or `high`, never `xhigh` or `max`). Cheapest to most expensive, one notch = one line:
 
 1. `claude-haiku-5-5` · `low`
 2. `claude-haiku-5-5` · `medium`
@@ -85,11 +85,17 @@ Each agent in `agents/*.md` carries a `model:` field and a `version:` field (sem
 4. `claude-sonnet-5-5` · `low`
 5. `claude-sonnet-5-5` · `medium`
 6. `claude-sonnet-5-5` · `high`
-7. `claude-opus-5-5` · `low`
-8. `claude-opus-5-5` · `medium`
-9. `claude-opus-5-5` · `high`
+7. `claude-sonnet-5-6` · `low`
+8. `claude-sonnet-5-6` · `medium`
+9. `claude-sonnet-5-6` · `high`
+10. `claude-opus-5-5` · `low`
+11. `claude-opus-5-5` · `medium`
+12. `claude-opus-5-5` · `high`
+13. `claude-opus-5-6` · `low`
+14. `claude-opus-5-6` · `medium`
+15. `claude-opus-5-6` · `high`
 
-Up one notch = next line; down = previous line. The order is model then effort: it does not guarantee cost (haiku `high` can cost more than sonnet `low`), which is why a reduction is kept only if the measured cost drops. `model:` and `effort:` are always both written in the frontmatter. A new model or effort is added here, in its place, and nowhere else.
+Up one notch = next line; down = previous line. The order is model then effort: it does not guarantee cost (haiku `high` can cost more than sonnet `low`, and 5.5 and 5.6 of one family have the same price per token), which is why a reduction is kept only if the measured cost drops. `model:` and `effort:` are always both written in the frontmatter. A new model or effort is added here, in its place, and nowhere else.
 
 - Cases live in `evals/<case-name>/` (`prompt.md` for the prompt, `graders/*.md` for the criteria) — one case per scenario to check for an agent. Everything that defines a case is committed normally.
 - Any change to an agent's prompt or `model:` bumps its `version:` (patch for a wording adjustment, minor for a checklist/category change, major for a scope overhaul) — it is this bump that signals a new eval run is due, not a manual inspection of the diff.

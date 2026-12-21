@@ -77,7 +77,7 @@ Read the trace to find who is at fault:
 - **the target** (behavior that contradicts its own definition) → fix its prompt. For an agent, if a prompt fix is not enough, raise it one notch of the `CLAUDE.md` ladder (effort, then model, in ladder order).
 Re-run after each fix. Keep a copy of each version tried (target and case) in the scratchpad, with its score.
 **Giving up**:
-- agent: when the last ladder notch (`claude-opus-5-5` · `high`) still fails after a fix;
+- agent: when the last ladder notch (`claude-opus-5-6` · `high`) still fails after a fix;
 - skill (`skills/*/SKILL.md`; the ladder is for agents): after 5 fixes without reaching 1.00.
 When you give up, restore the target and the case to the version that got the best score, and commit that best result. Its row's note starts with `**Manual follow-up needed:**`, followed by your diagnosis; the commit message says so too. The run ends there, without moving on to the next objectives.
 
