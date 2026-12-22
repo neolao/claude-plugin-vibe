@@ -24,8 +24,8 @@ An agent always sets both `model:` and `effort:` in its frontmatter; `effort` is
 
 ## 1. Choosing the target
 Before the targets: if `evals/inbox/` holds a file outside `done/`, the oldest one (by name) is the run's target — see section 1b. Otherwise, for each target, its first pending objective is the first one that applies:
-1. one of its cases has no non-obsolete row in `evals/results/history.md` (search for `<case-name> |` without the leading pipe: an obsolete row has ⚠️ in the Case cell);
-2. the latest non-obsolete row of one of its cases is below 1.00;
+1. one of its cases is **failing**: its latest non-obsolete row is below 1.00. A row for an attempt that was not kept (a reverted cost cut, pruning or fix) does not count: take the latest row of the version in place;
+2. one of its cases was **never run**: no non-obsolete row in `evals/results/history.md` (search for `<case-name> |` without the leading pipe: an obsolete row has ⚠️ in the Case cell);
 3. all its cases are at 1.00.
 A target with a case whose latest row is marked `**Manual follow-up needed:**` is excluded: that case is in the user's hands.
 Pick the target whose first pending objective has the lowest number. On a tie, pick the one whose most recent row is the oldest.
@@ -52,7 +52,7 @@ A run processes one inbox file at most.
    - if no rule belongs to this case alone, remove nothing and keep the case: the note says so (`no rule of its own`).
    Never delete a case or the target itself. When every measurable case of the target is passed without the plugin, the latest row's note starts with `**Manual follow-up needed:** candidate for removal`, followed by the model IDs measured; the commit message says so too, and the run ends there.
 4. **Cut the cost**: once all its cases are at 1.00, try to reduce its consumption, by lowering its (model, effort) pair one notch of the `CLAUDE.md` ladder (agents only), and/or by trimming its prompt. Re-run all its cases. Keep the reduction only if they all stay at 1.00 **and** the cost is lower than the latest row of each case (a `No plugin:` row is not a cost reference: it pays for two arms). Otherwise, revert; a row records the attempt.
-5. **Harden**: add **a single** new case, more elaborate but relevant, meant to try to lower the score. Follow the case rules of `CLAUDE.md` and `evals/README.md` (a fixture never names the defect it contains, one grader = one verifiable claim, the injected prompt reproduces the skill's contract word for word, a case must be able to reach 1.00). Run it. If it is below 1.00, apply section 4. The run then ends, even if the target passes this new case.
+5. **Harden**: skip this step, and say so in the final report, as long as a case of the repo was never run (objective 2 of section 1, excluded targets left out): measuring what exists comes before writing one more case. The run then ends here. Otherwise, add **a single** new case, more elaborate but relevant, meant to try to lower the score. Follow the case rules of `CLAUDE.md` and `evals/README.md` (a fixture never names the defect it contains, one grader = one verifiable claim, the injected prompt reproduces the skill's contract word for word, a case must be able to reach 1.00). Run it. If it is below 1.00, apply section 4. The run then ends, even if the target passes this new case.
 
 ## 3. Running a case
 A new or modified case is first validated with `--runs 1`. That validation run gets no row in history.md; only the full run that follows does.
