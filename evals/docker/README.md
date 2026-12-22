@@ -38,7 +38,7 @@ zsh -ic 'cd ~/workspace/claude-plugin-vibe && evals/docker/run.sh <case-glob> --
 Without `zsh -ic`, `run.sh` stops on its "set CLAUDE_CODE_OAUTH_TOKEN…"
 message.
 
-`run.sh` adds the canonical flags (`--scaffold --judge-model sonnet
+`run.sh` adds the canonical flags (`--scaffold --judge-model claude-sonnet-5-5
 --ablation none --keep-temp --trust-plugin --no-publish`). Pass the rest:
 `--runs 1` for a validation run, and the case's `--allow-tools`.
 

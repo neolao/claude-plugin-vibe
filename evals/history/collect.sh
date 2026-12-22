@@ -89,12 +89,12 @@ echo "$POINTS" | while read -r sha date key; do
     docker image inspect vibe-eval >/dev/null 2>&1 || docker build -t vibe-eval "$ROOT/evals/docker"
     docker run --rm --security-opt seccomp=unconfined --security-opt systempaths=unconfined \
       -e CLAUDE_CODE_OAUTH_TOKEN -e ANTHROPIC_API_KEY -v "$WT/w:/work" -v "$OUT:/out" vibe-eval \
-      bash -c "claude plugin eval . --case '$CASE' --scaffold --judge-model sonnet --ablation none \
+      bash -c "claude plugin eval . --case '$CASE' --scaffold --judge-model claude-sonnet-5-5 --ablation none \
         --trust-plugin --no-publish --runs 3 --output-dir /out ${GRANTS:+--allow-tools $GRANTS}" \
       > "$OUT/eval.log" 2>&1 || echo "    non-zero exit code (case below threshold, or error), see $OUT/eval.log"
   else
     ( cd "$WT/w" && CLAUDE_CODE_WALNUT_SPIRE=1 claude plugin eval . --case "$CASE" \
-        --scaffold --ablation none --runs 3 --judge-model sonnet --no-publish \
+        --scaffold --ablation none --runs 3 --judge-model claude-sonnet-5-5 --no-publish \
         --output-dir "$OUT" ${GRANTS:+--allow-tools $GRANTS} ) > "$OUT/eval.log" 2>&1 \
       || echo "    non-zero exit code (case below threshold, or error), see $OUT/eval.log"
   fi
