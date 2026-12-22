@@ -116,12 +116,15 @@ def main():
 
     if cleanup:
         for temp_dir in temp_dirs:
-            if not os.path.basename(temp_dir).startswith("e-"):
+            # `e-*` on macOS, `claude-eval-*` on Linux.
+            if not os.path.basename(temp_dir).startswith(("e-", "claude-eval-")):
                 fail(f"refusing to delete {temp_dir}: not an eval temporary directory.")
+            os.chmod(temp_dir, 0o700)
             for root, dirs, _ in os.walk(temp_dir):
                 for d in dirs:
-                    os.chmod(os.path.join(root, d), 0o700)
-            os.chmod(temp_dir, 0o700)
+                    path = os.path.join(root, d)
+                    if not os.path.islink(path):
+                        os.chmod(path, 0o700)
             shutil.rmtree(temp_dir)
         print(f"  {len(temp_dirs)} temporary director(ies) deleted.")
 
