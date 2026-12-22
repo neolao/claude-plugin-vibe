@@ -40,7 +40,8 @@ message.
 
 `run.sh` adds the canonical flags (`--scaffold --judge-model claude-sonnet-5-5
 --ablation none --keep-temp --trust-plugin --no-publish`). Pass the rest:
-`--runs 1` for a validation run, and the case's `--allow-tools`.
+`--runs 1` for a validation run, the case's `--allow-tools`, and
+`--model claude-sonnet-5-5` for an agent case.
 
 ```bash
 evals/docker/run.sh review-tests-finds-violations --runs 1 --allow-tools Bash

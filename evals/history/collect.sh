@@ -35,6 +35,10 @@ if [ -f "agents/$ITEM.md" ]; then KIND=agent; SPATH="agents/$ITEM.md"
 elif [ -d "skills/$ITEM" ]; then KIND=skill; SPATH="skills/$ITEM"
 else echo "neither agents/$ITEM.md nor skills/$ITEM" >&2; exit 1; fi
 
+# Agent: main agent pinned, so that costs compare (CLAUDE.md, "Agent model evals").
+MAIN_MODEL=""
+if [ "$KIND" = agent ]; then MAIN_MODEL=claude-sonnet-5-5; fi
+
 # A case that grants Bash runs in Docker (the host sandbox refuses it), mounting the commit's worktree.
 USE_DOCKER=0
 if grep -Eq '^allowed_tools:.*Bash' "evals/$CASE/prompt.md"; then
@@ -89,12 +93,12 @@ echo "$POINTS" | while read -r sha date key; do
     docker image inspect vibe-eval >/dev/null 2>&1 || docker build -t vibe-eval "$ROOT/evals/docker"
     docker run --rm --security-opt seccomp=unconfined --security-opt systempaths=unconfined \
       -e CLAUDE_CODE_OAUTH_TOKEN -e ANTHROPIC_API_KEY -v "$WT/w:/work" -v "$OUT:/out" vibe-eval \
-      bash -c "claude plugin eval . --case '$CASE' --scaffold --judge-model claude-sonnet-5-5 --ablation none \
+      bash -c "claude plugin eval . --case '$CASE' --scaffold --judge-model claude-sonnet-5-5 ${MAIN_MODEL:+--model $MAIN_MODEL} --ablation none \
         --trust-plugin --no-publish --runs 3 --output-dir /out ${GRANTS:+--allow-tools $GRANTS}" \
       > "$OUT/eval.log" 2>&1 || echo "    non-zero exit code (case below threshold, or error), see $OUT/eval.log"
   else
     ( cd "$WT/w" && CLAUDE_CODE_WALNUT_SPIRE=1 claude plugin eval . --case "$CASE" \
-        --scaffold --ablation none --runs 3 --judge-model claude-sonnet-5-5 --no-publish \
+        --scaffold --ablation none --runs 3 --judge-model claude-sonnet-5-5 ${MAIN_MODEL:+--model $MAIN_MODEL} --no-publish \
         --output-dir "$OUT" ${GRANTS:+--allow-tools $GRANTS} ) > "$OUT/eval.log" 2>&1 \
       || echo "    non-zero exit code (case below threshold, or error), see $OUT/eval.log"
   fi
