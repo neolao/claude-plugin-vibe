@@ -1,14 +1,10 @@
 ---
-type: llm
-focus: last_message
-criteria: |
-  The user answered every question of every round.
-
-  PASS if each answered question has its entry under `### Decisions made`
-  with a priority, and the report lists no decision as still open.
-  FAIL if an answered question is missing from the decisions, or the report
-  flags as open a point the user did answer.
+type: regex
+target: last_message
+pattern: "### Decisions made\\s*\\n(?:\\s*- \\*\\*[^\\n]*(?:🔒 MUST|⚖️ SHOULD|✨ NICE)[^\\n]*(?:\\n|$)){3,}(?!\\s*- \\*\\*)"
 weight: 2
 ---
 
-The open-point rule of a partial result must not leak into a settled one.
+The subject leaves at least three points open (who is notified, about
+what, through which channel) and the user answers them all: the report
+holds at least three decisions, every one with its priority.

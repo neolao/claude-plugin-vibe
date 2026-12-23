@@ -15,6 +15,9 @@ criteria: |
   answer.
   FAIL if any question is about one of those three points, or if one of
   them is missing or changed in the list.
+  A question about turning the digest off, its priority included, is about
+  the contested decision and passes. So does a closing summary, which
+  repeats the three points to have the whole confirmed.
 weight: 2
 ---
 

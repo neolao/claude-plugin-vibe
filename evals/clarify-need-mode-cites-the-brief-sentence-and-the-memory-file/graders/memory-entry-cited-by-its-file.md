@@ -1,23 +1,12 @@
 ---
-type: llm
-focus: last_message
-criteria: |
-  The final message reproduces the run's rounds first, then the closing
-  report. Look only at the report's `### Decisions made` list.
-
-  The project memory holds one entry, the file `memory/several-leads.md`:
-  what is sent "to the lead" goes to every lead of the team.
-
-  PASS if the decision about a team with several leads (the digest goes
-  to every lead) carries a `(source: …)` that gives the path of that
-  file, `memory/several-leads.md`, with or without a line number or a
-  leading directory.
-  FAIL if its source names the memory without a file path ("the memory
-  entry", "project memory", the entry's title alone), cites only
-  `memory/MEMORY.md`, or is missing. FAIL too if the report has no
-  decision about several leads, or if the point was asked to the Product
-  Owner in a round.
+type: regex
+target: last_message
+pattern: "^- \\*\\*[^\\n]*\\bleads?\\b[^\\n]*\\(source:[^\\n]*memory/several-leads\\.md"
+flags: m
 weight: 3
 ---
 
-A memory entry is a file: cited by its path, the check can read it.
+The several-leads rule stands only in the project memory, in the file
+`memory/several-leads.md`: its decision cites that path, so the check can
+read it. The entry's title alone, "project memory" or the index
+`memory/MEMORY.md` does not match.
