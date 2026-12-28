@@ -21,6 +21,17 @@ class NotificationSender:
             raise ValueError(f"unknown channel: {channel}")
 
 
+def delivery_cost_cents(channel):
+    """Called by the monthly usage report."""
+    if channel == "email":
+        return 0
+    if channel == "sms":
+        return 7
+    if channel == "slack":
+        return 1
+    raise ValueError(f"unknown channel: {channel}")
+
+
 class BaseRepository:
     def save(self, record):
         raise NotImplementedError
