@@ -166,19 +166,8 @@ A point systematically lost in second-hand citations — the three do not have t
 2. **Addition.** No bridge can be built: the reader creates a fresh node. This is what happens at the opening of a text or a section (*The old woman died.*). **Normal.** `→ never "repair".`
 3. **Restructuring.** The author split given and new badly; the reader has to re-split it themselves to save the sentence. Example: *Agnes saw somebody. It was Agnes who saw Maxine.* This is the only case of a **breach** of the contract, and the only one where the reader blames the author. `→ always fix.`
 
-## The cost, measured — and why no metric sees it
-Self-paced reading, time on the target sentence:
-
-| Condition | Time |
-|---|---|
-| Direct antecedent — *Horace got some **beer** out of the car. **The beer** was warm.* | 835 ms |
-| Indirect antecedent — *Horace got some **picnic supplies** out of the car. **The beer** was warm.* | 1016 ms |
-
-**≈ 180 ms of extra cost.** A replication controlling for mere word repetition (*Horace was especially fond of beer. The beer was warm.* — the word is there, no individuated quantity is posited): 1031 vs 1168 ms, **≈ 140 ms**.
-
-Two decisive consequences:
-- **Both sequences are perfectly acceptable.** The extra cost is not a detectable fault — just a slower text. No readability formula, no grammar checker sees it. That is precisely what this grid exists to see.
-- **The trigger is not the word, it is the individuation of the referent.** A lexical repetition therefore does not guarantee cohesion.
+## Why no metric sees it
+An indirect antecedent slows the reader (*Horace got some picnic supplies out of the car. The beer was warm.*) while both sentences stay perfectly acceptable: no readability formula, no grammar checker sees it. A lexical repetition does not guarantee cohesion either: what counts is that the referent was individuated, not that the word was there.
 
 ## Derived rules
 
@@ -202,17 +191,8 @@ Two decisive consequences:
 *Symptom.* First sentence of a text or a section without an antecedent.
 *Fix.* None. This is the "addition" case: the reader creates the node. Over-explaining adds weight without gain.
 
-## GN vs W3 — the difference, plainly
-"Old before new" (W3) is a **placement heuristic** that maximizes the probability that the antecedent search succeeds. It is not the contract. Consequences:
-- You can obey W3 **and still breach** the maxim, if the element placed at the head has no antecedent, or has two.
-- You can break W3 **without breaching** the contract, when the antecedent comes from the reader's general knowledge.
-
-| | Clark & Haviland | Williams |
-|---|---|---|
-| Nature | What the reader does | What the writer must do |
-| Object | The **antecedent** in memory (text **or** world knowledge) | The **position** of the information in the sentence |
-| Scope | The whole discourse | The junction of two sentences (cohesion), the chain of subjects (coherence) |
-| Sanction | A bridge, an addition, or a breach | A sentence "that does not flow" |
+## GN vs W3
+"Old before new" (W3) is a placement heuristic, not the contract: you can obey W3 and still breach GN1 (the element placed at the head has no antecedent, or two), and break W3 without breaching it (the antecedent comes from general knowledge).
 
 ---
 
@@ -223,25 +203,8 @@ Connecting a word to the structure already built costs as a function of the **di
 
 To which a **storage** cost is added: one unit per syntactic head still expected for the sentence to be grammatical.
 
-## Why center embedding costs disproportionately
-- (1a) *The reporter disliked the editor.*
-- (1b) *The reporter [who the senator attacked] disliked the editor.* — heavy but readable
-- (1c) # *The reporter [who the senator [who John met] attacked] disliked the editor.* — **unworkable for most readers**
-
-In (1c), the single word *attacked* concentrates the cost: integration with its subject, plus co-indexation with the relative pronoun four new referents away. The difficulty does not come from the length of the sentence, it comes from the **concentration of the cost on one word**.
-
-## The decisive control
-- (2) *John met the senator [who attacked the reporter [who disliked the editor]].*
-
-**Same words, same ideas, same relations, comparable length — no difficulty.** The relatives are on the right, not embedded.
-
-This is the proof to cite against any temptation to cut: **the cost collapses through a mere change of order, with nothing removed.** No readability formula distinguishes (1c) from (2).
-
-## Subject relatives vs object relatives
-- subject: *The reporter **who sent** the photographer to the editor hoped for a good story.*
-- object: *The reporter **who the photographer sent** to the editor hoped for a good story.*
-
-Object extraction is harder on converging measures: reading time, online lexical decision, accuracy on probe questions, cerebral blood flow in the language areas; and aphasic patients answer reliably on subject relatives, not on object relatives.
+## Center embedding
+*The reporter who the senator who John met attacked disliked the editor* is unworkable; *John met the senator who attacked the reporter who disliked the editor* is easy. Same words, same relations, comparable length: **the cost collapses through a mere change of order, with nothing removed.** This is the proof to cite against any temptation to cut.
 
 ## Derived rules
 
@@ -273,53 +236,11 @@ The DLT says nothing against long sentences. It says something against **long de
 
 # The readability-formula trap
 
-The section that matters most, because it is the mistake this skill exists not to make.
+Flesch, Gunning Fog, SMOG and the like compute word length and sentence length, nothing else: no variable for word order, a connector, an antecedent or a structure. Cutting a sentence in two improves the score mechanically and destroys the connector that carried the relation: the reader has to infer what the original stated.
+- Original: *…the tree will heal its own wounds **by growing new bark over the burned part**.*
+- "Simplified": *…the tree will heal its own wounds. **It will grow new bark over the burned part.*** Better score, but the reader must now infer that the bark **is the mechanism** of the healing.
 
-## What the formulas compute
-| Formula | Inputs — **nothing else** |
-|---|---|
-| Flesch Reading Ease, Flesch-Kincaid | words per sentence, syllables per word |
-| Gunning Fog | words per sentence, % of words with ≥ 3 syllables |
-| SMOG | number of polysyllables, number of sentences |
-| Coleman-Liau, ARI | characters per word, words per sentence |
-
-Three families of variables: word length, sentence length, crossing a syllable threshold. **No formula has a variable representing word order, a connector, an antecedent, a cohesion chain, a syntactic structure, a paragraph, a heading, a list or a table.**
-
-Three verifiable consequences:
-- **Shuffling the words of a sentence does not change its score** (Stockmeyer 2009). On Flesch and Flesch-Kincaid, Joyce's *Ulysses* comes out slightly "easier" than Beatrix Potter's *The Tale of Peter Rabbit*.
-- **Two sentences with the same score, not the same difficulty** (Redish 2000): *I wave my hand.* / *I waive my rights.*
-- **Bulleted lists are penalized.** The formulas count sentences between two periods: a list without final punctuation is read as one endless sentence, while usability tests show the opposite.
-
-## The mechanism of the trap, in four steps
-1. **The score is an average of two lengths.** Cutting a sentence in two lowers `words/sentences` mechanically, without touching the content — "it is enough to add periods, no writing skill is required" (Schriver 2000).
-2. **The cut destroys the connector that carried the relation.** Davison et al. (1980), on a corpus of real adaptations: when coordinated clauses are split, **all** the conjunctions disappear. "All that remains is the weaker degree of information that one sentence precedes or follows another."
-3. **The reader then has to produce a bridging inference** — the relation becomes "inferable but not directly stated", and reconstructible "but with less certainty". This is exactly the `bridging` of Clark & Haviland described above.
-4. **The formula records the improvement, the reader absorbs the degradation.**
-
-**The canonical example** (Bruce, Rubin & Starr 1981, after Davison et al.):
-- Original: *If given a chance before another fire comes, the tree will heal its own wounds **by growing new bark over the burned part**.*
-- "Simplified" adaptation: *If given a chance before another fire comes, the tree will heal its own wounds. **It will grow new bark over the burned part.***
-- The authors' verdict: the modified text has shorter sentences, hence a better score — but the reader now has to infer that the new bark **is the mechanism** of the healing, which the original stated. "Thus, the adapted text may actually be more difficult than the original."
-
-## The experimental evidence
-- **Charrow & Charrow (1979)**, jury instructions rewritten by targeting linguistic constructions (nominalizations, passives, negations, organization): comprehension from 45% to 59%. Reported by Redish (2000): "In many cases, their revisions got better comprehension scores but **worse** readability scores. (This happened primarily because they **added words** to show the relationships among the information items.)"
-- **Duffy & Kabance (1982)**, the negative control: four versions of a text, a drop of **six grade levels** in the score, 1,169 subjects, a protocol designed to maximize the expected effect. **Three experiments out of four show no significant improvement.** The explanation (Olsen & Johnson 1989): by breaking the long sentences, the rewrites introduced new grammatical subjects and destroyed cohesion — the intended and unintended effects cancelled out.
-- **Britton & Gülgöz (1991)**: a ~1,000-word text rewritten by mechanically repairing the points where it forces an inference (argument overlap restored, known information before new information, referents made explicit). Higher free recall, higher learning per unit of time, mental representation closer to the author's intent. This is the demonstration of the reverse mechanism: **repairing cohesion lengthens the text**, hence degrades the score.
-- **Klare (1976)**, cited by Redish: of 36 studies trying to improve comprehension by improving the score, **only half succeed**, and the score had to be moved by **6.5 grade levels** on average.
-
-## What the formulas' own authors say
-Klare, Flesch and Gunning all wrote that their formulas **must not be used to revise**: they are correlations, they indicate no cause. Klare (1979): optimizing a text for its readability score is **holding a match under the thermometer to warm the room**. And: "the temptation simply to substitute an easy word for a hard one, to cut sentences in half, or to eliminate prepositional phrases even when they are needed **may produce exactly the opposite of the desired result**."
-
-ISO 24495-1:2023 takes the same position in its introduction: plain language is about **the readers' success in using the document**, rather than about mechanical measures such as readability formulas.
-
-## What the formulas legitimately do — and the usable rule
-This is not an indictment. Surface variables remain, on corpora, the best **simple** predictors of difficulty as measured by comprehension tests, and a rough ranking by level stays above chance.
-
-The defensible use is **asymmetric**, and Redish states it this way: a very bad score probably signals a real problem — it is a red flag that licenses opening the text. **A good score licenses nothing.**
-
-> **A readability formula is a sensor, never an objective function.** Any rewrite undertaken *to move the score* optimizes the index at the expense of what it indexes.
-
-Concretely, for this skill: never measure, never aim at, never cite a score as the justification of a rewrite. The justification is always a rule of this grid — `W*`, `GN*`, `G*` — and the rewritten text has every right to be longer than the original.
+Never measure, never aim at, never cite a score as the justification of a rewrite: the justification is always a rule of this grid (`W*`, `GN*`, `G*`), and the rewritten text has every right to be longer than the original.
 
 # Order of application
 
