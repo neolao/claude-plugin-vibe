@@ -29,10 +29,10 @@
 - Runtime verification is delegated to the native `run` skill; 3 failed attempts write an entry to `.vibe/escalations.md` and escalate.
 - Refactor and lint (and `vibe:release`'s pre-release checks) re-run the build command detected at baseline; a failing build blocks Commit exactly like a failing test.
 - `/vibe:feature`, `/vibe:fix`, `/vibe:backlog`, and `/vibe:auto` never end a turn with uncommitted files (`wip:` when incomplete).
-- Backlog references (`^\d+(-[\w-]+)?$`) are resolved by `workflow.md`; an item goes `in_progress` at start and to `done/` with a `chore:` commit at the end.
+- `skills/backlog/storage.md` is the one definition of where a backlog lives (files by default, or issues on the GitHub board named in the project's `CLAUDE.md`, `decisions/006`) and of every operation on an item; `backlog`, `workflow.md`, `auto`, `next-task` and `publish` name its operations in bold. With files, an item goes to `done/` with a `chore:` commit at the end.
 - `--auto` resolves every human gate by a fixed table and ends with an `AUTO-RESULT:` line — the only contract `/vibe:auto` relies on.
 - `/vibe:auto` runs one item per sub-agent, strictly sequentially, and commits `.vibe/auto-state.md` at every item boundary so a run resumes; restarts come from `/loop`.
-- `/vibe:auto` ranks eligible items by unblock count, then defects first, then lowest number; `/vibe:next-task` delegates its auto mode to `/vibe:auto --push`.
+- `/vibe:auto` ranks eligible items by unblock count, then defects first, then lowest number (on a GitHub board: the order of the board); `/vibe:next-task` delegates its auto mode to `/vibe:auto --push`.
 - Every `feature`/`fix` run reviews itself: `vibe:review` (brick) + `requirements-reviewer` → `findings-classifier` → back to the need or the implementation framing, until only low findings remain; then `claim-verifier` on the report and `rewrite` direct. No `/vibe:review` command, no `last-review.md`, no cadence hint.
 - `.vibe/glossary.md` is code-derived and self-cleaning through `_Sources:_` lines.
 - `/vibe:workspace-init` and `/vibe:next-task` work above the single-repo level; a hub repo is recognized by `.git/` + `repos.md`; cross-repo blockers are prose, never `depends_on`.

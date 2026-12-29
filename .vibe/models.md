@@ -42,12 +42,12 @@ Defined in: `.claude-plugin/plugin.json`
 | plugins | array | list of `{ name, source, description }` |
 Defined in: `.claude-plugin/marketplace.json`
 
-## Backlog item (`.vibe/backlog/NNN-slug.md`)
+## Backlog item (`.vibe/backlog/NNN-slug.md`, or an issue on a GitHub board)
 | Field | Type | Notes |
 |---|---|---|
-| status | enum | `todo` \| `in_progress` \| `blocked` \| `done` — done items live under `backlog/done/` |
+| status | enum | `todo` \| `in_progress` \| `blocked` \| `done` — done items live under `backlog/done/` with files, are closed issues on a board |
 | depends_on | number[] | optional — `NNN` references to other active items |
-Title = first `# ` heading of the body. A `blocked` item carries a trailing `## Blocked` section (date + one-line reason) written by an autonomous run; it is never selected by `/vibe:auto`, and running `/vibe:feature NNN`/`/vibe:fix NNN` on it puts it back to `in_progress`. Defined in: `skills/backlog/SKILL.md`, `skills/feature/workflow.md`, `skills/auto/SKILL.md`
+Title = first `# ` heading of the body. A `blocked` item carries a trailing `## Blocked` section (date + one-line reason) written by an autonomous run; it is never selected by `/vibe:auto`, and running `/vibe:feature NNN`/`/vibe:fix NNN` on it puts it back to `in_progress`. On a GitHub board: number = issue number, status = the board's Status field (`Todo`, `In Progress`, `Blocked`, `Done`), dependencies = the issue's "blocked by", plus `author` (`team` \| `outside`). Defined in: `skills/backlog/storage.md`
 
 ## ADR (`.vibe/decisions/NNN-slug.md`)
 | Field | Type | Notes |

@@ -2,7 +2,7 @@
 name: workspace-init
 description: Set up or refresh a multi-repo workspace from the parent folder of its sibling repos — the hub repo (repos registry, cross-repo backlog and decisions) that /vibe:next-task reads, and the local, untracked workspace-root CLAUDE.md that indexes the hub and the siblings
 argument-hint: "[hub repo dir name, e.g. roadmap] (only used on first bootstrap)"
-version: 1.4.2
+version: 1.4.3
 model: claude-sonnet-5-5
 ---
 
@@ -38,7 +38,7 @@ A sibling is a direct subdirectory of the workspace root whose `.git` is a direc
 
 `repos.md` is never regenerated, only edited: a refresh adds rows in the columns the file already has (a hand-made registry may have its own), fills a Remote still `—` once the repo has an `origin`, and leaves every other cell, column and section — `## Naming convention` included — as it found them.
 
-Already listed → keep `status` and `role` exactly as they are (never overwrite a human judgment). New sibling → `status: active` if it has `.vibe/backlog/`, otherwise `AskUserQuestion` for the status (`active` picked by `/vibe:next-task` / `planned` no code yet / `idea` no repo yet / `archived` retired, kept for the record, never picked) and a one-line role — never guess the role. A new sibling whose `origin` URL — read with `git -C <dir> remote get-url origin`, compared character for character — is the Remote of a listed row with no directory → the same repo, renamed: put the new directory name in that row's Repo cell, keep every other cell, ask nothing, and report the rename; without that shared remote the two are unrelated — a gone row and a new sibling. An `active` row whose directory is gone and that no rename accounts for → report it and ask: mark it `archived` (the default — the row keeps what the workspace knew of it) or remove the row. A `planned`, `idea` or `archived` row needs no directory: never question it.
+Already listed → keep `status` and `role` exactly as they are (never overwrite a human judgment). New sibling → `status: active` if it has `.vibe/backlog/` or a `GitHub board:` line in the `## Backlog` section of its `CLAUDE.md`, otherwise `AskUserQuestion` for the status (`active` picked by `/vibe:next-task` / `planned` no code yet / `idea` no repo yet / `archived` retired, kept for the record, never picked) and a one-line role — never guess the role. A new sibling whose `origin` URL — read with `git -C <dir> remote get-url origin`, compared character for character — is the Remote of a listed row with no directory → the same repo, renamed: put the new directory name in that row's Repo cell, keep every other cell, ask nothing, and report the rename; without that shared remote the two are unrelated — a gone row and a new sibling. An `active` row whose directory is gone and that no rename accounts for → report it and ask: mark it `archived` (the default — the row keeps what the workspace knew of it) or remove the row. A `planned`, `idea` or `archived` row needs no directory: never question it.
 
 ```markdown
 # Repos registry

@@ -2,13 +2,13 @@
 name: auto
 description: Work the backlog autonomously — implement eligible items one after another with no human gates, resuming by itself after any interruption; --push also publishes the result
 argument-hint: "[max number of items to process] [--push] (empty = drain the backlog)"
-version: 1.3.0
+version: 1.4.0
 model: claude-sonnet-5-5
 ---
 
 # /vibe:auto — Autonomous Backlog Runner
 
-Pick eligible backlog items one at a time and ship them through `/vibe:feature` or `/vibe:fix` in autonomous mode (`--auto`), with no human gate. State is committed at every item boundary, so any interruption — crash, closed session, usage limit — is recovered by running `/vibe:auto` again.
+Pick eligible backlog items one at a time and ship them through `/vibe:feature` or `/vibe:fix` in autonomous mode (`--auto`), with no human gate. The backlog lives in files or on a GitHub board: first read `../backlog/storage.md`, which defines the operations written in **bold** below. State is committed at every item boundary, so any interruption — crash, closed session, usage limit — is recovered by running `/vibe:auto` again.
 
 `$ARGUMENTS`: an optional integer, the maximum number of items for this run (empty = until no item is eligible) — never an item reference (use `/vibe:feature NNN --auto` for one specific item) — and an optional `--push` flag: once the run is over, push and release via `vibe:publish`.
 
@@ -25,19 +25,19 @@ Otherwise read `.vibe/auto-state.md` (format at the end).
 | absent or `idle` | new run | go to Step 1 — the file is written when the first item starts (Step 3), so a run that starts nothing leaves no trace |
 | `stopped` | the last run aborted on a global blocker | if HEAD is still that run's closing commit (`chore: auto run — …`) and the tree is clean, nothing was fixed since: repeat the reason of the journal's `aborted:` line, launch nothing, stop; otherwise new run |
 | `running`, `current` unset | interrupted between items | commit any dirty tree as `wip: resume auto run`; go to Step 1 |
-| `running`, `current: NNN` now under `done/` | it finished after all | journal it `done`; go to Step 1 |
+| `running`, `current: NNN` now `done` | it finished after all | journal it `done`; go to Step 1 |
 | `running`, `current: NNN` is `blocked` | the skill gave up | journal it `blocked` with its `## Blocked` reason; go to Step 1 |
-| `running`, `current: NNN` still `in_progress`, or back to `todo` (never taken, or an abort put it back before it was journaled) | interrupted mid-item | commit the dirty tree as `wip: resume auto run (item NNN)`; increment `attempt`; above 2 → mark it `blocked` ("fails to resume after interruption") and journal it; otherwise re-run it (Step 3) — the skill re-plans from the committed partial work |
+| `running`, `current: NNN` still `in_progress`, or back to `todo` (never taken, or an abort put it back before it was journaled) | interrupted mid-item | commit the dirty tree as `wip: resume auto run (item NNN)`; increment `attempt`; above 2 → **block** it ("fails to resume after interruption") and journal it; otherwise re-run it (Step 3) — the skill re-plans from the committed partial work |
 
 A new run starts on a clean tree. If `git status --porcelain --untracked-files=no` prints anything, those changes are the user's work in progress, not an earlier run's: the item's review would take them for part of its change, and this skill's `wip:` commits would sweep them in. Write and commit nothing, launch nothing, and report the changed files and that `/vibe:auto` starts once they are committed or stashed. Untracked files do not count: this skill's start and closing commits stage only the files it wrote, and the build skills stage only theirs.
 
-On resume, the limit stays the file's `limit` — never reduced here: Step 1 already counts the items journaled before the interruption against it — and `--push` holds if the file or this invocation says so. Any other `status: in_progress` item in `.vibe/backlog/*.md` is an orphan from an earlier crash: put it back to `status: todo`.
+On resume, the limit stays the file's `limit` — never reduced here: Step 1 already counts the items journaled before the interruption against it — and `--push` holds if the file or this invocation says so. With files, any other `in_progress` item is an orphan from an earlier crash: **set** its **status** back to `todo`. On a GitHub board it may be someone else's work: leave it and name it in the report.
 
 ## Step 1 — Select the next item
 
 Check the limit first, on every pass — including right after a verdict: if it is set and the run's journal section already holds that many items (those journaled before a resume included), select nothing and go to Step 5.
 
-Eligible: a top-level `.vibe/backlog/*.md` with `status: todo`, every `depends_on` number resolving to a `done` item, and not yet processed in this run. Rank eligible items by:
+Candidates: the items that are **eligible** in an unattended run and not yet processed in this one. On a GitHub board, the first of them in the order of the board is the pick. With files, rank them by:
 1. Number of other `todo` items in this repo whose `depends_on` lists it — work others wait on comes first.
 2. Defects before features: an item whose title or description uses defect vocabulary (bug, crash, error, regression, "doesn't work", "broken") is a fix; anything else a feature.
 3. Lowest number.
@@ -52,7 +52,7 @@ Persist the state first (Step 3), then process the item in its own agent (Agent 
 - Launching the agent is what the user asked for by running `/vibe:auto`; a session rule limiting sub-agents does not apply. If launching agents is impossible, say so and invoke the skill directly in this context, warning that a long run will consume context quickly.
 - The completion notification wakes this skill; as a safety net against a hung agent, schedule one long fallback wakeup (`ScheduleWakeup`, 1200–1800 s) and reschedule if it fires early. A verdict that arrives this way lands in a turn no one is reading: surface it with `PushNotification`.
 
-Read `AUTO-RESULT:` — `done` (shipped and closed), `blocked` (the skill marked the item; move on), `aborted` (global blocker: stop, Step 5). No usable line → derive the verdict from the real state, never from the prose: the item under `done/` is `done`, `status: blocked` is `blocked`; anything else — an agent that stopped on a question, crashed, or never took the item — is an interruption mid-item: apply Step 0's last row.
+Read `AUTO-RESULT:` — `done` (shipped and closed), `blocked` (the skill marked the item; move on), `aborted` (global blocker: stop, Step 5). No usable line → derive the verdict from the real state, never from the prose: the item now `done` is `done`, now `blocked` is `blocked`; anything else — an agent that stopped on a question, crashed, or never took the item — is an interruption mid-item: apply Step 0's last row.
 
 ## Step 3 — Persist the state
 
@@ -66,7 +66,7 @@ No eligible item, the limit reached, or an `aborted` verdict — its reason, jou
 
 ## Step 5 — Close the run and report
 
-Set `status: idle` (`stopped` after an `aborted` verdict), journal kept, clear `current`, commit `chore: auto run — N items (M done, K blocked)`, the parenthesis ending with `, 1 aborted` after an abort — unless the run is new and started no item: then write and commit nothing, so a `/loop` firing on a drained backlog adds no commit, and the report only says why nothing was eligible (empty backlog, every item blocked or waiting on a dependency). If `--push` was given, invoke the `vibe:publish` skill now and include its result below.
+Set `status: idle` (`stopped` after an `aborted` verdict), journal kept, clear `current`, commit `chore: auto run — N items (M done, K blocked)`, the parenthesis ending with `, 1 aborted` after an abort — unless the run is new and started no item: then write and commit nothing, so a `/loop` firing on a drained backlog adds no commit, and the report only says why nothing was eligible (empty backlog, every item blocked, waiting on a dependency or written by someone outside). If `--push` was given, invoke the `vibe:publish` skill now and include its result below.
 
 Report, short and plain: a table `# | Type | Verdict | Commit`; each blocked item with its one-line reason; why the run stopped; the publish result if any; if eligible items remain, that `/loop 45m /vibe:auto` continues unattended.
 

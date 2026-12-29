@@ -21,9 +21,9 @@ An append-only record of an architectural decision made during a feature/fix, st
 _Sources: `skills/feature/SKILL.md`, `skills/sync/SKILL.md`_
 
 ## Backlog item
-A queued unit of future work stored as `.vibe/backlog/NNN-slug.md` (`status`: todo → in_progress → done), created and committed on the spot by `/vibe:backlog`, picked up by number by `/vibe:feature` or `/vibe:fix`, and moved to `backlog/done/` once the change ships.
+A queued unit of future work (`status`: todo → in_progress → done), created on the spot by `/vibe:backlog`, picked up by number by `/vibe:feature` or `/vibe:fix`, and closed once the change ships. Stored as `.vibe/backlog/NNN-slug.md`, or as a GitHub issue when the project's `CLAUDE.md` names a GitHub board.
 **Do not confuse with:** ADR (decision record) — a record of a choice already made, not of work still to do
-_Sources: `skills/backlog/SKILL.md`, `skills/feature/workflow.md`_
+_Sources: `skills/backlog/SKILL.md`, `skills/backlog/storage.md`, `skills/feature/workflow.md`_
 
 ## Review agent
 A specialized sub-agent auditing exactly one quality dimension during the internal review of a feature or fix; the set active for a project is recorded in its `CLAUDE.md` and re-checked against the project's real state at every run — deliberate opt-outs are never overridden, and every check belongs to exactly one agent so the same issue is never reported twice.
@@ -49,8 +49,8 @@ A Git repo with no application code, dedicated to cross-repo planning across a w
 _Sources: `skills/workspace-init/SKILL.md`, `skills/next-task/SKILL.md`_
 
 ## Cross-repo blocker
-A dependency between backlog items in different repos, expressed as free prose in `## Notes`/`## Description` or a repo's `CLAUDE.md` — never as structured data, since `depends_on` only ever references items in the same repo by design. `/vibe:next-task` reads and resolves this prose, distinguishing a reference to another item reaching `status: done` from a reference to that repo actually publishing a tagged release (the latter confirmed against the Git remote, not assumed from a status).
-**Do not confuse with:** `depends_on` — the structured, same-repo-only dependency field on a Backlog item
+A dependency between backlog items in different repos, expressed as free prose in `## Notes`/`## Description` or a repo's `CLAUDE.md` — never as structured data, since `depends_on` in a file only references items of the same repo (on a GitHub board, an issue can also wait on another repo's issue). `/vibe:next-task` reads and resolves this prose, distinguishing a reference to another item reaching `status: done` from a reference to that repo actually publishing a tagged release (the latter confirmed against the Git remote, not assumed from a status).
+**Do not confuse with:** `depends_on` — the structured dependency field on a Backlog item, same-repo-only with files
 _Sources: `skills/next-task/SKILL.md`_
 
 ## Tautological test

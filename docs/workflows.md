@@ -77,18 +77,40 @@ In the build workflow it runs twice: `mode: need` (what to solve, for whom, unde
 
 ## Backlog item lifecycle
 
-Items live in `.vibe/backlog/NNN-slug.md` (shape in `.vibe/models.md`), created and committed on the spot by `/vibe:backlog`. A single-item description that's too vague to derive falsifiable acceptance criteria from (a bare slogan, no actor/action/outcome) triggers `vibe:clarify` first — its synthesis replaces the original description for the rest of the run instead of Step 5 inventing criteria from thin air:
+Items live in `.vibe/backlog/NNN-slug.md` by default (shape in `.vibe/models.md`), created and committed on the spot by `/vibe:backlog`, or in GitHub issues (see [below](#backlog-on-a-github-board)). A single-item description that's too vague to derive falsifiable acceptance criteria from (a bare slogan, no actor/action/outcome) triggers `vibe:clarify` first — its synthesis replaces the original description for the rest of the run instead of Step 5 inventing criteria from thin air:
 
 ```mermaid
 stateDiagram-v2
     [*] --> todo: /vibe:backlog "idea" (single or batch)
     todo --> in_progress: picked up by /vibe:feature NNN or /vibe:fix NNN
-    in_progress --> done: moved to backlog/done/ by a chore commit after the main commit
+    in_progress --> done: closed after the main commit (moved to backlog/done/, or issue closed)
     in_progress --> blocked: dead end during an autonomous run (--auto)
     blocked --> in_progress: /vibe:feature NNN or /vibe:fix NNN run again
     todo --> [*]: /vibe:backlog remove NNN (confirmation required)
     done --> [*]
 ```
+
+### Backlog on a GitHub board
+
+A project whose `CLAUDE.md` names a GitHub Projects board keeps its items as issues of the repo, placed on that board. The states above stay the same; they are the board's **Status** field. The diagram shows who reads and writes what: every command goes through one definition, which picks the storage.
+
+```mermaid
+flowchart LR
+    C["/vibe:backlog, feature, fix,<br/>auto, next-task"] --> S["skills/backlog/storage.md<br/>which storage, which operation"]
+    M["CLAUDE.md of the project<br/>GitHub board: URL"] -. read by .-> S
+    S -- "no board (default)" --> F[".vibe/backlog/*.md"]
+    S -- board --> G["scripts/github-backlog.sh"]
+    G --> I["Issues: title, text, dependencies"]
+    G --> B["Board: order, status"]
+    U["Product Owner, from any device"] --> B
+```
+
+What changes with a board:
+- The order of the board decides what `/vibe:auto` and `/vibe:next-task` take next.
+- An issue that is not on the board is not in the backlog: reports from outside wait there until the Product Owner places them.
+- An unattended run never takes an issue written by someone outside the project, since its text would steer the code.
+- Closing an item closes its issue; nothing is written in the repo.
+- If GitHub does not answer, the command stops and says so. It never falls back to files.
 
 ## Autonomous run (`/vibe:auto`)
 
@@ -96,13 +118,13 @@ stateDiagram-v2
 
 In `--auto` mode, each human gate has a fixed automatic resolution (one table in `skills/feature/workflow.md`, shared by both skills): ambiguities are decided and recorded as assumptions, the plan is self-approved, a duplicate or an unmet dependency sets the item to `blocked`, a broken build aborts the whole run, an action the approved plan does not cover is dropped and listed under **Skipped** (interactively, the skill asks whether to widen the plan — the scope-drift gate checks every unplanned file, dependency, refactor or change of approach against the plan), and a conflict between two plan requirements is settled by their `vibe:clarify` priority (`🔒 MUST` > `⚖️ SHOULD` > `✨ NICE`) or, at equal priority, by the reading closest to the brief.
 
-Picking the next item is a ranking, not a raw lowest-number scan: among eligible items (`todo`, `depends_on` satisfied, not yet processed this run), the item other same-repo `todo` items depend on the most wins first; a tie goes to a fix over a feature (same defect-vocabulary classification `/vibe:auto` records in the journal); the lowest number is only the final tie-break. The winning item's classification is already known from that ranking, so Step 2 (feature vs. fix) doesn't reclassify it.
+On a GitHub board, the next item is the first eligible one in the order of the board. With files, picking it is a ranking, not a raw lowest-number scan: among eligible items (`todo`, `depends_on` satisfied, not yet processed this run), the item other same-repo `todo` items depend on the most wins first; a tie goes to a fix over a feature (same defect-vocabulary classification `/vibe:auto` records in the journal); the lowest number is only the final tie-break. The winning item's classification is already known from that ranking, so Step 2 (feature vs. fix) doesn't reclassify it.
 
 ```mermaid
 flowchart LR
     start(["/vibe:auto [limit]"]) --> resume{".vibe/auto-state.md<br/>status: running ?"}
     resume -- yes --> recover["wip: commit dirty tree<br/>re-run current item (attempt ≤ 2)"] --> pick
-    resume -- no --> pick["Rank eligible items:<br/>unblock-count → fix-over-feature → lowest number"]
+    resume -- no --> pick["Rank eligible items:<br/>unblock-count → fix-over-feature → lowest number<br/>(on a board: its order)"]
     pick --> state["Write + commit state<br/>(item boundary)"] --> agent["Sub-agent → /vibe:feature|fix NNN --auto"]
     agent --> verdict{"AUTO-RESULT"}
     verdict -- done --> pick
@@ -161,9 +183,9 @@ Each return is a round: the task list is rebuilt through `vibe:tasks`' "Going ba
 flowchart TD
     A["/vibe:next-task [NNN | auto [N]]"] --> B{"Hub repo detected?<br/>(workspace-root CLAUDE.md pointer,<br/>or a sibling with .git/+repos.md)"}
     B -- yes --> C["Workspace scope: candidates from<br/>every 'active' repo in repos.md"]
-    B -- "no, but cwd has .vibe/backlog/" --> D["Mono-repo scope: candidates<br/>from the current repo only"]
+    B -- "no, but cwd has a backlog" --> D["Mono-repo scope: candidates<br/>from the current repo only"]
     C --> E["Resolve cross-repo blockers/priority<br/>(free prose, not depends_on) + score"]
-    D --> F["Pick lowest eligible item"]
+    D --> F["Pick in this repo<br/>(ranking, or order of the board)"]
     E --> G["Present pick + confirm<br/>(skipped in auto mode)"]
     F --> G
     G --> H1["Normal/forced: /vibe:feature|fix NNN"]
@@ -185,6 +207,6 @@ If the release is blocked by a *pre-existing* test failure rather than a dirty t
 
 A push succeeding is not the finish line: the CI node above checks the actual GitHub Actions run(s) the push triggered, when the repo has one to observe (`gh` authenticated, a `github.com` remote, a workflow file) — otherwise it is skipped silently, same posture as the `gh release create` step. A run that concludes failed or cancelled becomes a first-class blocker (workflow name, run URL, extracted reason); both `/vibe:auto --push` and `/vibe:next-task` lead their whole report with it and drop the usual "`/loop` continues unattended" suggestion, so an unattended run doesn't ship more items on top of a broken deploy before a human looks.
 
-`/vibe:workspace-init` (`skills/workspace-init/SKILL.md`) sets up what `next-task` relies on for workspace scope: it writes/refreshes the hub repo's `repos.md` registry (never guessing a new sibling's status/role — asked when a `.vibe/backlog/` isn't there to infer `active` from) and the workspace-root `CLAUDE.md`, then commits inside the hub repo only — it never pushes, unlike `next-task`. The very first bootstrap (no hub repo found yet) also triggers `vibe:clarify` to interview why these repos are being grouped together — a refresh of an already-existing hub never re-triggers it — and its synthesis, if any, becomes a short "why this workspace exists" paragraph in the hub repo's `CLAUDE.md`.
+`/vibe:workspace-init` (`skills/workspace-init/SKILL.md`) sets up what `next-task` relies on for workspace scope: it writes/refreshes the hub repo's `repos.md` registry (never guessing a new sibling's status/role — asked when there is no backlog, files or board, to infer `active` from) and the workspace-root `CLAUDE.md`, then commits inside the hub repo only — it never pushes, unlike `next-task`. The very first bootstrap (no hub repo found yet) also triggers `vibe:clarify` to interview why these repos are being grouped together — a refresh of an already-existing hub never re-triggers it — and its synthesis, if any, becomes a short "why this workspace exists" paragraph in the hub repo's `CLAUDE.md`.
 
 A cross-repo blocker distinguishes two different waits, both read from prose rather than any structured field: waiting on another repo's backlog item reaching `status: done`, versus waiting on that repo actually publishing a tagged release — the latter is only confirmed once `next-task`'s own push/release step lands a matching Git tag on the remote, checked again after every run (Step 8) to report any repo this just unblocked.

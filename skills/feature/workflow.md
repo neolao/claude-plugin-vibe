@@ -36,7 +36,7 @@ There is no one to answer a question: every gate resolves itself and the run end
 | Scope drift | ask "widen the plan to cover this, or drop it and stay in scope?" | stay in scope, record the dropped action in the report's **Skipped** line |
 | Conflict between two plan requirements | different priorities → the higher wins silently and the arbitration is reported; same priority → ask which prevails | pick the reading closest to the brief, record it as an assumption |
 
-When a gate ends the run early on a backlog item: verdict `blocked` → set `status: blocked` in its frontmatter and append a `## Blocked` section (`YYYY-MM-DD` + the one-line reason); verdict `aborted` → the item is fine, put it back to `status: todo`. Then commit (standing rule).
+When a gate ends the run early on a backlog item: verdict `blocked` → **block** it with the one-line reason; verdict `aborted` → the item is fine, **set** its **status** back to `todo`. Then commit (standing rule).
 
 The final report ends with exactly one of these lines, nothing after it — the usage report's two closing lines come **before** it:
 
@@ -68,14 +68,14 @@ Before the first step, invoke the `vibe:usage-report` skill with `init <entry> <
 
 ## Backlog resolution
 
-If the **entire** `$ARGUMENTS` matches `^\d+(-[\w-]+)?$` (`3`, `003`, `003-oauth`), it is a backlog reference:
+If the **entire** `$ARGUMENTS` matches `^#?\d+(-[\w-]+)?$` (`3`, `003`, `#12`, `003-oauth`), it is a backlog reference. The project's backlog lives in files or on a GitHub board: read `skills/backlog/storage.md` (the `backlog` skill's directory, beside this one), which defines the operations written in **bold** here and in the steps below.
 
 First, if the repo root holds a `repos.md` (a hub repo): stop and report "This is a hub repo: its backlog items are Product Owner decisions about the workspace, not implementable work. Run `/vibe:next-task` to pick work in a sibling repo." — in `--auto`, verdict `aborted — hub repo items are not implementable`; the item is left untouched.
 
-1. Zero-pad the number to 3 digits and find `.vibe/backlog/NNN-*.md`. If absent: stop and report "No backlog item `NNN` found in `.vibe/backlog/`. Run `/vibe:backlog` to list existing items."
+1. **Read** the item. If absent: stop and report "No backlog item `NNN` found in [`.vibe/backlog/`, or the board's URL]. Run `/vibe:backlog` to list existing items.", with the script's reason on a board. An item whose `author` is `outside`: in `--auto`, verdict `aborted — item written by someone outside the project`, the item left untouched; otherwise say so when presenting the plan.
 2. The brief is the item's title (first `# ` heading), `## Description`, and `## Acceptance Criteria`.
-3. If the frontmatter has `depends_on`, read each dependency's `status` (top level or `done/`). Unless all are `done`: list the blocking items (number, title, status) and ask "Some dependencies are not finished yet. Do you want to continue anyway?" — proceed only on explicit confirmation.
-4. Set `status: in_progress` (from `todo` or `blocked` — a blocked item is back in play; its `## Blocked` section stays as history). Keep the file path for the Commit step.
+3. If the item depends on others, check that each is `done`. Unless all are: list the blocking items (number, title, status) and ask "Some dependencies are not finished yet. Do you want to continue anyway?" — proceed only on explicit confirmation.
+4. **Set** its **status** to `in_progress` (from `todo` or `blocked` — a blocked item is back in play; its `## Blocked` section stays as history). Keep its number and its path for the next steps.
 
 Otherwise `$ARGUMENTS` is the free-form brief.
 
@@ -195,7 +195,7 @@ If `.vibe/` exists: invoke the `vibe:sync` skill — it detects changed files vi
 
 Stage only the files this run wrote, edited or removed (never `.env` or secrets) — never the rest of a dirty tree, which is the user's work in progress — and commit `<prefix> [changelog entry text, written for a developer]`.
 
-If the brief came from a backlog item: `git mv .vibe/backlog/NNN-slug.md .vibe/backlog/done/NNN-slug.md` (create `done/` if needed), set `status: done`, and make a second commit `chore: close backlog item NNN`. Nothing changes the code after this step: Final checks ran before it.
+If the brief came from a backlog item: **close** it — with files, in a second commit `chore: close backlog item NNN`; with a GitHub board, no second commit, and the first one ends its body with `Fixes #NNN`. Nothing changes the code after this step: Final checks ran before it.
 
 ## Report
 

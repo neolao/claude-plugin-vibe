@@ -14,7 +14,7 @@ A Claude Code plugin for **vibe coding**: the human stays Product Owner only —
 - The report of every feature and fix is checked before you read it: each claim is verified against the commands actually run, then the text is made readable without losing a fact
 - The project's real build is checked again right before shipping and right before cutting a release, not just once at the start, so a build that stops compiling never slips through
 - Work is always committed before a turn ends, even on interruption
-- A backlog of numbered items, committed as they are added, singly or in bulk; a request bundling several capabilities is split into separate items; any item is implemented by number
+- A backlog of numbered items, in the project's files by default or in GitHub issues ordered by a GitHub board you can sort from your phone, recorded as they are added, singly or in bulk; a request bundling several capabilities is split into separate items; any item is implemented by number
 - Every settled decision carries a priority (must / should / nice) that arbitrates conflicts during implementation, and work stops to ask before stepping outside the approved plan
 - An end-of-task debrief that becomes project memory, and corrections stated in general terms turned into global rules
 - An autonomous mode that works the backlog with no question or approval step, one item at a time in isolation, resuming exactly where it stopped after any interruption; dead ends are set aside with their reason; `--push` also publishes the result
@@ -100,6 +100,15 @@ Each command is a Claude Code slash command, with natural-language arguments whe
 ```
 
 - `/vibe:backlog` with no argument lists pending items. `remove NNN` deletes an active item after confirmation. A description too thin to act on triggers a round-by-round interview first; so does a vague project idea in `/vibe:init` or a first `/vibe:workspace-init`.
+- To keep the backlog on a GitHub Projects board instead of files, add this section to the project's `CLAUDE.md` with the address of your board:
+
+  ```markdown
+  ## Backlog <!-- keep -->
+
+  GitHub board: https://github.com/orgs/<owner>/projects/<number>
+  ```
+
+  Items are then issues of the project, public if the project is. You sort them on the board, and `/vibe:auto` and `/vibe:next-task` follow that order. It needs the GitHub CLI, allowed to use boards: `gh auth refresh -s project`.
 - `/vibe:feature` and `/vibe:fix` take a description or a backlog number; the item is closed automatically once shipped. Each run frames what is needed, then how to build it, asking you only what no source answers; builds test-first; reviews its own change and goes back to the drawing board until only minor points remain; checks its report before you read it. You see the plan, the questions, and the result — never a finding.
 - `/vibe:auto` works the backlog with no approval step: with no argument until nothing is eligible, with a number for that many items. Run it again after an interruption to resume. `--push` publishes at the end. Pair it with `/loop 45m /vibe:auto` to keep going unattended, or `/loop 30m /vibe:auto 1` to space items apart.
 - `/vibe:audit` reviews the whole codebase (or a path) with the active review agents, reports the classified findings, then creates backlog items for the ones you pick; it fixes nothing. `/vibe:init` offers it on a project that already has code.
@@ -114,7 +123,7 @@ Each command is a Claude Code slash command, with natural-language arguments whe
 | Command | Purpose |
 |---|---|
 | `/vibe:init` | Initialize or regenerate the project's `CLAUDE.md` and `README.md` for vibe coding |
-| `/vibe:backlog` | List, add, or remove feature backlog items (`.vibe/backlog/`) |
+| `/vibe:backlog` | List, add, or remove feature backlog items (`.vibe/backlog/`, or a GitHub board) |
 | `/vibe:audit` | Audit the existing codebase — classified findings, then backlog items for the ones you pick |
 | `/vibe:challenge` | Devil's advocate on a settled structuring decision — one adversarial pass, every objection reported |
 | `/vibe:consult` | Ask one of the plugin's experts a precise question (architecture by default) |

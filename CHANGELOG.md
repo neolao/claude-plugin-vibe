@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The backlog can live on a GitHub Projects board instead of files: name the board in the project's `CLAUDE.md`, and every command works with its issues, in the order you give them on the board. Files stay the default. An issue written by someone outside the project is never picked by an unattended run.
+
 ### Changed
 
 - The color-coded agent-panel rows work again: they are now drawn by a mod, as Claude Code 2.1.323 removed the `subagentStatusLine` setting the plugin used.

@@ -1,12 +1,12 @@
 # Module: skills
 
 **Role:** Slash-command definitions (`/vibe:*`) that drive the vibe-coding workflow — each is an instruction set read by Claude Code when the command is invoked. Shared steps live in one file per concern, read at invocation, never copied.
-**Files:** `skills/*/SKILL.md` (one directory per skill), `skills/feature/workflow.md` (shared by `feature` and `fix`), `skills/*/references/*.md` (grids and rule sets read at invocation), `skills/tasks/scripts/tasks.sh` (the task-file script of the `tasks` fallback), `skills/usage-report/scripts/usage-report.sh` (the counters and writer of `report`)
+**Files:** `skills/*/SKILL.md` (one directory per skill), `skills/feature/workflow.md` (shared by `feature` and `fix`), `skills/*/references/*.md` (grids and rule sets read at invocation), `skills/tasks/scripts/tasks.sh` (the task-file script of the `tasks` fallback), `skills/usage-report/scripts/usage-report.sh` (the counters and writer of `report`), `skills/backlog/storage.md` and `skills/backlog/scripts/github-backlog.sh` (where a backlog lives, and its GitHub board)
 **Exports:**
 - `/vibe:init` (`skills/init/SKILL.md`) — sets up `CLAUDE.md` for vibe coding.
   - Asks once for the project's language; creates `README.md` via `vibe:docs`.
-- `/vibe:backlog` (`skills/backlog/SKILL.md`) — lists, adds (single or batch), or removes backlog items.
-  - `remove NNN` needs confirmation; done items can't be removed. Commits its own changes.
+- `/vibe:backlog` (`skills/backlog/SKILL.md`) — lists, adds (single or batch), or removes backlog items; `storage.md` beside it defines where items live and every operation on them, `scripts/github-backlog.sh` does them on a GitHub board.
+  - `remove NNN` needs confirmation; done items can't be removed. Commits its own changes (nothing to commit on a board).
 - `vibe:clarify` (`skills/clarify/SKILL.md`) — internal: round-by-round interview ending with a `CLARIFY-RESULT:` line parsed by `backlog`, `init`, `workspace-init`; `mode: need` / `mode: implementation` for the build workflow, each with its own sources read before asking, sourced self-answers (`(source: …)`), `partial — spike: <question>` when an answer must be searched or tried.
   - Every settled decision carries a priority (`🔒 MUST` / `⚖️ SHOULD` / `✨ NICE`, asked, never defaulted); the tree persists in `<scratchpad>/clarify-tree.md`; a contradicting answer reopens a settled decision.
 - `/vibe:audit` (`skills/audit/SKILL.md`) — audits the whole codebase or a path: `vibe:review` → `findings-classifier` → report by level → backlog items grouped by cause, after the user picks; fixes nothing; closes with `🔎 Audit — …`. Offered by `init` on a project that already had code.
@@ -16,7 +16,7 @@
 - `/vibe:fix` (`skills/fix/SKILL.md`) — fixes a bug with TDD, reproducing it first; free-form report or backlog `NNN`.
   - Both read `skills/feature/workflow.md`: commit rule, `--auto` gates and verdict (framing rounds, spikes, classifier doubts, scope drift, requirement conflicts), escalation log, usage report (`vibe:usage-report`), backlog resolution, baseline, need framing (`vibe:clarify mode: need`), expert consultation (`expert-architecture` on a real design choice), implementation framing (`mode: implementation`), plan, scope drift check, task list, red/green/runtime/refactor (re-runs the baseline's build command too, blocking Commit exactly like a failing test), internal review (`vibe:review` + `requirements-reviewer` → `findings-classifier` → back to a framing or on), CHANGELOG, docs, sync, commit, final checks (`claim-verifier`, `rewrite` direct), report, `vibe:usage-report write`, `debrief`.
 - `/vibe:auto` (`skills/auto/SKILL.md`) — drains the backlog with no human gates.
-  - Ranks by unblock count, then fix over feature, then lowest number; one sub-agent per item, sequential.
+  - Ranks by unblock count, then fix over feature, then lowest number (on a board: its order); one sub-agent per item, sequential.
   - Commits `.vibe/auto-state.md` at every boundary; `--push` invokes `vibe:publish` at the end.
 - `vibe:review` (`skills/review/SKILL.md`) — internal brick: runs the active review agents in parallel on a scope (`internal <changed files>`) and returns their raw findings under `## REVIEW agents` / `## REVIEW flipped rows` / `## REVIEW findings`; no merge, no fix, no commit.
   - Owns the finding contract injected into every agent prompt; re-checks the `CLAUDE.md` agent table each run and lists the flipped rows (the caller commits).

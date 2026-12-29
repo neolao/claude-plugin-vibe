@@ -2,7 +2,7 @@
 
 # Architecture
 
-This plugin has **no runtime of its own**: it is a set of Markdown instruction files (skills and agents) consumed directly by Claude Code, plus two POSIX shell scripts, one TypeScript mod module and two JSON manifests. There is no build step, no package manifest, no test framework — deliberately (see `docs/development.md`).
+This plugin has **no runtime of its own**: it is a set of Markdown instruction files (skills and agents) consumed directly by Claude Code, plus three POSIX shell scripts, one TypeScript mod module and two JSON manifests. There is no build step, no package manifest, no test framework — deliberately (see `docs/development.md`).
 
 ## Repository layout
 
@@ -19,6 +19,8 @@ claude-plugin-vibe/
 ├── skills/*/references/   # grids and rule sets a skill reads at invocation
 ├── skills/tasks/scripts/tasks.sh   # task-file fallback of vibe:tasks (POSIX sh + awk, tested by evals/tasks-script-test.sh)
 ├── skills/usage-report/scripts/usage-report.sh # counters and writer of vibe:usage-report (POSIX sh + awk, tested by evals/usage-report-script-test.sh)
+├── skills/backlog/storage.md    # where a backlog lives and every operation on an item, read by the skills that touch one
+├── skills/backlog/scripts/github-backlog.sh # a backlog kept on a GitHub board (POSIX sh + awk + gh, tested by evals/github-backlog-script-test.sh)
 ├── hooks/hooks.json       # names the mod module below
 ├── hooks/agent-row.ts     # mod: draws each agent-panel row
 └── docs/                  # this developer documentation + the GitHub Pages site
@@ -55,7 +57,7 @@ Four skills run outside the feature/fix pipeline and share one shape: a single p
 Two skills extend the plugin above the single-repo level, for a project split across several sibling Git repo checkouts under one parent folder (a **workspace root**, never itself a Git repo):
 
 - `workspace-init` bootstraps or refreshes a **hub repo** — a Git repo with no application code, recognized structurally (any directory with `.git/` and a `repos.md` at its root) rather than by a fixed name — holding the `repos.md` registry of sibling repos and a workspace-scoped `.vibe/backlog/`+`.vibe/decisions/`. It also writes a local, never-committed `CLAUDE.md` at the workspace root pointing at the hub repo, read back by both skills on later runs instead of re-scanning.
-- `next-task` reads that registry to pick the next eligible backlog item across every `active` sibling repo, hands it to `feature`/`fix` (with `--auto` in auto mode, never through `auto`) in the right repo, then pushes and — if the changelog warrants it — releases through the internal `publish` skill. Cross-repo blockers are never structured data (`depends_on` only ever references the same repo, by design): they live in free prose read by this skill, the same way any other skill's `## Notes` is interpreted rather than parsed as a schema. With no workspace detected but a `.vibe/backlog/` in the current directory, it falls back to picking within that one repo — still pushing/releasing afterward, which is what distinguishes it from `auto` even at that scope.
+- `next-task` reads that registry to pick the next eligible backlog item across every `active` sibling repo, hands it to `feature`/`fix` (with `--auto` in auto mode, never through `auto`) in the right repo, then pushes and — if the changelog warrants it — releases through the internal `publish` skill. With files, cross-repo blockers are never structured data (`depends_on` only references the same repo; an issue on a GitHub board can also wait on another repo's issue): they live in free prose read by this skill, the same way any other skill's `## Notes` is interpreted rather than parsed as a schema. With no workspace detected but a backlog (files or a GitHub board) in the current directory, it falls back to picking within that one repo — still pushing/releasing afterward, which is what distinguishes it from `auto` even at that scope.
 
 ## Review agents (`agents/`)
 

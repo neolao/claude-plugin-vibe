@@ -2,7 +2,7 @@
 name: audit
 description: Audit an existing codebase — runs the active review agents on the whole repo (or a path), has the findings classified, reports them by level, then turns the ones you pick into backlog items; fixes nothing. For taking over a project or a periodic health check
 argument-hint: "[optional: a path to restrict the audit; empty audits the whole codebase]"
-version: 1.5.0
+version: 1.5.1
 model: claude-sonnet-5-5
 ---
 
@@ -42,7 +42,7 @@ Before showing it, invoke `vibe:rewrite` with `mode: direct` on its first line, 
 
 Propose backlog items for the high and medium findings, **grouped by cause** — several findings with one fix are one item. Low findings never become items. No high or medium finding kept: say that nothing is worth an item and go to Step 6. The user picks which to create, and can edit titles.
 
-Nothing picked: write nothing. Otherwise invoke `vibe:backlog` with one line per picked item: its title as the user left it, then the cause, the `path:line` of every finding it groups and the fix direction. `vibe:backlog` builds each item from its line alone (it numbers, writes and commits them): a line that carries only a title gives an item that no longer says where the defect is.
+Nothing picked: write nothing. Otherwise invoke `vibe:backlog` with one line per picked item: its title as the user left it, then the cause, the `path:line` of every finding it groups and the fix direction. `vibe:backlog` builds each item from its line alone (it numbers and records them): a line that carries only a title gives an item that no longer says where the defect is.
 
 ## Step 6 — Close
 

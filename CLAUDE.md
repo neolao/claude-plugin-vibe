@@ -7,7 +7,7 @@
 
 `claude-plugin-vibe` is a **Claude Code plugin**: it is not an application with its own runtime, but a set of Markdown definitions (skills and agents) that support the "vibe coding" methodology — the human stays Product Owner (describes the need and evaluates the result), Claude writes, tests, reviews and delivers the code of the *other* projects on which this plugin is installed.
 
-**Stack:** none — no language manifest (`package.json`, `pyproject.toml`, etc.). The content is Markdown (skills, agents) + two shell scripts (`skills/tasks/scripts/tasks.sh` for the task-file fallback of `vibe:tasks`, `skills/usage-report/scripts/usage-report.sh` for the counters of `vibe:usage-report`) + one mod module (`hooks/agent-row.ts`, TypeScript, draws the agent-panel rows) + JSON manifests (`plugin.json`, `marketplace.json`, `hooks/hooks.json`).
+**Stack:** none — no language manifest (`package.json`, `pyproject.toml`, etc.). The content is Markdown (skills, agents) + three shell scripts (`skills/tasks/scripts/tasks.sh` for the task-file fallback of `vibe:tasks`, `skills/usage-report/scripts/usage-report.sh` for the counters of `vibe:usage-report`, `skills/backlog/scripts/github-backlog.sh` for a backlog kept on a GitHub board) + one mod module (`hooks/agent-row.ts`, TypeScript, draws the agent-panel rows) + JSON manifests (`plugin.json`, `marketplace.json`, `hooks/hooks.json`).
 **Type:** Claude Code plugin (meta-tooling), not an executable application.
 
 <!-- The import below loads the compact map of the repo into every session. Maintained by /vibe:sync. -->
@@ -115,13 +115,15 @@ Up one notch = next line; down = previous line. The order is model then effort: 
 - Do not leave an orphan skill/agent file or obsolete content after a rename/deletion
 - Keep the README as an up-to-date index of the skills and of `docs/` (see `/vibe:docs`)
 - Do not add an application stack (Node, Python, etc.) to this repo without an explicit request — this is not that kind of project
-  - Exception: `evals/` contains everything the evaluations need and can therefore host scripts (Python, Bash…) — fixtures, scaffolds, tools like `evals/tokens.py`, and the unit tests of the task-file and report scripts (`sh evals/tasks-script-test.sh`, `sh evals/usage-report-script-test.sh`, `evals/tasks-script-linux.sh` for both under mawk/gawk/BusyBox in Docker). They do not constitute an application stack of the plugin.
+  - Exception: `evals/` contains everything the evaluations need and can therefore host scripts (Python, Bash…) — fixtures, scaffolds, tools like `evals/tokens.py`, and the unit tests of the task-file and report scripts (`sh evals/tasks-script-test.sh`, `sh evals/usage-report-script-test.sh`, `sh evals/github-backlog-script-test.sh`, `evals/tasks-script-linux.sh` for all three under mawk/gawk/BusyBox in Docker). They do not constitute an application stack of the plugin.
 
 ## Task-file script <!-- keep -->
 
 `skills/tasks/scripts/tasks.sh` is the fallback of `vibe:tasks` when the native task system is absent: a POSIX `sh` + `awk` script (BWK awk on macOS, mawk, gawk, BusyBox) keeping `tasks.tsv` with the native model (ids never reused, `pending`/`in_progress`/`completed`/`deleted`, `blockedBy`, `owner`) and refusing what the rules forbid (two `in_progress`, `pending → completed`, open dependency). `drop-pending` deletes every `pending` task at once when a caller loops back to an earlier step (the skill's "Going back" section). It locks with an atomic `mkdir` (`flock` does not exist on macOS), writes through a temp file + `mv`, passes values to awk via the environment (`awk -v` would interpret backslashes). The spec is `skills/tasks/references/model.md`; run `sh evals/tasks-script-test.sh` after any change to the script.
 
-`skills/usage-report/scripts/usage-report.sh` follows the same constraints (POSIX `sh` + `awk`, temp file + `mv`) for the counters of `vibe:usage-report`: `init <entry> <model> <yes|no>`, `incr <key> [n]`, `brick <name>`, `show`, `write <project root>`. The allowed entries and counter keys are the two lists at the top of the script and nowhere else: an unknown one is refused so every report stays comparable. `write` creates `.vibe/usage-reports/` in the project with a `.gitignore` of `*`: a report never enters the project's history. Run `sh evals/usage-report-script-test.sh` after any change; `evals/tasks-script-linux.sh` runs both test files under mawk, gawk and BusyBox.
+`skills/usage-report/scripts/usage-report.sh` follows the same constraints (POSIX `sh` + `awk`, temp file + `mv`) for the counters of `vibe:usage-report`: `init <entry> <model> <yes|no>`, `incr <key> [n]`, `brick <name>`, `show`, `write <project root>`. The allowed entries and counter keys are the two lists at the top of the script and nowhere else: an unknown one is refused so every report stays comparable. `write` creates `.vibe/usage-reports/` in the project with a `.gitignore` of `*`: a report never enters the project's history. Run `sh evals/usage-report-script-test.sh` after any change; `evals/tasks-script-linux.sh` runs the three script test files under mawk, gawk and BusyBox.
+
+`skills/backlog/scripts/github-backlog.sh` is every access to a backlog kept in GitHub issues on a Projects board (`skills/backlog/storage.md` says when it is used, ADR 006): POSIX `sh` + `awk` + `gh`, whose built-in jq reads the answers. An issue's place is read from the board, never from the issue: GitHub leaves the boards of another owner out of `projectItems`. Run `sh evals/github-backlog-script-test.sh` after any change (a fake `gh`, no network); a changed query also needs a try on a real board.
 
 ## Review agents
 
@@ -145,7 +147,7 @@ Review agents active on this project (run by the internal review of every featur
 | `vibe:review-web-security` | ❌ | no exposed HTTP surface (neither static nor dynamic mode) |
 | `vibe:review-correctness` | ✅ | logic of the shell scripts and of the step sequences in the skills |
 | `vibe:review-comments` | ✅ | comments in the shell scripts and the Markdown definitions |
-| `vibe:review-signatures` | ✅ | option and argument shapes of `skills/tasks/scripts/tasks.sh` and `skills/usage-report/scripts/usage-report.sh` |
+| `vibe:review-signatures` | ✅ | option and argument shapes of the scripts in `skills/*/scripts/` |
 | `vibe:review-coordination` | ✅ | the same rule written in a skill, its docs and the README with no guard |
 | `vibe:review-docs` | ✅ | `docs/`, `.vibe/` and the README must agree with each other |
 | `vibe:review-alternative-design` | ❌ | explicit opt-in only; no application code to remodel |
