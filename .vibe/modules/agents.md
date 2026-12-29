@@ -18,7 +18,7 @@
 - `review-coordination` — the same knowledge (rule, case list, constant, table, format) written twice with no guard (shared definition, exhaustive type, test, runtime check, generator)
 - `review-correctness` — real bugs: wrong logic, bounds, null, broken callers, races, fix at the wrong altitude; every finding carries a `SCENARIO:` line; failure handling stays with `review-robustness`
 - `review-ddd` — ubiquitous language, domain isolation, aggregates, entities (identity), value objects, anemic model, domain services, repositories (opt-in)
-- `review-docs` — Markdown docs against each other and the file system: contradictions, diverged copies, index drift, dangling references, format against declared templates only, vocabulary against the glossary; never docs against code (active when docs beyond the README exist)
+- `review-docs` — Markdown docs against each other and the file system: contradictions, diverged copies, index drift, dangling references, format against declared templates only, vocabulary against the glossary, feature detail piled up in the README; never docs against code (active when docs beyond the README exist)
 - `review-dependencies` (+ `Bash`) — runs the stack's audit tool; abandoned packages, version hygiene, unused or misplaced dependencies
 - `review-hygiene` — dead code, leftovers, stale markers, duplication
 - `review-naming` — misleading or intent-hiding names, with `CURRENT:` and a proposed name

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The documentation review now reports a README that piles up the detail of every feature, and names the page each part should move to.
 - The color-coded agent-panel rows work again: they are now drawn by a mod, as Claude Code 2.1.323 removed the `subagentStatusLine` setting the plugin used.
 - The documentation a feature or fix updates is now checked against the code before it ships: a sentence the code does not back is corrected or removed.
 - The implementer now writes code knowing the checks the review will apply and your global rules, so fewer review rounds are needed.
