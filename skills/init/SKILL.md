@@ -2,7 +2,7 @@
 name: init
 description: Initialize or regenerate the project CLAUDE.md and README.md for vibe coding (TDD-first, no manual testing)
 argument-hint: "[optional: project description]"
-version: 1.7.0
+version: 1.8.0
 model: claude-sonnet-5-5
 ---
 
@@ -70,13 +70,14 @@ On a regeneration, a section whose heading carries `<!-- keep -->` is carried ov
 
 ## Development workflow (Vibe Coding)
 
-The user is the **Product Owner only**: they describe requirements and evaluate outcomes, they never write or manually test code. Features and fixes go through `/vibe:feature` and `/vibe:fix` — tests first (red), minimum implementation (green), real runtime check, refactor, lint. A bug is reproduced by a failing test before it is fixed.
+The user is the **Product Owner only**: they describe requirements and evaluate outcomes, they never write or manually test code. Features and fixes go through `/vibe:feature` and `/vibe:fix` — tests first (red), minimum implementation (green), real runtime check, refactor, lint. A bug is reproduced by a failing test before it is fixed. A code change asked in conversation, without the command, goes through the same skill: its checks (repeated fixes in one place, review, measured performance) run nowhere else.
 
 ### Definition of Done
 
 - [ ] Tests cover the nominal path, at least 2 edge cases, and the error path, and all pass (`[test command]`)
 - [ ] Lint exits 0 (`[lint command]`)
 - [ ] The change was exercised for real at runtime, not only through tests
+- [ ] A hot path keeps an automated check of its cost, and a change to it is measured before and after
 - [ ] No debug artifacts, dead code, or unused imports
 - [ ] No hardcoded secrets — environment variables only
 

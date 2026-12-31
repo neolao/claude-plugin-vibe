@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The backlog can live on a GitHub Projects board instead of files: name the board in the project's `CLAUDE.md`, and every command works with its issues, in the order you give them on the board. Files stay the default. An issue written by someone outside the project is never picked by an unattended run.
 
+- Every feature and fix now looks at how often the files it touches were already corrected. When the same place keeps being patched, it looks for the common cause and offers to treat it first; an unattended run queues the cleanup for the next run, ahead of the other work in that area.
+- A code change asked in conversation, without a command, now goes through the same checks as `/vibe:feature` and `/vibe:fix`: a project's map says so to Claude at the start of each session, from its next `/vibe:sync`.
+- A change to a part of the code that must be fast is measured before and after, and leaves an automated check that fails if it gets clearly slower.
+- A weakness noticed along the way and not treated becomes a backlog item instead of a sentence in a document.
+
 ### Changed
 
 - The documentation review now reports a README that piles up the detail of every feature, and names the page each part should move to.

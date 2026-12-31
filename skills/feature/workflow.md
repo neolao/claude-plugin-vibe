@@ -29,6 +29,7 @@ There is no one to answer a question: every gate resolves itself and the run end
 | An expert's answer during implementation would reopen the approved plan | escalate to the user | keep the approved plan, record the expert's point in the report's **Skipped** line |
 | Oversized scope _(feature)_ | propose a split | no split — a product decision: implement as one item, flag it in the report |
 | Unmet dependencies | "continue anyway?" | verdict `blocked — depends on NNN (not done)` |
+| Hot spot with a shared cause | ask "treat the cause first, or go on with this change?", the first recommended. First → **set** this item back to `todo` and make it depend on the cleanup (files only), commit, and stop on "`/vibe:feature NNN` treats the cause"; go on → continue | go on with this change, the cleanup waiting in the backlog; say so in the report |
 | Broken build | report and stop | verdict `aborted — broken build` |
 | Plan approval | wait for explicit approval | plan self-approved; written into the report instead of presented |
 | 3 failed attempts (any self-correction loop below) | escalation-log entry, then stop and report | escalation-log entry + `wip:` commit + verdict `blocked — [one-line diagnosis]` |
@@ -87,7 +88,31 @@ Otherwise `$ARGUMENTS` is the free-form brief.
 
 ## Baseline check
 
-Before planning: record the baseline commit (`git rev-parse HEAD`) in your working notes — the review scope is measured from it; then run the test suite and record pass/fail counts — failures are **pre-existing**, listed in the plan's assumptions, not fixed now (unless one of them is the reported bug). If there is a build step, run it: a failing build is a blocker, report it and stop. If there is a run/dev command, start it for a few seconds to check it does not crash on startup.
+Before planning: record the baseline commit (`git rev-parse HEAD`) in your working notes — the review scope is measured from it; then run the test suite and record pass/fail counts — failures are **pre-existing**, listed in the plan's assumptions, not fixed now (unless one of them is the reported bug). If there is a build step, run it: a failing build is a blocker, report it and stop. If there is a run/dev command, start it for a few seconds to check it does not crash on startup. If the change can alter the cost of a hot path (see "Measured performance"), measure that cost now, before any code is written.
+
+## Hot spots
+
+A review reads one change; it cannot see that the same place is being patched for the tenth time. The history can. Right after the baseline, take the source files the change will probably touch (tests, manifests, generated files and changelogs left out) and count the fixes each received:
+
+```
+git log --since="90 days ago" --format= --name-only -E --grep='^fix(\([^)]*\))?!?:' -- <files> | grep . | sort | uniq -c | sort -rn
+```
+
+A project whose commits name a fix another way (`git log --format=%s` shows it): adapt the pattern. A file fixed **5 times or more** is a hot spot; hot spots corrected by the same commits are one area, judged once. None: go on, say nothing.
+
+**Already judged** → go on, say nothing. A decision file names the area (`Hot spot: <path>` in its context), and one of these holds: its cleanup item is still active; its cleanup is `done` and the area received fewer than 5 fixes since; it found no shared cause less than 30 days ago.
+
+**This run is the cleanup of that area** → no gate, no new item: its fixes grouped by cause go to the framing. See "A cleanup item" below.
+
+Otherwise, read the subjects of its fixes and the diffs of those that look alike, not all of them, and look for one cause behind several: a state copied and refreshed by hand, a rule written in several places, a function everything passes through.
+- **A shared cause** → ask `vibe:expert-architecture` for its scored ways of treating it (it counts toward the 3-expert cap), create the cleanup item, then the "Hot spot with a shared cause" gate. Tell the user in plain words how many corrections the area received, what they have in common, what treating it costs and brings.
+- **No shared cause** (a file that is busy because the product is) → nothing to ask, nothing to create.
+
+Either way, record the verdict in one decision file (the template is in the `feature` skill's Step 2) whose context names `Hot spot: <path>` for each file of the area. No `.vibe/`: write no file, give the verdict in the report. The item and the decision file ship with this run's commit; neither is part of the change the review judges.
+
+**A cleanup item** is created through `vibe:backlog` with the cause, the fixes that prove it, the approach, and as criteria that no behaviour changes and that this family of defects can no longer be written. With files, add its number to the `depends_on` of the `todo` items of the same area, defects excepted; on a board, tell the user to place it first. When a run implements it: the red step is a check that fails while the cause exists (a second copy, a direct write, a cost), the existing tests stay green throughout; the commit prefix is `refactor:` and the changelog section `### Changed`, one line, or none when a user sees no difference.
+
+A hot spot met after the plan is approved, in a file nobody foresaw: finish this change, and create the item without a gate.
 
 ## Frame the need
 
@@ -142,6 +167,8 @@ Green tests are not proof. Invoke the `run` skill (Skill tool, `skill: "run"`) t
 
 If `run` cannot launch the app for missing configuration (env var, config file, secret): create a minimal stub (`.env.test` with placeholders, a stub config) and re-invoke it. If the behaviour is wrong or the app cannot be launched: diagnose, fix the code (not the stub, unless the stub was wrong), re-invoke — 3 attempts total, then the "3 failed attempts" gate with `run`'s exact findings. Do not complete the task until `run` confirms correct behaviour.
 
+**Measured performance.** It applies when the change can alter the cost of a path that is hot (a loop run per frame or per tick, a request served in volume, a batch over data that grows), or when speed is its reason; a field added to a response is not a case. Measure with the command used at the baseline, and give both figures in the report: no gain is claimed without them. The path also needs an automated check that fails when it gets clearly slower, part of the plan like any other test: use the project's, or add one if it has none. Prefer a cost that is counted (allocations, queries, calls, bytes) to elapsed time, which changes with the machine; where only time tells, compare with a reference measured in the same run, with a wide margin. Prove the check once: slow the path on purpose, see it fail, take the slowdown out.
+
 ## Refactor and lint
 
 Remove dead code, unused imports, and debug artifacts; run the lint command and fix issues; re-run the tests, the runtime smoke, and the build command if the Baseline check found one — a regression here is fixed before the task completes. These fixes are yours, in your context: small and local. One that changes the approach or the behaviour goes back through the implementer instead. A failing build is treated exactly like a failing test: diagnose, fix the code, re-run — up to 3 attempts, then the "3 failed attempts" gate. The task cannot reach Commit on a broken build. If more sub-tasks remain, return to Red for the next one.
@@ -169,7 +196,7 @@ The loop has no fixed cap — the result is judged, not the number of rounds. A 
 
 ## Final checks
 
-Draft the report the skill lists, complete with the workflow's own lines (**Skipped**, **Pre-existing failures**, see Report) and without any finding, agent name or file name. Then launch the `vibe:claim-verifier` agent on the draft with the proofs: the test and lint commands run and their output, the `run` skill's findings, the changed files. Use: "report of a run".
+Draft the report the skill lists, complete with the workflow's own lines (**Skipped**, **Problems seen and left**, **Pre-existing failures**, see Report) and without any finding, agent name or file name. Then launch the `vibe:claim-verifier` agent on the draft with the proofs: the test and lint commands run and their output, the `run` skill's findings, the changed files. Use: "report of a run".
 - `(unproven)` or `(contradicted)` about the run itself (tests, lint, build, runtime) → re-run the command and write what it actually says. If the result is now a failure, fix it as in Refactor and lint, then re-draft.
 - `(contradicted)` about what the code does → a finding: classify and route it as in Internal review; the loop then comes back here.
 - `(unproven)` about what the code does → nothing shows the behaviour the draft claims: remove the claim. When the request demands that behaviour, it is a finding instead, classified and routed the same way.
@@ -201,6 +228,7 @@ If the brief came from a backlog item: **close** it — with files, in a second 
 
 The report is the text Final checks returned. The skill lists its points; the workflow adds:
 - **Skipped:** one line naming the features, options or abstractions deliberately left out, if any.
+- **Problems seen and left:** a weakness whose consequence you observed during the run (a slowness measured, a workaround you had to write) and did not treat is never only written in a doc, a comment or this report. Before drafting, check the active backlog and create the item through `vibe:backlog` if none covers it, one per run at most in `--auto`; name it here. A finding of the review is not one: low findings stay where the review leaves them.
 - **Pre-existing failures:** if the baseline recorded any (beyond the reported bug itself), check the active backlog for an item already covering them (compare against the failing test names). If found, say "already tracked by backlog item NNN"; otherwise end with "N tests were already failing before this work — do you want me to log them to the backlog?" and, on confirmation, invoke `vibe:backlog` with a one-line description listing them.
 
 Never a finding, an agent name or a file name: what the review found is what the code now does.

@@ -2,7 +2,7 @@
 name: workspace-init
 description: Set up or refresh a multi-repo workspace from the parent folder of its sibling repos — the hub repo (repos registry, cross-repo backlog and decisions) that /vibe:next-task reads, and the local, untracked workspace-root CLAUDE.md that indexes the hub and the siblings
 argument-hint: "[hub repo dir name, e.g. roadmap] (only used on first bootstrap)"
-version: 1.4.3
+version: 1.5.0
 model: claude-sonnet-5-5
 ---
 
@@ -104,7 +104,7 @@ In the workspace root — the hub's parent, whatever the working directory now i
 [mirrored from repos.md]
 
 ## Cross-repo workflow
-Run `/vibe:next-task` from this directory to pick, implement, and ship the next eligible task across active repos.
+Run `/vibe:next-task` from this directory to pick, implement, and ship the next eligible task across active repos. A code change asked in conversation goes through `/vibe:feature` or `/vibe:fix`, run inside the repo it concerns, however small.
 ```
 
 The `## Hub repo` line is the pointer Step 2 and `/vibe:next-task` read — keep the exact directory name in the backticks.

@@ -34,6 +34,7 @@
 - `/vibe:auto` runs one item per sub-agent, strictly sequentially, and commits `.vibe/auto-state.md` at every item boundary so a run resumes; restarts come from `/loop`.
 - `/vibe:auto` ranks eligible items by unblock count, then defects first, then lowest number (on a GitHub board: the order of the board); `/vibe:next-task` delegates its auto mode to `/vibe:auto --push`.
 - Every `feature`/`fix` run reviews itself: `vibe:review` (brick) + `requirements-reviewer` → `findings-classifier` → back to the need or the implementation framing, until only low findings remain; then `claim-verifier` on the report and `rewrite` direct. No `/vibe:review` command, no `last-review.md`, no cadence hint.
+- Before framing, `workflow.md` counts the `fix` commits of the files to touch: 5 in 90 days is a hot spot, whose shared cause becomes a cleanup item (`decisions/007`). Hot paths are measured and keep an automated cost check.
 - `.vibe/glossary.md` is code-derived and self-cleaning through `_Sources:_` lines.
 - `/vibe:workspace-init` and `/vibe:next-task` work above the single-repo level; a hub repo is recognized by `.git/` + `repos.md`; cross-repo blockers are prose, never `depends_on`.
 - `/vibe:changelog` only fills `[Unreleased]`; `/vibe:release` cuts the version section; only `vibe:publish` pushes.

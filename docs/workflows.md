@@ -11,7 +11,11 @@ The lifecycles implemented by the `/vibe:*` commands. Static structure is covere
 ```mermaid
 flowchart TD
     A["/vibe:feature 'description' or NNN"] --> B["Terminology check against .vibe/glossary.md<br/>+ duplicate check (backlog, modules)"]
-    B --> N["Frame the need — vibe:clarify mode: need<br/>(brief, backlog item, .vibe/, memory first)"]
+    B --> HS["Hot spots: fixes already received<br/>by the files to touch (git history)"]
+    HS -- "shared cause: cleanup item created,<br/>user goes on, or --auto" --> N
+    HS -- "shared cause, user treats it first" --> ST["This item waits;<br/>the cleanup is built first"]
+    HS -- "none" --> N
+    N["Frame the need — vibe:clarify mode: need<br/>(brief, backlog item, .vibe/, memory first)"]
     N --> C["Up to 3 matching agents/expert-*.md<br/>consulted in parallel"]
     C --> I["Frame the implementation — vibe:clarify<br/>mode: implementation (code, tests, CLAUDE.md first)"]
     I --> C2["Plan approved — non-obvious decisions recorded<br/>as ADRs in .vibe/decisions/NNN-slug.md"]
@@ -27,6 +31,8 @@ flowchart TD
 ```
 
 `run` launches the app itself — finding or establishing how to start the project — so no separate fallback skill is needed if launch mechanics are the blocker; after 3 failed attempts the skill escalates directly.
+
+The hot-spot check reads the history, which no review of a single change can see: a file corrected five times in 90 days has its fixes read for a shared cause, and the verdict is recorded as a decision so that it is judged again only when its cleanup did not hold, or after 30 days without a cause found (`.vibe/decisions/007`). A path that must be fast is measured before and after the change, and keeps an automated check of its cost.
 
 Expert consultation is selection-based, not mandatory: an expert is invoked only if its domain (UI/UX, visual design, REST API, CLI, data, Linux/system, operations, real-time rendering, software architecture) clearly matches the task — often zero experts for a narrow bug fix. The architecture expert is the one whose trigger is the shape of the task rather than its surface: a real design choice (a new module or boundary, an axis of variation, state evolving over time, several plausible modelings) gets a named baseline, up to two named alternatives scored on an explicit grid, and the question the choice depends on — rejected options and their reason land in the working notes and, when structural, the ADR. Domain mismatch is the *only* sanctioned reason to consult nobody: `feature`, `fix`, and `review` each state inline that their agent invocations are part of the command the user ran, so a session-level rule of the form "no sub-agents unless the user asks" cannot be read as a reason to skip them or to hand the decision back to the user. Each expert returns `REQUIREMENTS`/`RISKS`/`TEST SCENARIOS` folded into the plan at consultation time, plus an optional `OPEN QUESTIONS` list (≤3) when a real product decision in its domain is genuinely undetermined by the brief; those are put to the user in one round, in plain words, before the plan is presented, and the answers become plan requirements rather than assumptions. An expert can also be asked one further question per sub-task during implementation if a design question in its domain isn't answered by the codebase or the approved plan.
 

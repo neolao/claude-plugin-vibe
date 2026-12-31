@@ -16,7 +16,7 @@ A region of `README.md` delimited by `<!-- vibe:begin:X -->` / `<!-- vibe:end:X 
 _Sources: `skills/docs/SKILL.md`, `README.md`_
 
 ## ADR (decision record)
-An append-only record of an architectural decision made during a feature/fix, stored under `.vibe/decisions/`; written by `/vibe:feature`, never regenerated or deleted by sync.
+An append-only record of an architectural decision made during a feature/fix, stored under `.vibe/decisions/`; written by `/vibe:feature` and `/vibe:fix`, never regenerated or deleted by sync.
 **Do not confuse with:** `.vibe/modules/*.md` or `.vibe/models.md`, which are regenerable and not decisions
 _Sources: `skills/feature/SKILL.md`, `skills/sync/SKILL.md`_
 

@@ -2,7 +2,7 @@
 name: auto
 description: Work the backlog autonomously — implement eligible items one after another with no human gates, resuming by itself after any interruption; --push also publishes the result
 argument-hint: "[max number of items to process] [--push] (empty = drain the backlog)"
-version: 1.4.0
+version: 1.5.0
 model: claude-sonnet-5-5
 ---
 
@@ -37,7 +37,7 @@ On resume, the limit stays the file's `limit` — never reduced here: Step 1 alr
 
 Check the limit first, on every pass — including right after a verdict: if it is set and the run's journal section already holds that many items (those journaled before a resume included), select nothing and go to Step 5.
 
-Candidates: the items that are **eligible** in an unattended run and not yet processed in this one. On a GitHub board, the first of them in the order of the board is the pick. With files, rank them by:
+Candidates: the items that are **eligible** in an unattended run and not yet processed in this one. An item created during this run (a cleanup, a weakness noticed) waits for the next one: the user has not seen it yet. On a GitHub board, the first of them in the order of the board is the pick. With files, rank them by:
 1. Number of other `todo` items in this repo whose `depends_on` lists it — work others wait on comes first.
 2. Defects before features: an item whose title or description uses defect vocabulary (bug, crash, error, regression, "doesn't work", "broken") is a fix; anything else a feature.
 3. Lowest number.
